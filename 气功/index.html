@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>气功 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        
+  
+  <section class="card">
+    <div class="section-header">
+      <h1>气功</h1>
+      <span class="meta">共 10 篇笔记</span>
+    </div>
+
+    
+      <ul class="note-list">
+        <li class="note-item">
+            <div>
+              
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E9%81%93%E6%95%99%E4%BF%AE%E7%82%BC%E7%9A%84%E6%80%BB%E4%BD%93%E6%A1%86%E6%9E%B6/">道教修炼的总体框架</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E9%81%93%E5%AE%B6%E6%AD%A3%E7%BB%9F%E5%86%85%E4%B8%B9%E7%BB%88%E6%9E%81%E4%BF%AE%E8%A1%8C%E8%BF%9B%E9%98%B6%E8%B7%AF%E7%BA%BF%E5%9B%BE/">道家正统内丹：终极修行进阶路线图</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">记录</span>
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E8%AE%B0%E5%BD%95/01-2026%E5%B9%B45%E6%9C%8827%E6%97%A5-%E6%B7%B7%E5%85%83%E6%A1%A9%E6%B0%94%E5%8A%9F%E7%BB%83%E4%B9%A0%E5%A4%8D%E7%9B%98/">01 2026年5月27日 混元桩气功练习复盘</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">站桩</span>
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E7%AB%99%E6%A1%A9/%E7%AB%99%E6%A1%A9---%E6%9D%BE%E8%80%8C%E4%B8%8D%E6%87%88%E7%B4%A7%E8%80%8C%E4%B8%8D%E5%83%B5/">站桩 - 松而不懈，紧而不僵</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">站桩</span>
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E7%AB%99%E6%A1%A9/%E6%B7%B7%E5%85%83%E6%A1%A9%E6%A0%B8%E5%BF%83%E8%A6%81%E7%82%B9%E7%A4%BA%E6%84%8F%E5%9B%BE/">混元桩核心要点（示意图）</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">站桩</span>
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E7%AB%99%E6%A1%A9/%E6%B7%B7%E5%85%83%E6%A1%A9%E6%A0%B8%E5%BF%83%E8%A6%81%E7%82%B9/">混元桩核心要点</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E6%B0%94%E5%8A%9F%E4%BF%AE%E8%A1%8C-03---%E5%AE%9E%E8%B7%B5%E6%8C%87%E5%8D%97/">气功修行 03 - 实践指南</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E6%B0%94%E5%8A%9F%E4%BF%AE%E8%A1%8C-02---%E6%B0%94%E5%8A%9F%E5%85%A5%E9%97%A8%E6%8E%A8%E8%8D%90%E8%AF%BB%E7%89%A9/">气功修行 02 - 气功入门推荐读物</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E6%B0%94%E5%8A%9F%E4%BF%AE%E8%A1%8C-01---%E7%B3%BB%E7%BB%9F%E5%85%A5%E9%97%A8%E4%B8%8E%E8%BF%9B%E9%98%B6%E6%8C%87%E5%8D%97/">气功修行 01  — 系统入门与进阶指南</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              
+              <a href="/blog/%E6%B0%94%E5%8A%9F/%E5%8A%9F%E6%B3%95%E4%B8%8E%E9%A3%9F%E7%96%97%E4%B8%80%E4%BD%93%E5%8C%96%E6%9E%81%E7%AE%80%E6%97%A5%E7%A8%8B%E8%A1%A8/">功法与食疗一体化极简日程表</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        
+      </ul>
+    
+  </section>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

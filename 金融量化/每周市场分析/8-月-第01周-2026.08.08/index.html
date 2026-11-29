@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>8 月 第01周 [2026.08.08] | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>8 月 第01周 [2026.08.08]</h1>
+    <div class="content"><h1 id="a-市场概况">A. 市场概况</h1>
+<h2 id="1-本周大事件">1. 本周大事件</h2>
+<h2 id="8月3日8月8日全球重要经济事件">8月3日—8月8日全球重要经济事件</h2>
+<table>
+	<thead>
+			<tr>
+					<th>日期</th>
+					<th>事件 / 数据</th>
+					<th style="text-align: right">市场预期</th>
+					<th style="text-align: right">实际结果</th>
+					<th>主要影响</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>8月3日</td>
+					<td>==<strong>美日联合干预汇市、买入日元</strong>==</td>
+					<td style="text-align: right">无明确预期</td>
+					<td style="text-align: right">2011年以来首次联合干预；日元一度升逾 <strong>1%</strong> 至155.20</td>
+					<td>暂时逆转日元贬值、压低美元；市场开始担忧美国国债可能被用于干预，日元与美债波动上升。<a href="https://www.reuters.com/world/asia-pacific/japan-vow-coordination-with-us-weak-yen-historic-battle-2026-08-02/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月3日</td>
+					<td><strong>美国ISM制造业PMI</strong></td>
+					<td style="text-align: right"><strong>54.0</strong></td>
+					<td style="text-align: right"><strong>55.6</strong>，前值53.3</td>
+					<td>创2022年5月以来最高；制造业就业33个月来首次扩张。强化“经济强、通胀黏性高”的判断，一度增加美联储加息压力。<a href="https://www.reuters.com/business/us-manufacturing-activity-jumps-more-than-four-year-high-july-2026-08-03/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月3日</td>
+					<td><strong>中国RatingDog制造业PMI</strong></td>
+					<td style="text-align: right"><strong>51.5</strong></td>
+					<td style="text-align: right"><strong>50.9</strong>，前值51.7</td>
+					<td>降至四个月最低，显示内需和生产动能放缓；加强市场对中国追加财政支持的预期，对中国周期股及大宗商品偏负面。<a href="https://www.reuters.com/world/asia-pacific/china-factory-growth-slows-4-month-low-july-survey-shows-2026-08-03/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月7日</td>
+					<td>==<strong>美国7月非农就业</strong>==</td>
+					<td style="text-align: right"><strong>+8.0万</strong></td>
+					<td style="text-align: right"><strong>-2.3万</strong>；5—6月合计下修10.3万</td>
+					<td>本周最大意外。9月加息概率由约67%降至44%以下；美债收益率、美元下跌，黄金上涨；标普500涨0.62%、纳指涨1.30%，标普创历史新高。<a href="https://www.reuters.com/business/sp-500-dow-futures-muted-ahead-jobs-data-chips-software-stocks-rise-2026-08-07/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月7日</td>
+					<td>==<strong>美国失业率</strong>==</td>
+					<td style="text-align: right"><strong>4.2%</strong></td>
+					<td style="text-align: right"><strong>4.1%</strong></td>
+					<td>表面好于预期，但主要因为劳动参与率下降至61.4%，并非就业增强；未改变劳动力市场明显降温的结论。<a href="https://www.reuters.com/business/us-rate-futures-cut-chances-september-rate-hike-after-jobs-data-2026-08-07/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月7日</td>
+					<td><strong>加拿大7月就业</strong></td>
+					<td style="text-align: right"><strong>+1.5万—1.65万</strong></td>
+					<td style="text-align: right"><strong>+7.51万</strong>；失业率降至6.4%</td>
+					<td>大幅超预期，加元升约0.6%至八周高位；加拿大与美国就业走势明显分化，但尚未改变加拿大央行维持利率不变的预期。<a href="https://www.reuters.com/world/americas/canada-posts-monster-jobs-gain-july-unemployment-rate-hits-two-year-low-2026-08-07/">Reuters</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>核心结论：<strong>美国数据呈现明显分裂——制造业比预期强，但就业突然转弱。市场最终选择交易“美联储加息概率下降”，因此形成了</strong>美元和美债收益率下跌、黄金与成长股上涨的组合。</p>
+<blockquote>
+<p><strong>美联储主席 凯文·沃什</strong></p>
+</blockquote>
+<p>但是==美联储加息的预期并没有消失==，新的美联储主席 凯文·沃什 没有鲍威尔对于整个全球市场 非常好的预期管理。
+此人，反对美联储过度沟通（如点阵图和前瞻性指引），倾向于让决策更纯粹地依赖实时数据。
+凯文·沃什 本身是具有非常丰富的市场交易经验，在摩根士丹利的丰富经验。</p>
+<p>根据此人履历和发言总结此人的特点是：</p>
+<ul>
+<li>偏鹰派</li>
+<li>市场预期管理减少。反对跟市场过度沟通（如点阵图和前瞻性指引）</li>
+<li><strong>不再有“美联储看跌期权”（Fed Put）：</strong> 过去市场认为股市一跌美联储就会救市。沃什可能会打破这种预期</li>
+<li><strong>反对“大水漫灌”：</strong> 他长期批评美联储的量化宽松（QE）政策</li>
+<li><strong>主张“稳健货币”：</strong> 他倾向于维护美元的信誉，认为控制通胀比维持短期就业数据更重要。</li>
+<li><strong>对通胀的警惕</strong>：可能在市场数据验证通胀趋势失控现象，雷霆行动</li>
+</ul>
+<blockquote>
+<p><strong>AI 和 伊朗战争导致的 通胀和失业问题</strong></p>
+</blockquote>
+<p>目前看是一个必然的事实，而美联储和美国总统，我看到的是他们都是在遮掩问题或者延后问题，并没有直面解决问题。</p>
+<blockquote>
+<p><strong>美元和原油</strong></p>
+</blockquote>
+<h2 id="2-本周走势汇总">2. 本周走势汇总</h2>
+<blockquote>
+<p>8月3日—8月8日</p>
+</blockquote>
+<h3 id="主要股票指数">主要股票指数</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指数</th>
+					<th style="text-align: right">本周涨跌</th>
+					<th style="text-align: right">振幅</th>
+					<th style="text-align: right">收盘价</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>纳斯达克100</td>
+					<td style="text-align: right">上涨 <strong>5.49%</strong></td>
+					<td style="text-align: right"><strong>6.22%</strong></td>
+					<td style="text-align: right"><strong>29,722</strong></td>
+			</tr>
+			<tr>
+					<td>标普500</td>
+					<td style="text-align: right">上涨 <strong>3.58%</strong></td>
+					<td style="text-align: right"><strong>3.86%</strong></td>
+					<td style="text-align: right"><strong>7,757</strong></td>
+			</tr>
+			<tr>
+					<td>道琼斯</td>
+					<td style="text-align: right">上涨 <strong>2.96%</strong></td>
+					<td style="text-align: right"><strong>3.78%</strong></td>
+					<td style="text-align: right"><strong>54,036</strong></td>
+			</tr>
+			<tr>
+					<td>==恒生指数==</td>
+					<td style="text-align: right">==下跌 <strong>0.84%</strong>==</td>
+					<td style="text-align: right">==<strong>3.08%</strong>==</td>
+					<td style="text-align: right">==<strong>25,668</strong>==</td>
+			</tr>
+			<tr>
+					<td>恒生科技</td>
+					<td style="text-align: right">上涨 <strong>0.35%</strong></td>
+					<td style="text-align: right"><strong>3.52%</strong></td>
+					<td style="text-align: right"><strong>4,858</strong></td>
+			</tr>
+			<tr>
+					<td>上证指数</td>
+					<td style="text-align: right">上涨 <strong>2.81%</strong></td>
+					<td style="text-align: right"><strong>3.74%</strong></td>
+					<td style="text-align: right"><strong>3,940</strong></td>
+			</tr>
+			<tr>
+					<td>创业板指</td>
+					<td style="text-align: right">上涨 <strong>6.55%</strong></td>
+					<td style="text-align: right"><strong>9.96%</strong></td>
+					<td style="text-align: right"><strong>3,563</strong></td>
+			</tr>
+			<tr>
+					<td>科创50</td>
+					<td style="text-align: right">上涨 <strong>6.60%</strong></td>
+					<td style="text-align: right"><strong>12.10%</strong></td>
+					<td style="text-align: right"><strong>1,744</strong></td>
+			</tr>
+			<tr>
+					<td>沪深300</td>
+					<td style="text-align: right">上涨 <strong>2.32%</strong></td>
+					<td style="text-align: right"><strong>3.87%</strong></td>
+					<td style="text-align: right"><strong>4,694</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="汇率利率商品及加密资产">汇率、利率、商品及加密资产</h3>
+<table>
+	<thead>
+			<tr>
+					<th>品种</th>
+					<th style="text-align: right">本周涨跌</th>
+					<th style="text-align: right">振幅/波动区间</th>
+					<th style="text-align: right">收盘价或收益率</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>美元指数</td>
+					<td style="text-align: right">下跌 <strong>0.37%</strong></td>
+					<td style="text-align: right"><strong>0.66%</strong></td>
+					<td style="text-align: right"><strong>99.54</strong></td>
+			</tr>
+			<tr>
+					<td>10年期美债收益率</td>
+					<td style="text-align: right">下降 <strong>约8.6bp</strong></td>
+					<td style="text-align: right">约 <strong>12bp</strong></td>
+					<td style="text-align: right"><strong>4.65%</strong></td>
+			</tr>
+			<tr>
+					<td>30年期美债收益率</td>
+					<td style="text-align: right">下降 <strong>8bp</strong></td>
+					<td style="text-align: right">约 <strong>6bp</strong></td>
+					<td style="text-align: right"><strong>5.19%</strong></td>
+			</tr>
+			<tr>
+					<td>COMEX黄金</td>
+					<td style="text-align: right">上涨 <strong>7.20%</strong></td>
+					<td style="text-align: right">约 <strong>9.7%</strong></td>
+					<td style="text-align: right"><strong>4,340.70美元/盎司</strong></td>
+			</tr>
+			<tr>
+					<td>WTI原油</td>
+					<td style="text-align: right">下跌 <strong>7.70%</strong></td>
+					<td style="text-align: right">约 <strong>12.5%</strong></td>
+					<td style="text-align: right"><strong>78.18美元/桶</strong></td>
+			</tr>
+			<tr>
+					<td>比特币</td>
+					<td style="text-align: right">上涨 <strong>约3.02%</strong></td>
+					<td style="text-align: right">约 <strong>4.6%</strong></td>
+					<td style="text-align: right"><strong>64,915美元</strong></td>
+			</tr>
+			<tr>
+					<td>以太坊</td>
+					<td style="text-align: right">上涨 <strong>约2.91%</strong></td>
+					<td style="text-align: right">约 <strong>4.5%</strong></td>
+					<td style="text-align: right"><strong>约1,910美元</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="3-重点个股板块">3. 重点个股板块</h2>
+<ul>
+<li>全球指数
+<ul>
+<li>黄金、原油、美债、usdjpy、eurusd</li>
+<li>美元指数</li>
+<li>美股</li>
+<li>韩国指数</li>
+<li>日经指数</li>
+<li>德国指数</li>
+<li>新加坡、英国、东南亚指数</li>
+<li>中国
+<ul>
+<li>港股
+<ul>
+<li>恒生科技</li>
+<li>恒生指数</li>
+</ul>
+</li>
+<li>A 股
+<ul>
+<li>创业板</li>
+<li>沪深 300</li>
+<li>科创板</li>
+<li>A50</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>A 股板块
+<ul>
+<li>半导体</li>
+<li>机器人</li>
+<li>软件</li>
+<li>白酒</li>
+<li>创新药</li>
+</ul>
+</li>
+<li>总结
+<ul>
+<li>黄金：反转确认，并形成上涨结构</li>
+<li>美元指数： 日 K 250 均线勉强守住。弱势美元。日 K 如果确认跌破认为美元走入弱势。日 K  收盘跌破 99.521 且 没有守住 250 日 K【年线】。则确认趋势。</li>
+<li>==美债：依旧处于弱势，收益率不断创新高！==</li>
+<li>原油：特朗普控盘中。是否能够长期控制低原油是个问题。</li>
+<li>美股：从上涨节奏看，过快，风险依旧很大。下一次回调幅度大于 20%，再看机会。</li>
+<li>韩国、日经：下跌整理阶段，不宜介入。</li>
+<li>港股：结构上已经成型，回调到支持位，可以考虑加仓。</li>
+<li>沪深 300、创业板：结构没有破位，已经是右侧结构，机会大于风险</li>
+<li>科创 50：回踩建仓</li>
+<li>科创板：日 K 结构破位了，风险较大</li>
+<li>上证指数：周 K 、日 K 结构均破位。日 K60 均线、日 K120 均线如果突破失败，可以认为转向弱势。
+<ul>
+<li>半导体、机器人:  目前以反弹看待</li>
+<li>创新药：强势突破，结构成型</li>
+<li>软件：日 K 已经反转，周 K 待确认</li>
+<li>电池、军工、航空装备： 短期基于大于风险</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="3下周重点关注">3.下周重点关注</h2>
+<h1 id="b-市场复盘">B. 市场复盘</h1>
+<ul>
+<li>
+<p>个股池</p>
+<ul>
+<li>腾讯控股</li>
+<li>阿里巴巴</li>
+<li>小米集团</li>
+<li>恒生科技</li>
+<li>510880 红利ETF华泰柏瑞</li>
+<li>智谱 glm</li>
+<li>中航沈飞</li>
+<li>华能国际</li>
+<li>国电南瑞</li>
+<li>中煤能源</li>
+<li>泡泡玛特</li>
+<li>特变电工</li>
+<li>中航光电</li>
+<li>豆粕</li>
+<li>吉利汽车</li>
+<li>思源电气</li>
+<li>长鑫科技</li>
+<li>瑞芯微</li>
+<li>澜起科技</li>
+<li>工业金属</li>
+<li>美的集团</li>
+</ul>
+</li>
+<li>
+<p>个股复盘</p>
+<ul>
+<li>腾讯控股：回调加仓。理由是 日 K 破位，并且多次上探压力位，成功破位。从时间和空间上都是具有一定的支撑，大跌后在前支撑位入场。</li>
+<li>顺丰控股：换股到腾讯。从日 K 上看，类似机会。</li>
+<li>恒科：没有任何动作，从日 K 看，结构非常好，等待上涨到下一个支撑位减仓 50%。</li>
+<li>纳指：只建了底仓，没有等待目标的入场位置。</li>
+</ul>
+</li>
+<li>
+<p>重点关注</p>
+</li>
+<li>
+<p>小米集团</p>
+</li>
+</ul>
+<p><img src="/blog/images/Pasted%20image%2020260809190653.png" alt="" loading="lazy">
+</p>
+<ul>
+<li>吉利汽车</li>
+</ul>
+<p><img src="/blog/images/Pasted%20image%2020260809185148.png" alt="" loading="lazy">
+</p>
+<ul>
+<li>
+<p>思源电气
+<img src="/blog/images/Pasted%20image%2020260809190055.png" alt="" loading="lazy">
+</p>
+</li>
+<li>
+<p>中航沈飞
+<img src="/blog/images/Pasted%20image%2020260809194045.png" alt="" loading="lazy">
+</p>
+</li>
+</ul>
+<h1 id="c-总结">C. 总结</h1>
+<p>当前市场，机会大于风险，需要耐心等待好的入场机会，设置合理的盈亏比，机会大于风险。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

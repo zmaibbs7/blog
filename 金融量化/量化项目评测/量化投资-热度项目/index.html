@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>量化投资 热度项目 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>量化投资 热度项目</h1>
+    <div class="content"><p><a href="https://university.tenten.co/t/top-30-trading-agent/2253">https://university.tenten.co/t/top-30-trading-agent/2253</a></p>
+<h1 id="github-上有影响力的量化投资项目整理">GitHub 上有影响力的量化投资项目整理</h1>
+<blockquote>
+<p>数据核验日期：<strong>2026-08-17</strong></p>
+</blockquote>
+<p>这份整理不把 Star 直接等同于“量化系统成熟度”。下面几类项目需要分开看：</p>
+<ul>
+<li><strong>交易/回测引擎</strong>：LEAN、NautilusTrader、Backtrader、Zipline、vectorbt。</li>
+<li><strong>数据与交易接口</strong>：OpenBB、yfinance、CCXT、TA-Lib。</li>
+<li><strong>AI 量化研究</strong>：Qlib、FinRL、RD-Agent。</li>
+<li><strong>LLM 投研 Agent</strong>：TradingAgents、FinGPT。热度很高，但通常不能替代严谨的回测、风控和实盘执行系统。</li>
+<li><strong>资料型仓库</strong>：awesome-quant、machine-learning-for-trading。影响力大，但不是可直接运行的交易平台。</li>
+</ul>
+<h2 id="全球及通用量化项目">全球及通用量化项目</h2>
+<p>以下大致按 <strong>2026-08-17 的 Star 数</strong> 排序。考虑到 Star 每天变化，正文统一保留到约 0.1K。</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: right">排名</th>
+					<th>项目</th>
+					<th style="text-align: right">约 Star</th>
+					<th>类型</th>
+					<th>维护判断</th>
+					<th>核心特点</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right"><strong>1</strong></td>
+					<td><a href="https://github.com/TauricResearch/TradingAgents">TradingAgents</a></td>
+					<td style="text-align: right"><strong>98.5K</strong></td>
+					<td>LLM 多智能体投研</td>
+					<td>活跃</td>
+					<td>模拟基本面、情绪、技术、交易和风控角色协作。影响力和传播度很高，但定位更接近 <strong>AI 投研实验框架</strong>，不是传统量化引擎。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>2</strong></td>
+					<td><a href="https://github.com/OpenBB-finance/OpenBB">OpenBB</a></td>
+					<td style="text-align: right"><strong>72.0K</strong></td>
+					<td>金融数据/投研平台</td>
+					<td>活跃</td>
+					<td>面向分析师、量化研究和 AI Agent 的金融数据平台，整合股票、期权、宏观、加密等数据。适合作为研究与数据访问层。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>3</strong></td>
+					<td><a href="https://github.com/freqtrade/freqtrade">Freqtrade</a></td>
+					<td style="text-align: right"><strong>53.4K</strong></td>
+					<td>Crypto 交易机器人</td>
+					<td>活跃</td>
+					<td>Python 加密量化框架，覆盖策略开发、回测、超参优化、风控、实盘和 Web UI，是 Crypto 零售量化生态中最成熟的项目之一。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>4</strong></td>
+					<td><a href="https://github.com/microsoft/qlib">Microsoft Qlib</a></td>
+					<td style="text-align: right"><strong>47.6K</strong></td>
+					<td>AI Quant 研究平台</td>
+					<td>活跃</td>
+					<td>从数据、特征、数据集、模型、信号、组合到回测的完整机器学习量化 pipeline，并与 RD-Agent 的自动化研发能力衔接。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>5</strong></td>
+					<td><a href="https://github.com/ccxt/ccxt">CCXT</a></td>
+					<td style="text-align: right"><strong>43.7K</strong></td>
+					<td>Crypto 交易所 API</td>
+					<td>活跃</td>
+					<td>统一大量中心化和去中心化交易所 API，支持 JavaScript、TypeScript、Python、PHP 等。它是交易连接基础设施，不是回测引擎。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>6</strong></td>
+					<td><a href="https://github.com/wilsonfreitas/awesome-quant">awesome-quant</a></td>
+					<td style="text-align: right"><strong>28.9K</strong></td>
+					<td>量化资源索引</td>
+					<td>活跃</td>
+					<td>量化金融领域最知名的 Awesome List 之一，覆盖定价、交易、回测、数据、机器学习和金融工程。适合技术选型，不是软件平台。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>7</strong></td>
+					<td><a href="https://github.com/nautechsystems/nautilus_trader">NautilusTrader</a></td>
+					<td style="text-align: right"><strong>25.7K</strong></td>
+					<td>专业交易引擎</td>
+					<td>活跃</td>
+					<td>Rust 核心 + Python API，强调高性能、事件驱动、多资产、多 Venue，以及研究、仿真和实盘的一致架构。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>8</strong></td>
+					<td><a href="https://github.com/ranaroussi/yfinance">yfinance</a></td>
+					<td style="text-align: right"><strong>25.0K</strong></td>
+					<td>市场数据接口</td>
+					<td>活跃</td>
+					<td>最常用的 Yahoo Finance Python 数据接口之一，适合原型和研究。它并非 Yahoo 官方产品，生产使用要考虑接口变动、授权和数据质量。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>9</strong></td>
+					<td><a href="https://github.com/mementum/backtrader">Backtrader</a></td>
+					<td style="text-align: right"><strong>22.9K</strong></td>
+					<td>事件驱动回测</td>
+					<td>低活跃/历史经典</td>
+					<td>Python 量化回测经典项目，API 和社区资料丰富；主仓库近年维护较弱，新项目选型应同时评估替代方案。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>10</strong></td>
+					<td><a href="https://github.com/QuantConnect/Lean">QuantConnect LEAN</a></td>
+					<td style="text-align: right"><strong>21.2K</strong></td>
+					<td>工业级交易引擎</td>
+					<td>活跃</td>
+					<td>C#/.NET 核心并支持 Python，覆盖股票、期权、期货、外汇、Crypto，回测和实盘工程体系完整。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>11</strong></td>
+					<td><a href="https://github.com/AI4Finance-Foundation/FinGPT">FinGPT</a></td>
+					<td style="text-align: right"><strong>21.1K</strong></td>
+					<td>金融大模型</td>
+					<td>活跃</td>
+					<td>开源金融 LLM 研究项目，覆盖金融语料、微调和情感分析等。更适合 NLP/Agent 研究，不是独立交易系统。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>12</strong></td>
+					<td><a href="https://github.com/stefan-jansen/machine-learning-for-trading">Machine Learning for Trading</a></td>
+					<td style="text-align: right"><strong>20.5K</strong></td>
+					<td>教程/研究代码</td>
+					<td>活跃</td>
+					<td>《Machine Learning for Algorithmic Trading》配套代码，系统覆盖数据、因子、ML、深度学习和回测，教育影响力很强。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>13</strong></td>
+					<td><a href="https://github.com/quantopian/zipline">Zipline</a></td>
+					<td style="text-align: right"><strong>20.0K</strong></td>
+					<td>事件驱动回测</td>
+					<td>原仓库低活跃</td>
+					<td>Quantopian 开源的 Python 回测生态基石。新项目更适合使用社区维护的 <a href="https://github.com/stefan-jansen/zipline-reloaded">zipline-reloaded</a>，而非直接依赖原仓库。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>14</strong></td>
+					<td><a href="https://github.com/hummingbot/hummingbot">Hummingbot</a></td>
+					<td style="text-align: right"><strong>19.5K</strong></td>
+					<td>Crypto 做市/套利</td>
+					<td>活跃</td>
+					<td>面向 CEX、DEX 的做市和套利框架，擅长订单簿、跨市场连接和流动性策略。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>15</strong></td>
+					<td><a href="https://github.com/AI4Finance-Foundation/FinRL">FinRL</a></td>
+					<td style="text-align: right"><strong>16.0K</strong></td>
+					<td>强化学习量化</td>
+					<td>活跃</td>
+					<td>金融深度强化学习领域的代表项目，提供 train-test-trade 工作流，适合研究而非未经验证直接实盘。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>16</strong></td>
+					<td><a href="https://github.com/microsoft/RD-Agent">RD-Agent</a></td>
+					<td style="text-align: right"><strong>14.3K</strong></td>
+					<td>自动化量化研发 Agent</td>
+					<td>活跃</td>
+					<td>微软的数据与模型研发自动化 Agent；与 Qlib 结合后可用于因子、模型和实验流程自动化。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>17</strong></td>
+					<td><a href="https://github.com/TA-Lib/ta-lib-python">TA-Lib Python</a></td>
+					<td style="text-align: right"><strong>12.2K</strong></td>
+					<td>技术指标库</td>
+					<td>活跃</td>
+					<td>TA-Lib 的 Python 封装，提供大量常用技术指标。属于策略研究基础组件，不负责组合、撮合或实盘。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>18</strong></td>
+					<td><a href="https://github.com/goldmansachs/gs-quant">gs-quant</a></td>
+					<td style="text-align: right"><strong>12.0K</strong></td>
+					<td>金融工程/风险分析</td>
+					<td>活跃</td>
+					<td>高盛开源的 Python 量化金融工具包，覆盖衍生品、风险、时间序列和市场数据对象；部分能力与高盛平台服务结合。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>19</strong></td>
+					<td><a href="https://github.com/StockSharp/StockSharp">StockSharp</a></td>
+					<td style="text-align: right"><strong>10.6K</strong></td>
+					<td>多市场交易平台</td>
+					<td>活跃</td>
+					<td>C# 算法交易平台，覆盖证券、期权、外汇和 Crypto，支持回测、行情连接和实盘。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>20</strong></td>
+					<td><a href="https://github.com/kernc/backtesting.py">backtesting.py</a></td>
+					<td style="text-align: right"><strong>8.9K</strong></td>
+					<td>轻量回测</td>
+					<td>活跃</td>
+					<td>API 简洁、上手成本低，适合单策略原型和教学；复杂组合、微观结构和大规模实盘不是其主要定位。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>21</strong></td>
+					<td><a href="https://github.com/polakowo/vectorbt">vectorbt</a></td>
+					<td style="text-align: right"><strong>8.7K</strong></td>
+					<td>向量化回测/研究</td>
+					<td>活跃</td>
+					<td>以 NumPy、pandas、Numba 做大规模参数扫描和多资产研究，速度优势明显；与逐事件撮合引擎是不同路线。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>22</strong></td>
+					<td><a href="https://github.com/lballabio/QuantLib">QuantLib</a></td>
+					<td style="text-align: right"><strong>7.5K</strong></td>
+					<td>金融工程/定价库</td>
+					<td>活跃</td>
+					<td>C++ 金融数学基础设施，覆盖收益率曲线、利率模型、期权、固定收益和风险管理。不是交易平台，但行业影响深远。</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>23</strong></td>
+					<td><a href="https://github.com/google/tf-quant-finance">tf-quant-finance</a></td>
+					<td style="text-align: right"><strong>5.5K</strong></td>
+					<td>可微分金融计算</td>
+					<td>活跃</td>
+					<td>基于 TensorFlow 的高性能量化金融库，面向定价、风险和可微分计算，更偏金融工程与研究。</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="国内量化生态">国内量化生态</h2>
+<p>国内生态必须拆成两部分：一类是 <strong>GitHub 开源项目</strong>，另一类是 <strong>券商或厂商提供的商业量化终端/API</strong>。QMT 和 PTrade 属于后者，没有可用 Star 衡量其真实影响力。</p>
+<h3 id="国内有影响力的-github-项目">国内有影响力的 GitHub 项目</h3>
+<table>
+	<thead>
+			<tr>
+					<th>项目</th>
+					<th style="text-align: right">约 Star</th>
+					<th>类型</th>
+					<th>维护判断</th>
+					<th>核心特点</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="https://github.com/ZhuLinsen/daily_stock_analysis">daily_stock_analysis</a></td>
+					<td style="text-align: right"><strong>63.1K</strong></td>
+					<td>LLM 股票分析</td>
+					<td>活跃/新项目</td>
+					<td>面向 A/H/美股的多源行情、新闻、LLM 分析和推送系统。2026 年才创建，Star 与 Fork 增长极快，应把它视为高热度新项目，而不是已经长期验证的量化基础设施。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/vnpy/vnpy">vn.py / VeighNa</a></td>
+					<td style="text-align: right"><strong>44.6K</strong></td>
+					<td>交易平台框架</td>
+					<td>活跃</td>
+					<td>国内开源实盘交易框架的代表，事件驱动、Gateway 和 App 插件体系成熟，覆盖 CTA、套利、期权、组合策略和多类交易接口。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/hsliuping/TradingAgents-CN">TradingAgents-CN</a></td>
+					<td style="text-align: right"><strong>约 30.8K</strong></td>
+					<td>中文 LLM 投研</td>
+					<td>活跃</td>
+					<td>TradingAgents 的中文增强版，强化 A 股、中文模型和部署体验。仓库明确定位研究学习；部分目录采用专有授权，商用前必须核对许可证。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/akfamily/akshare">AKShare</a></td>
+					<td style="text-align: right"><strong>22.1K</strong></td>
+					<td>中国市场数据</td>
+					<td>活跃</td>
+					<td>A 股、期货、基金、债券、宏观等数据接口覆盖广、使用门槛低。很多接口依赖第三方网页数据源，生产系统应做缓存、校验和容灾。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/UFund-Me/Qbot">Qbot</a></td>
+					<td style="text-align: right"><strong>18.3K</strong></td>
+					<td>AI 量化研究</td>
+					<td>有更新</td>
+					<td>集成多种策略、模型、论文和 Notebook 的本地研究平台，适合学习和实验；工程完整度需按具体模块评估。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/bbfamily/abu">Abu / abupy</a></td>
+					<td style="text-align: right"><strong>18.2K</strong></td>
+					<td>量化教学/框架</td>
+					<td>维护较慢</td>
+					<td>国内早期影响很大的 Python 量化项目，覆盖股票、期权、期货、Crypto 和机器学习，更适合学习既有方法和历史生态。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/xbtlin/ai-berkshire">ai-berkshire</a></td>
+					<td style="text-align: right"><strong>15.6K</strong></td>
+					<td>AI 价值投资研究</td>
+					<td>活跃/新项目</td>
+					<td>基于 Claude Code、Codex 和多 Agent 的价值投资研究工作流，偏基本面投研，不是传统量化回测或实盘引擎。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/yutiansut/QUANTAXIS">QUANTAXIS</a></td>
+					<td style="text-align: right"><strong>11.0K</strong></td>
+					<td>本地量化解决方案</td>
+					<td>有更新</td>
+					<td>覆盖数据、回测、交易和分布式组件。原 <code>QUANTAXIS/QUANTAXIS</code> 地址已重定向到 <code>yutiansut/QUANTAXIS</code>。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/OpenByteInc/QuantDinger">QuantDinger</a></td>
+					<td style="text-align: right"><strong>10.8K</strong></td>
+					<td>AI Trading OS</td>
+					<td>活跃/新项目</td>
+					<td>本地优先，整合研究、策略、回测、模拟/实盘和 Agent。功能面广但项目较新，生产使用前要重点验证稳定性和接口质量。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/ricequant/rqalpha">RQAlpha</a></td>
+					<td style="text-align: right"><strong>6.7K</strong></td>
+					<td>A 股回测框架</td>
+					<td>活跃</td>
+					<td>RiceQuant 开源的 Python 回测框架，Mod 扩展架构清晰，对 A 股、期货规则支持较友好。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/wondertrader/wondertrader">WonderTrader</a></td>
+					<td style="text-align: right"><strong>6.3K</strong></td>
+					<td>量化研发/交易框架</td>
+					<td>有更新</td>
+					<td>C++ 核心的一站式量化框架，覆盖 CTA/HFT、回测与实盘，重视低延迟和国内市场适配。</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/waditu/tushare">TuShare</a></td>
+					<td style="text-align: right"><strong>约 15K</strong></td>
+					<td>中国市场数据</td>
+					<td>服务持续、仓库节奏较慢</td>
+					<td>国内使用广泛的股票、期货等数据服务。GitHub 仓库只是客户端入口，实际能力、积分和权限以 <a href="https://tushare.pro/">TuShare Pro</a> 为准。</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>国内榜没有机械按 Star 排序到底：TuShare 的核心影响力来自数据服务而不仅是 GitHub 客户端；QMT、PTrade 更不能用 GitHub Star 衡量。</p>
+</blockquote>
+<h3 id="qmtptrade-等国内实盘平台api">QMT、PTrade 等国内实盘平台/API</h3>
+<table>
+	<thead>
+			<tr>
+					<th>平台</th>
+					<th>是否开源 GitHub 项目</th>
+					<th>运行方式</th>
+					<th>适合场景</th>
+					<th>主要限制/注意点</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>QMT / miniQMT / XtQuant</strong></td>
+					<td><strong>否</strong>；社区有 <a href="https://github.com/atompilot/qmt-bridge">qmt-bridge</a> 等封装</td>
+					<td>QMT/miniQMT 客户端通常运行在本地 Windows，Python 通过 <code>xtquant</code> 与客户端交互</td>
+					<td>A 股、ETF、可转债、两融等行情和实盘；适合希望数据、研究代码和执行都掌握在本地的个人/团队</td>
+					<td>需要券商开通权限；API、品种和行情权限因券商版本而异；客户端需要保持运行。迅投官方文档说明 XtQuant 包含 <code>XtData</code> 行情模块和 <code>XtTrader</code> 交易模块。参见 <a href="https://dict.thinktrader.net/nativeApi/start_now.html">迅投知识库</a>。</td>
+			</tr>
+			<tr>
+					<td><strong>PTrade</strong></td>
+					<td><strong>否</strong>；社区有 <a href="https://github.com/kay-ou/ptradeAPI">ptradeAPI</a>、<a href="https://github.com/kay-ou/SimTradeLab">SimTradeLab</a> 等文档或兼容框架</td>
+					<td>典型模式是券商侧托管运行；厂商在 2026 年披露已具备云端/本地双模式，最终能力仍取决于券商部署版本</td>
+					<td>A 股量化策略、回测、仿真和券商实盘；适合不想自己维护常驻交易主机的用户</td>
+					<td>券商之间的 Python 版本、内置库、回测、外网访问、L2 和业务权限差异明显；开通门槛也由券商决定。参见 <a href="https://www.gslb.cjsc.com.cn/main/software/index.shtml">长江证券 PTrade</a>、<a href="https://www.xcsc.com/main/privateplacementservice/gsssystem/ptrade/index.shtml">湘财证券 PTrade</a> 和 <a href="https://yuanchuang.10jqka.com.cn/20260616/c677507572.shtml">恒生电子相关回复</a>。</td>
+			</tr>
+			<tr>
+					<td><strong>XTP</strong></td>
+					<td>核心柜台/服务不是普通开源项目，官方提供 API/示例</td>
+					<td>本地策略进程连接券商 XTP 交易与行情服务</td>
+					<td>需要更直接交易 API、自己搭建事件引擎和风控的专业用户</td>
+					<td>更接近底层交易通道，不像 QMT/PTrade 那样提供完整研究工作台；开户、权限和版本依券商。</td>
+			</tr>
+			<tr>
+					<td><strong>CTP</strong></td>
+					<td>核心 API 非开源，存在大量开源封装</td>
+					<td>本地策略进程连接期货公司 CTP 前置</td>
+					<td>国内期货、期权实盘，是 vn.py 等框架的重要 Gateway 生态</td>
+					<td>需要期货公司账户与前置地址；行情、交易、穿透式监管和版本兼容需要单独处理。</td>
+			</tr>
+	</tbody>
+</table>
+<p>QMT 与 PTrade 的核心差别可以简单概括为：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>QMT / miniQMT：本地客户端 + XtQuant API，开发自由度通常更高
+</span></span><span style="display:flex;"><span>PTrade：券商平台托管为主，运维更省，但环境和权限更受券商版本约束
+</span></span></code></pre></div><p>如果准备实盘，不能只问“支持不支持 QMT/PTrade”，还应向开户券商确认：</p>
+<ul>
+<li>是否开放 Python 策略、外部 Python API 和实盘下单权限；</li>
+<li>支持的证券品种、两融、ETF 申赎、可转债、期权和算法单范围；</li>
+<li>行情级别、历史数据长度、频率限制和 L2 权限；</li>
+<li>Python 版本、可安装第三方库范围以及是否允许访问外网；</li>
+<li>回测、仿真和实盘环境的 API 差异；</li>
+<li>断线重连、订单回报、风控限制、异常交易监控和费用。</li>
+</ul>
+<h2 id="如果是为了研究量化系统架构">如果是为了研究量化系统架构</h2>
+<p>单纯按 Star 排序会误导：<strong>98.5K 的 TradingAgents 并不代表它比 21.2K 的 LEAN 更适合生产交易。</strong></p>
+<p>建议按目标阅读：</p>
+<ol>
+<li>
+<p><strong>工业级交易引擎：NautilusTrader、LEAN</strong><br>
+重点看事件总线、订单状态机、Portfolio/Risk/Execution 分层，以及回测和实盘的一致性。</p>
+</li>
+<li>
+<p><strong>中国市场实盘框架：vn.py、WonderTrader</strong><br>
+重点看 Gateway、EventEngine、策略 App、CTA/HFT 以及国内柜台接口适配。</p>
+</li>
+<li>
+<p><strong>AI 量化研究：Qlib + RD-Agent</strong><br>
+重点看 Data → Feature → Dataset → Model → Signal → Portfolio → Backtest → Evaluation 的完整研发链路。</p>
+</li>
+<li>
+<p><strong>高速参数研究：vectorbt</strong><br>
+适合多资产、多参数和策略搜索；最终成交仿真仍应交给更严格的事件驱动引擎复核。</p>
+</li>
+<li>
+<p><strong>传统 Python 回测：Backtrader、Zipline-reloaded、RQAlpha、backtesting.py</strong><br>
+分别代表经典事件驱动、Quantopian 生态延续、中国市场规则和轻量原型路线。</p>
+</li>
+<li>
+<p><strong>国内券商实盘：QMT 或 PTrade</strong><br>
+研究框架可以独立选择，执行层再接 QMT/XtQuant、PTrade、XTP 或 CTP；不要把券商终端和研究引擎强耦合。</p>
+</li>
+</ol>
+<h2 id="按方向速览">按方向速览</h2>
+<table>
+	<thead>
+			<tr>
+					<th>方向</th>
+					<th>优先关注</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>工业级 Trading Engine</strong></td>
+					<td><strong>NautilusTrader / LEAN / vn.py / WonderTrader</strong></td>
+			</tr>
+			<tr>
+					<td><strong>传统 Backtesting</strong></td>
+					<td><strong>Backtrader / Zipline-reloaded / RQAlpha / backtesting.py</strong></td>
+			</tr>
+			<tr>
+					<td><strong>高速 Research / 参数搜索</strong></td>
+					<td><strong>vectorbt</strong></td>
+			</tr>
+			<tr>
+					<td><strong>AI Quant / Machine Learning</strong></td>
+					<td><strong>Qlib / FinRL / RD-Agent</strong></td>
+			</tr>
+			<tr>
+					<td><strong>LLM / Agent 投研</strong></td>
+					<td><strong>TradingAgents / FinGPT / TradingAgents-CN / daily_stock_analysis / ai-berkshire</strong></td>
+			</tr>
+			<tr>
+					<td><strong>金融工程 / 定价</strong></td>
+					<td><strong>QuantLib / gs-quant / tf-quant-finance</strong></td>
+			</tr>
+			<tr>
+					<td><strong>Crypto Trading</strong></td>
+					<td><strong>Freqtrade / CCXT / Hummingbot / NautilusTrader</strong></td>
+			</tr>
+			<tr>
+					<td><strong>全球数据入口</strong></td>
+					<td><strong>OpenBB / yfinance</strong></td>
+			</tr>
+			<tr>
+					<td><strong>中国市场数据</strong></td>
+					<td><strong>AKShare / TuShare</strong></td>
+			</tr>
+			<tr>
+					<td><strong>中国市场实盘通道</strong></td>
+					<td><strong>QMT/XtQuant / PTrade / XTP / CTP</strong></td>
+			</tr>
+			<tr>
+					<td><strong>资料导航</strong></td>
+					<td><strong>awesome-quant / machine-learning-for-trading</strong></td>
+			</tr>
+	</tbody>
+</table>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

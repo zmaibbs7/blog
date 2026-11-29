@@ -1,0 +1,2216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>wondertrader | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>wondertrader</h1>
+    <div class="content"><p>下面这份分析我按 <strong>2026-08-26 当前 GitHub <code>master</code> 的源码结构</strong>来讲。重点不是把目录翻译一遍，而是建立一套以后读源码时能反复使用的“心智模型”。</p>
+<p>WonderTrader 官方把自己定义为一个以 C++ 为核心、覆盖数据落地、回测、实盘、运营调度的量化交易框架；当前 README 把交易引擎分为 CTA、SEL、HFT、UFT 四类，并明确强调“策略设置目标仓位、后台执行”“目标仓位合并执行”“策略理论部位独立存储”。这几句话实际上已经把整个架构最核心的思想说出来了。(<a href="https://github.com/wondertrader/wondertrader" title="GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="一先建立最重要的总心智模型">一、先建立最重要的总心智模型</h1>
+<p>如果只记一句话：</p>
+<blockquote>
+<p><strong>WonderTrader 本质上是一个事件驱动的交易运行时（runtime），它把“行情 → 策略 → 理论目标仓位 → 组合目标仓位 → 执行算法 → 柜台订单”拆成多个可替换层。</strong></p>
+</blockquote>
+<p>尤其是 CTA/SEL，不应该把它理解成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>策略
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>下单
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>交易所
+</span></span></code></pre></div><p>而应该理解成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                    ┌──────────── 基础数据 ─────────────┐
+</span></span><span style="display:flex;"><span>                    │ 合约 / 品种 / Session / 主力映射 │
+</span></span><span style="display:flex;"><span>                    └───────────────────────────────────┘
+</span></span><span style="display:flex;"><span>                                   │
+</span></span><span style="display:flex;"><span>行情柜台
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>IParserApi
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>ParserXXX
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>ParserAdapter
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>┌────────────────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│                WtCore Engine               │
+</span></span><span style="display:flex;"><span>│                                            │
+</span></span><span style="display:flex;"><span>│   WtDtMgr ──► Strategy Context ──► Strategy│
+</span></span><span style="display:flex;"><span>│                   │                        │
+</span></span><span style="display:flex;"><span>│                   │ 目标仓位               │
+</span></span><span style="display:flex;"><span>│                   ▼                        │
+</span></span><span style="display:flex;"><span>│            理论仓位 / Signal               │
+</span></span><span style="display:flex;"><span>│                   │                        │
+</span></span><span style="display:flex;"><span>│         多策略汇总、过滤、路由              │
+</span></span><span style="display:flex;"><span>│                   ▼                        │
+</span></span><span style="display:flex;"><span>│             WtExecuterMgr                  │
+</span></span><span style="display:flex;"><span>└───────────────────┬────────────────────────┘
+</span></span><span style="display:flex;"><span>                    │
+</span></span><span style="display:flex;"><span>                    ▼
+</span></span><span style="display:flex;"><span>             WtLocalExecuter
+</span></span><span style="display:flex;"><span>                    │
+</span></span><span style="display:flex;"><span>              ExecuteUnit
+</span></span><span style="display:flex;"><span>                    │
+</span></span><span style="display:flex;"><span>          buy / sell / cancel
+</span></span><span style="display:flex;"><span>                    ▼
+</span></span><span style="display:flex;"><span>              TraderAdapter
+</span></span><span style="display:flex;"><span>                    │
+</span></span><span style="display:flex;"><span>              ITraderApi
+</span></span><span style="display:flex;"><span>                    │
+</span></span><span style="display:flex;"><span>              TraderXXX
+</span></span><span style="display:flex;"><span>                    │
+</span></span><span style="display:flex;"><span>                    ▼
+</span></span><span style="display:flex;"><span>                 柜台
+</span></span></code></pre></div><p>所以整个框架可以拆成六个问题：</p>
+<table>
+	<thead>
+			<tr>
+					<th>问题</th>
+					<th>WonderTrader 对应层</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>行情从哪里来？</td>
+					<td><code>Parser*</code></td>
+			</tr>
+			<tr>
+					<td>行情、K线、基础数据放哪里？</td>
+					<td><code>WtDtCore / WtDtMgr / WTSTools</code></td>
+			</tr>
+			<tr>
+					<td>谁运行策略？</td>
+					<td><code>WtCore</code> + <code>*StraContext</code></td>
+			</tr>
+			<tr>
+					<td>策略想持有什么？</td>
+					<td><code>ICtaStraCtx</code> / 理论仓位 / signal</td>
+			</tr>
+			<tr>
+					<td>怎么把目标仓位变成订单？</td>
+					<td><code>WtExecMgr / WtLocalExecuter / ExecuteUnit</code></td>
+			</tr>
+			<tr>
+					<td>订单怎么送到券商/期货公司？</td>
+					<td><code>TraderAdapter / ITraderApi / Trader*</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>这六层搞清楚，WonderTrader 的 70% 就已经通了。</p>
+<hr>
+<h1 id="二源码目录到底应该怎么看">二、源码目录到底应该怎么看</h1>
+<p>当前 <code>src</code> 中官方 README 将源码大致划成 Backtest、BaseLibs、DataKit、Parsers、Plugins、Product、Traders、UltraFT 等区域。值得注意的是，README 的目录描述有一定历史痕迹：它说接口主要位于 <code>Share</code>，但当前源码树中大量关键公共接口事实上集中在 <code>src/Includes</code>。因此你读源码时应该把 <strong><code>Includes + Share + WTSUtils + WTSTools</code> 一起看成底座层</strong>。(<a href="https://github.com/wondertrader/wondertrader/tree/master/src" title="wondertrader/src at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<table>
+	<thead>
+			<tr>
+					<th>层</th>
+					<th>关键目录</th>
+					<th>核心职责</th>
+					<th style="text-align: right">建议阅读优先级</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>接口/领域模型</td>
+					<td><code>Includes</code></td>
+					<td>Strategy、Context、Parser、Trader、Executer、行情结构定义</td>
+					<td style="text-align: right">★★★★★</td>
+			</tr>
+			<tr>
+					<td>基础工具</td>
+					<td><code>Share</code></td>
+					<td>DLL、时间、字符串、代码转换、基础模板</td>
+					<td style="text-align: right">★★★</td>
+			</tr>
+			<tr>
+					<td>通用设施</td>
+					<td><code>WTSTools</code></td>
+					<td>日志、基础数据管理、数据工厂等</td>
+					<td style="text-align: right">★★★★</td>
+			</tr>
+			<tr>
+					<td>数据接入/落地</td>
+					<td><code>WtDtCore</code></td>
+					<td>行情写入、广播、数据服务</td>
+					<td style="text-align: right">★★★</td>
+			</tr>
+			<tr>
+					<td>实盘数据管理</td>
+					<td><code>WtCore/WtDtMgr*</code></td>
+					<td>实盘 Tick/K线缓存、读取、重采样</td>
+					<td style="text-align: right">★★★★</td>
+			</tr>
+			<tr>
+					<td>行情插件</td>
+					<td><code>Parser*</code></td>
+					<td>不同柜台行情 → WT 标准行情</td>
+					<td style="text-align: right">★★★★</td>
+			</tr>
+			<tr>
+					<td>实盘核心</td>
+					<td><code>WtCore</code></td>
+					<td>CTA/SEL/HFT Engine、Context、执行管理</td>
+					<td style="text-align: right">★★★★★</td>
+			</tr>
+			<tr>
+					<td>策略插件</td>
+					<td><code>Wt*Cta/Hft/SelStraFact</code></td>
+					<td>C++ 策略动态加载</td>
+					<td style="text-align: right">★★★</td>
+			</tr>
+			<tr>
+					<td>执行插件</td>
+					<td><code>WtExeFact</code></td>
+					<td>目标仓位 → 订单算法</td>
+					<td style="text-align: right">★★★★★</td>
+			</tr>
+			<tr>
+					<td>交易插件</td>
+					<td><code>Trader*</code></td>
+					<td>WT 标准交易接口 → 柜台 API</td>
+					<td style="text-align: right">★★★★</td>
+			</tr>
+			<tr>
+					<td>回测</td>
+					<td><code>WtBtCore</code></td>
+					<td>历史数据重放、模拟 Context、撮合</td>
+					<td style="text-align: right">★★★★★</td>
+			</tr>
+			<tr>
+					<td>极速交易</td>
+					<td><code>WtUftCore</code></td>
+					<td>独立的超低延时路径</td>
+					<td style="text-align: right">★★</td>
+			</tr>
+			<tr>
+					<td>跨语言</td>
+					<td><code>WtPorter/WtBtPorter/WtDtPorter</code></td>
+					<td>C ABI 导出</td>
+					<td style="text-align: right">★★★</td>
+			</tr>
+			<tr>
+					<td>Python</td>
+					<td><code>wtpy</code></td>
+					<td>Python Engine/Context/Strategy 封装</td>
+					<td style="text-align: right">理解 C++ 后读</td>
+			</tr>
+	</tbody>
+</table>
+<p><code>src/Includes</code> 里的文件名本身就非常适合作为“框架接口索引”：例如 <code>ICtaStraCtx.h</code>、<code>IHftStraCtx.h</code>、<code>ISelStraCtx.h</code>、<code>IParserApi.h</code>、<code>ITraderApi.h</code>、<code>IDataReader.h</code>、<code>IDataWriter.h</code>、<code>ExecuteDefs.h</code>。(<a href="https://github.com/wondertrader/wondertrader/tree/master/src/Includes" title="wondertrader/src/Includes at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="三wondertrader-最核心的概念strategy-和-context-不是一回事">三、WonderTrader 最核心的概念：Strategy 和 Context 不是一回事</h1>
+<p>这是读源码时第一个必须跨过去的坎。</p>
+<h2 id="1-strategy-是算法">1. Strategy 是“算法”</h2>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">CtaStrategy</span>
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    on_init(...)
+</span></span><span style="display:flex;"><span>    on_tick(...)
+</span></span><span style="display:flex;"><span>    on_bar(...)
+</span></span><span style="display:flex;"><span>    on_schedule(...)
+</span></span><span style="display:flex;"><span>};
+</span></span></code></pre></div><p>Strategy 本身描述：</p>
+<blockquote>
+<p>收到什么事件以后，我的交易逻辑怎么算？</p>
+</blockquote>
+<p>而不是负责整个交易系统。</p>
+<p><code>CtaStrategyDefs.h</code> 定义 Strategy 以及 Strategy Factory；框架通过工厂动态创建策略对象。</p>
+<hr>
+<h2 id="2-context-是策略运行环境">2. Context 是“策略运行环境”</h2>
+<p>CTA 的接口是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ICtaStraCtx
+</span></span></code></pre></div><p>它向策略提供：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>当前时间
+</span></span><span style="display:flex;"><span>当前价格
+</span></span><span style="display:flex;"><span>Tick
+</span></span><span style="display:flex;"><span>K线
+</span></span><span style="display:flex;"><span>资金
+</span></span><span style="display:flex;"><span>理论仓位
+</span></span><span style="display:flex;"><span>交易明细
+</span></span><span style="display:flex;"><span>订阅行情
+</span></span><span style="display:flex;"><span>设置目标仓位
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>同时它也接收生命周期事件：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>on_init
+</span></span><span style="display:flex;"><span>on_session_begin
+</span></span><span style="display:flex;"><span>on_session_end
+</span></span><span style="display:flex;"><span>on_tick
+</span></span><span style="display:flex;"><span>on_bar
+</span></span><span style="display:flex;"><span>on_schedule
+</span></span></code></pre></div><p>真正运行时通常是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtCtaEngine
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>CtaStraContext
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>CtaStrategy
+</span></span></code></pre></div><p>例如 <code>CtaStraContext::on_bar()</code> 最终调用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>_strategy-&gt;on_bar(this, ...)
+</span></span></code></pre></div><p><code>on_schedule()</code> 则转发成 Strategy 的 schedule 回调。也就是说：</p>
+<blockquote>
+<p><strong>Context 是 Engine 和 Strategy 之间的一层 runtime adapter。</strong></p>
+</blockquote>
+<hr>
+<h1 id="四为什么一定要有-context">四、为什么一定要有 Context？</h1>
+<p>如果没有 Context，策略很容易写成这样：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span> ├── 直接读数据库
+</span></span><span style="display:flex;"><span> ├── 自己缓存K线
+</span></span><span style="display:flex;"><span> ├── 自己维护仓位
+</span></span><span style="display:flex;"><span> ├── 自己处理交易日
+</span></span><span style="display:flex;"><span> ├── 自己连Trader
+</span></span><span style="display:flex;"><span> └── 自己下单
+</span></span></code></pre></div><p>后果就是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>策略逻辑
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>数据逻辑
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>账户逻辑
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>执行逻辑
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>环境逻辑
+</span></span></code></pre></div><p>全部耦合。</p>
+<p>WonderTrader 则变成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>ICtaStraCtx
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ├── 数据
+</span></span><span style="display:flex;"><span>   ├── 时间
+</span></span><span style="display:flex;"><span>   ├── 仓位
+</span></span><span style="display:flex;"><span>   ├── 资金
+</span></span><span style="display:flex;"><span>   └── 信号
+</span></span></code></pre></div><p>于是 Strategy 更接近：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (...)
+</span></span><span style="display:flex;"><span>    ctx<span style="color:#f92672">-&gt;</span>stra_set_position(code, <span style="color:#ae81ff">1</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>    ctx<span style="color:#f92672">-&gt;</span>stra_set_position(code, <span style="color:#ae81ff">0</span>);
+</span></span></code></pre></div><h3 id="优点">优点</h3>
+<p>Strategy 不必知道：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP?
+</span></span><span style="display:flex;"><span>XTP?
+</span></span><span style="display:flex;"><span>股票?
+</span></span><span style="display:flex;"><span>期货?
+</span></span><span style="display:flex;"><span>回测?
+</span></span><span style="display:flex;"><span>实盘?
+</span></span><span style="display:flex;"><span>数据存在文件还是内存?
+</span></span><span style="display:flex;"><span>订单由哪个账户执行?
+</span></span></code></pre></div><p>同一策略接口才有可能被实盘 Context 和回测 Context 同时复用。</p>
+<h3 id="缺点">缺点</h3>
+<p>Context 会逐渐变成一个非常大的 Facade。</p>
+<p>所以你打开：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ICtaStraCtx.h
+</span></span><span style="display:flex;"><span>CtaStraBaseCtx.cpp
+</span></span></code></pre></div><p>会发现它们承担很多事情。</p>
+<p>这是典型的：</p>
+<blockquote>
+<p><strong>降低策略复杂度，代价是增加框架运行时复杂度。</strong></p>
+</blockquote>
+<hr>
+<h1 id="五真正的架构灵魂目标仓位不是订单">五、真正的架构灵魂：目标仓位不是订单</h1>
+<p>这是整个 WonderTrader 最值得理解的地方。</p>
+<p>用户写：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>ctx<span style="color:#f92672">-&gt;</span>stra_set_position(<span style="color:#e6db74">&#34;SHFE.rb.HOT&#34;</span>, <span style="color:#ae81ff">3</span>);
+</span></span></code></pre></div><p>直觉很容易认为：</p>
+<blockquote>
+<p>买 3 手。</p>
+</blockquote>
+<p>其实不是。</p>
+<p>它表达的是：</p>
+<blockquote>
+<p><strong>我这个策略现在希望自己的理论目标仓位变成 +3。</strong></p>
+</blockquote>
+<p>源码中 <code>CtaStraBaseCtx::stra_set_position()</code> 对普通目标仓位调用 <code>append_signal()</code>，先写入 signal；只有条件单等特殊模式走另一套逻辑。</p>
+<p>因此，WonderTrader 中至少要分清：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>① Strategy theoretical position
+</span></span><span style="display:flex;"><span>        策略理论仓位
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>② Portfolio target position
+</span></span><span style="display:flex;"><span>        组合聚合目标仓位
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>③ Executor target position
+</span></span><span style="display:flex;"><span>        某执行通道目标仓位
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>④ Broker actual position
+</span></span><span style="display:flex;"><span>        柜台真实仓位
+</span></span></code></pre></div><p>不要把它们混成一个“position”。</p>
+<hr>
+<h1 id="六举个例子你马上就会理解为什么这样设计">六、举个例子，你马上就会理解为什么这样设计</h1>
+<p>假设两个策略交易同一个 rb：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy A       +10
+</span></span><span style="display:flex;"><span>Strategy B        -6
+</span></span></code></pre></div><p>如果策略各自直接下单：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A：买10
+</span></span><span style="display:flex;"><span>B：卖6
+</span></span></code></pre></div><p>组合层实际上只需要：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>+10 + (-6) = +4
+</span></span></code></pre></div><p>所以 WonderTrader 可以把组合目标变成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Portfolio target = +4
+</span></span></code></pre></div><p>Broker 最终只需要持有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>+4
+</span></span></code></pre></div><p>而内部仍然保留：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A theoretical = +10
+</span></span><span style="display:flex;"><span>B theoretical = -6
+</span></span></code></pre></div><p>这就是官方所谓：</p>
+<blockquote>
+<p><strong>目标仓位合并执行 + 理论部位独立存储。</strong></p>
+</blockquote>
+<p>官方说明明确把这样设计的收益描述为避免自成交、减少保证金和佣金开销。(<a href="https://github.com/wondertrader/wondertrader" title="GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="七这实际上是在-alpha-和-execution-中间引入了一种ir">七、这实际上是在 Alpha 和 Execution 中间引入了一种“IR”</h1>
+<p>如果用编译器概念理解，会非常漂亮：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy logic
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     │ compile
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>Target Position
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     │ optimize / merge / filter / route
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>Execution Plan
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     │ lower
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>Orders
+</span></span></code></pre></div><p>这里：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>目标仓位 Target Position
+</span></span></code></pre></div><p>就非常像一种 <strong>Intermediate Representation，IR</strong>。</p>
+<p>Strategy 不回答：</p>
+<blockquote>
+<p>怎样成交？</p>
+</blockquote>
+<p>它只回答：</p>
+<blockquote>
+<p>我要什么结果？</p>
+</blockquote>
+<p>Execution 不回答：</p>
+<blockquote>
+<p>为什么要买？</p>
+</blockquote>
+<p>它只回答：</p>
+<blockquote>
+<p>怎样高效地从当前仓位走到目标仓位？</p>
+</blockquote>
+<p>这是 WonderTrader 最重要的架构解耦。</p>
+<hr>
+<h1 id="八cta-一次完整的定时计算调用链">八、CTA 一次完整的定时计算调用链</h1>
+<p>源码中最值得跟的一条主链就是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Ticker / 时间推进
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>WtCtaEngine::on_schedule()
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ├── Context A::on_schedule()
+</span></span><span style="display:flex;"><span>        │          │
+</span></span><span style="display:flex;"><span>        │          ▼
+</span></span><span style="display:flex;"><span>        │      Strategy A::on_schedule()
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ├── Context B::on_schedule()
+</span></span><span style="display:flex;"><span>        │          │
+</span></span><span style="display:flex;"><span>        │          ▼
+</span></span><span style="display:flex;"><span>        │      Strategy B::on_schedule()
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>等待策略计算完毕
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>ctx-&gt;enum_position()
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>读取每个策略理论目标
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>filter
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>HOT/2ND等连续合约映射到真实合约
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>target_pos[realCode] += qty
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>组合轧差
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>WtExecuterMgr
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>Executer
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>ExecuteUnit
+</span></span></code></pre></div><p><code>WtCtaEngine::on_schedule()</code> 的源码甚至明确写了：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>先并发所有 on_schedule
+</span></span><span style="display:flex;"><span>然后 wait 所有任务结束
+</span></span><span style="display:flex;"><span>最后统一读取全部持仓
+</span></span></code></pre></div><p>之后通过 <code>ctx-&gt;enum_position()</code> 获取各策略目标。(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtCore/WtCtaEngine.cpp" title="wondertrader/src/WtCore/WtCtaEngine.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<p>这说明设计意图非常清楚：</p>
+<blockquote>
+<p><strong>Strategy Calculation 和 Portfolio Construction 是两个阶段。</strong></p>
+</blockquote>
+<hr>
+<h1 id="九为什么不能策略算完一个就马上执行一个">九、为什么不能策略算完一个就马上执行一个？</h1>
+<p>假设：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A：+100
+</span></span><span style="display:flex;"><span>B：-100
+</span></span></code></pre></div><p>如果：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A算完 → 买100
+</span></span><span style="display:flex;"><span>B算完 → 卖100
+</span></span></code></pre></div><p>就做了两笔毫无意义的交易。</p>
+<p>如果先全部计算：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A = +100
+</span></span><span style="display:flex;"><span>B = -100
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>aggregate = 0
+</span></span></code></pre></div><p>则：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>实际订单 = 0
+</span></span></code></pre></div><p>所以 CTA Engine 中的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>schedule all strategies
+</span></span><span style="display:flex;"><span>         ↓
+</span></span><span style="display:flex;"><span>wait
+</span></span><span style="display:flex;"><span>         ↓
+</span></span><span style="display:flex;"><span>enumerate all theoretical positions
+</span></span><span style="display:flex;"><span>         ↓
+</span></span><span style="display:flex;"><span>aggregate
+</span></span></code></pre></div><p>不是偶然实现，而是机构级组合管理要求导致的结构。</p>
+<hr>
+<h1 id="十但-stra_set_position-又不是永远等到下一轮-schedule">十、但 <code>stra_set_position()</code> 又不是永远等到下一轮 schedule</h1>
+<p>这里源码有一个容易忽略的细节。</p>
+<p><code>stra_set_position()</code> 调 <code>append_signal()</code> 时，会根据：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>_is_in_schedule
+</span></span></code></pre></div><p>区别 signal 类型。</p>
+<p>而 Context 内部在 Tick/条件信号触发等情况下，还存在即时的 theoretical position change 处理。</p>
+<p>所以不要形成错误模型：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>stra_set_position()
+</span></span><span style="display:flex;"><span>    永远等 schedule 才执行
+</span></span></code></pre></div><p>正确理解是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>定时策略主路径：
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>signal
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>统一汇总
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>execution
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>盘中/条件触发：
+</span></span><span style="display:flex;"><span>signal
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>理论仓位变化
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Engine 增量 position change
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Execution
+</span></span></code></pre></div><p>也就是说它同时支持：</p>
+<blockquote>
+<p><strong>批量 target reconciliation + event-driven incremental update。</strong></p>
+</blockquote>
+<hr>
+<h1 id="十一wtrunner整个实盘程序的-composition-root">十一、WtRunner：整个实盘程序的 Composition Root</h1>
+<p>读源码，我非常建议第二步就看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>src/WtRunner/WtRunner.cpp
+</span></span></code></pre></div><p>因为它是整个系统的“装配中心”。</p>
+<p>当前源码的配置初始化顺序可以概括为：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtRunner::config()
+</span></span><span style="display:flex;"><span>       │
+</span></span><span style="display:flex;"><span>       ├── load session
+</span></span><span style="display:flex;"><span>       ├── load commodity
+</span></span><span style="display:flex;"><span>       ├── load contract
+</span></span><span style="display:flex;"><span>       ├── load holiday
+</span></span><span style="display:flex;"><span>       ├── load hot rules
+</span></span><span style="display:flex;"><span>       │
+</span></span><span style="display:flex;"><span>       ├── initEngine()
+</span></span><span style="display:flex;"><span>       ├── initDataMgr()
+</span></span><span style="display:flex;"><span>       ├── initActionPolicy()
+</span></span><span style="display:flex;"><span>       │
+</span></span><span style="display:flex;"><span>       ├── initParsers()
+</span></span><span style="display:flex;"><span>       ├── initTraders()
+</span></span><span style="display:flex;"><span>       ├── initExecuters()
+</span></span><span style="display:flex;"><span>       └── initStrategies()
+</span></span></code></pre></div><p>源码确实先载入 session、commodity、contract 等基础数据，再初始化 Engine 和 DataMgr，随后行情、交易、执行、策略组件依配置装配起来。(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtRunner/WtRunner.cpp" title="wondertrader/src/WtRunner/WtRunner.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<p>最后运行阶段可以抽象为：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>_parsers.run()
+</span></span><span style="display:flex;"><span>_traders.run()
+</span></span><span style="display:flex;"><span>_engine-&gt;run()
+</span></span></code></pre></div><p>也就是说 <code>WtRunner</code> 本身不是交易逻辑，它是：</p>
+<blockquote>
+<p><strong>Composition Root / Bootstrapper。</strong></p>
+</blockquote>
+<p>以后遇到“不知道某个对象是在哪里 new 出来的”，第一反应：</p>
+<blockquote>
+<p>去 <code>WtRunner</code> 找初始化。</p>
+</blockquote>
+<hr>
+<h1 id="十二engine-是什么">十二、Engine 是什么？</h1>
+<p>可以把 Engine 理解为：</p>
+<blockquote>
+<p><strong>一个交易环境的 Orchestrator + Event Dispatcher。</strong></p>
+</blockquote>
+<p>Engine 大致控制：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>当前交易日
+</span></span><span style="display:flex;"><span>当前时间
+</span></span><span style="display:flex;"><span>Session 生命周期
+</span></span><span style="display:flex;"><span>行情事件
+</span></span><span style="display:flex;"><span>Bar事件
+</span></span><span style="display:flex;"><span>策略调度
+</span></span><span style="display:flex;"><span>Context
+</span></span><span style="display:flex;"><span>数据管理
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>连续合约映射
+</span></span><span style="display:flex;"><span>Filter/Risk
+</span></span></code></pre></div><p>但是不同 Engine 的职责明显不同。</p>
+<p>官方当前描述是：CTA 为事件+时间驱动，SEL 为时间驱动，HFT/UFT 偏事件驱动。README 中的微秒/纳秒延迟数据应该理解为项目方给出的性能描述，不应直接视为你自己硬件和交易链路上的保证。(<a href="https://github.com/wondertrader/wondertrader" title="GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="十三四种-engine-不是同一种-engine-换参数">十三、四种 Engine 不是“同一种 Engine 换参数”</h1>
+<table>
+	<thead>
+			<tr>
+					<th>Engine</th>
+					<th>核心模型</th>
+					<th>更适合</th>
+					<th>订单关系</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>CTA</td>
+					<td>事件 + 时间</td>
+					<td>少标的、择时、套利</td>
+					<td>target position → executor</td>
+			</tr>
+			<tr>
+					<td>SEL</td>
+					<td>时间调度</td>
+					<td>多标的、截面/选股</td>
+					<td>target position → executor</td>
+			</tr>
+			<tr>
+					<td>HFT</td>
+					<td>强事件驱动</td>
+					<td>高频/低延迟</td>
+					<td>Strategy Context 更直接控制 Trader</td>
+			</tr>
+			<tr>
+					<td>UFT</td>
+					<td>极致 fast path</td>
+					<td>超低延迟</td>
+					<td>单独优化的运行路径</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h1 id="十四cta-与-hft-最关键的架构区别">十四、CTA 与 HFT 最关键的架构区别</h1>
+<p>CTA 是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Target Position
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Portfolio
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Trader
+</span></span></code></pre></div><p>而 HFT 对订单本身有更多控制需求：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>HftStrategy
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>HftStraContext
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>TraderAdapter
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>ITraderApi
+</span></span></code></pre></div><p><code>WtRunner::initHftStrategies()</code> 中可以直接看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>ctx<span style="color:#f92672">-&gt;</span>setTrader(trader.get());
+</span></span><span style="display:flex;"><span>trader<span style="color:#f92672">-&gt;</span>addSink(ctx);
+</span></span></code></pre></div><p>也就是 HFT Context 直接绑定具体 <code>TraderAdapter</code>。(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtRunner/WtRunner.cpp" title="wondertrader/src/WtRunner/WtRunner.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<p>这是非常合理的。</p>
+<p>CTA 在意：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>“我最终持有多少？”
+</span></span></code></pre></div><p>HFT 在意：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>“我的订单在盘口什么位置？”
+</span></span><span style="display:flex;"><span>“改单还是撤单？”
+</span></span><span style="display:flex;"><span>“订单状态变了吗？”
+</span></span><span style="display:flex;"><span>“逐笔成交发生了什么？”
+</span></span></code></pre></div><p>如果 HFT 也强制绕：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>target → portfolio → executor
+</span></span></code></pre></div><p>反而容易增加路径和延迟。</p>
+<hr>
+<h1 id="十五所以-cta-和-hft-的策略哲学不同">十五、所以 CTA 和 HFT 的“策略哲学”不同</h1>
+<p>可以简单记：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTA:
+</span></span><span style="display:flex;"><span>Position Oriented
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>HFT:
+</span></span><span style="display:flex;"><span>Order / Event Oriented
+</span></span></code></pre></div><p>这是以后读：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ICtaStraCtx
+</span></span></code></pre></div><p>和：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>IHftStraCtx
+</span></span></code></pre></div><p>时应该带着的第一视角。</p>
+<hr>
+<h1 id="十六uft-为什么单独搞-wtuftcore">十六、UFT 为什么单独搞 <code>WtUftCore</code></h1>
+<p>UFT 并不是简单：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">UftEngine</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">public</span> WtEngine
+</span></span></code></pre></div><p>然后加几个 flag。</p>
+<p>从源码结构上它拥有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtUftCore
+</span></span><span style="display:flex;"><span>WtUftStraFact
+</span></span><span style="display:flex;"><span>WtUftRunner
+</span></span></code></pre></div><p>并形成更独立的一条路径；<code>WtUftEngine</code> 本身也包含自己的数据、Context、Trader 等组件组织。(<a href="https://raw.githubusercontent.com/wondertrader/wondertrader/master/src/WtUftCore/WtUftEngine.h" title="raw.githubusercontent.com">GitHub</a>)</p>
+<p>这反映了低延迟系统的常见设计：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>普通系统：
+</span></span><span style="display:flex;"><span>优先抽象、复用、通用
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>极低延迟：
+</span></span><span style="display:flex;"><span>优先缩短 hot path
+</span></span></code></pre></div><p>因此这是一个典型 trade-off：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>代码复用 ↓
+</span></span><span style="display:flex;"><span>架构统一性 ↓
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>换取：
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>调用层次 ↓
+</span></span><span style="display:flex;"><span>分支 ↓
+</span></span><span style="display:flex;"><span>锁竞争 ↓
+</span></span><span style="display:flex;"><span>hot path 可控性 ↑
+</span></span></code></pre></div><p>这也是为什么学习 WonderTrader 时：</p>
+<blockquote>
+<p><strong>不要先看 UFT。</strong></p>
+</blockquote>
+<p>它是优化后的特殊路径，不是理解整体抽象的最好入口。</p>
+<hr>
+<h1 id="十七行情层parser-为什么还要再加-parseradapter">十七、行情层：Parser 为什么还要再加 ParserAdapter？</h1>
+<p>核心接口：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>IParserApi
+</span></span><span style="display:flex;"><span>IParserSpi
+</span></span></code></pre></div><p>大致是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Engine/Framework
+</span></span><span style="display:flex;"><span>      ▲
+</span></span><span style="display:flex;"><span>      │ callback
+</span></span><span style="display:flex;"><span> IParserSpi
+</span></span><span style="display:flex;"><span>      ▲
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>ParserAdapter
+</span></span><span style="display:flex;"><span>      ▲
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span> IParserApi
+</span></span><span style="display:flex;"><span>      ▲
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span> ParserCTP
+</span></span><span style="display:flex;"><span> ParserXTP
+</span></span><span style="display:flex;"><span> ParserOES
+</span></span><span style="display:flex;"><span> ...
+</span></span></code></pre></div><p><code>IParserApi</code> 定义 connect、subscribe 等能力；<code>IParserSpi</code> 负责行情和状态回调。</p>
+<p>具体：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ParserCTP
+</span></span></code></pre></div><p>只应该负责：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP API
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>WT 标准 Tick
+</span></span></code></pre></div><p>而：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ParserAdapter
+</span></span></code></pre></div><p>负责框架侧统一处理：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>动态加载 Parser DLL
+</span></span><span style="display:flex;"><span>注册 SPI
+</span></span><span style="display:flex;"><span>订阅
+</span></span><span style="display:flex;"><span>代码标准化
+</span></span><span style="display:flex;"><span>补充合约信息
+</span></span><span style="display:flex;"><span>向 Engine 推行情
+</span></span></code></pre></div><p>所以这是经典 <strong>Adapter Pattern</strong>。</p>
+<hr>
+<h1 id="十八为什么不让-engine-直接调用-ctp">十八、为什么不让 Engine 直接调用 CTP？</h1>
+<p>如果 Engine 直接写：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>CThostFtdcMdApi
+</span></span></code></pre></div><p>那么未来：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>XTP
+</span></span><span style="display:flex;"><span>OES
+</span></span><span style="display:flex;"><span>ATP
+</span></span><span style="display:flex;"><span>Femas
+</span></span></code></pre></div><p>都得修改 Engine。</p>
+<p>现在则是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>           IParserApi
+</span></span><span style="display:flex;"><span>            ▲   ▲
+</span></span><span style="display:flex;"><span>            │   │
+</span></span><span style="display:flex;"><span>          CTP  XTP OES ...
+</span></span></code></pre></div><p>Engine 只依赖：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>抽象
+</span></span></code></pre></div><p>不依赖：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>具体柜台
+</span></span></code></pre></div><p>这是标准 Dependency Inversion。</p>
+<h3 id="优点-1">优点</h3>
+<p>跨市场、跨券商、测试方便。</p>
+<h3 id="缺点-1">缺点</h3>
+<p>调用链变长：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vendor API
+</span></span><span style="display:flex;"><span>→ ParserXXX
+</span></span><span style="display:flex;"><span>→ SPI
+</span></span><span style="display:flex;"><span>→ Adapter
+</span></span><span style="display:flex;"><span>→ Engine
+</span></span></code></pre></div><p>调试行情丢失时必须逐层排查。</p>
+<hr>
+<h1 id="十九trader-层是同一个思想">十九、Trader 层是同一个思想</h1>
+<p>交易接口：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ITraderApi
+</span></span><span style="display:flex;"><span>ITraderSpi
+</span></span></code></pre></div><p><code>ITraderApi</code> 提供：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>connect
+</span></span><span style="display:flex;"><span>login
+</span></span><span style="display:flex;"><span>orderInsert
+</span></span><span style="display:flex;"><span>orderAction
+</span></span><span style="display:flex;"><span>queryAccount
+</span></span><span style="display:flex;"><span>queryPositions
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>而 <code>ITraderSpi</code> 提供：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>onPushOrder
+</span></span><span style="display:flex;"><span>onPushTrade
+</span></span><span style="display:flex;"><span>onRsp...
+</span></span></code></pre></div><p>因此交易链：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WT
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>TraderAdapter
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>ITraderApi
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ├── TraderCTP
+</span></span><span style="display:flex;"><span> ├── TraderXTP
+</span></span><span style="display:flex;"><span> ├── TraderOES
+</span></span><span style="display:flex;"><span> └── ...
+</span></span><span style="display:flex;"><span>       │
+</span></span><span style="display:flex;"><span>       ▼
+</span></span><span style="display:flex;"><span>Broker API
+</span></span></code></pre></div><p>回报反向：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Broker
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>TraderXXX
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>ITraderSpi
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>TraderAdapter
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Executer / HftContext
+</span></span></code></pre></div><p>TraderAdapter 本质上是：</p>
+<blockquote>
+<p><strong>Broker abstraction + runtime adapter。</strong></p>
+</blockquote>
+<hr>
+<h1 id="二十execution-层是-wondertrader-架构里特别重要也特别容易被忽略的一层">二十、Execution 层是 WonderTrader 架构里特别重要、也特别容易被忽略的一层</h1>
+<p>如果目标仓位：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>0 → 1000
+</span></span></code></pre></div><p>它并没有告诉系统：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>一次买1000？
+</span></span><span style="display:flex;"><span>每10秒买50？
+</span></span><span style="display:flex;"><span>挂盘口？
+</span></span><span style="display:flex;"><span>追价？
+</span></span><span style="display:flex;"><span>被动成交？
+</span></span><span style="display:flex;"><span>什么时候撤单？
+</span></span></code></pre></div><p>这些问题属于：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Execution
+</span></span></code></pre></div><p>而不是 Strategy。</p>
+<p>核心抽象在：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ExecuteDefs.h
+</span></span></code></pre></div><p>里面存在：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ExecuteContext
+</span></span><span style="display:flex;"><span>ExecuteUnit
+</span></span><span style="display:flex;"><span>IExecuterFact
+</span></span></code></pre></div><p><code>ExecuteUnit</code> 可以收到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>set_position()
+</span></span><span style="display:flex;"><span>on_tick()
+</span></span><span style="display:flex;"><span>成交回报
+</span></span><span style="display:flex;"><span>订单回报
+</span></span><span style="display:flex;"><span>channel ready/lost
+</span></span></code></pre></div><p>而通过 <code>ExecuteContext</code> 可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>buy()
+</span></span><span style="display:flex;"><span>sell()
+</span></span><span style="display:flex;"><span>cancel()
+</span></span><span style="display:flex;"><span>getPosition()
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>于是形成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Alpha
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>Target Position
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>WtExecuterMgr
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>WtLocalExecuter
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>ExecuteUnit
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ├── buy
+</span></span><span style="display:flex;"><span> ├── sell
+</span></span><span style="display:flex;"><span> └── cancel
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>TraderAdapter
+</span></span></code></pre></div><hr>
+<h1 id="二十一wtexecutermgr-和-executeunit-又不是一回事">二十一、<code>WtExecuterMgr</code> 和 <code>ExecuteUnit</code> 又不是一回事</h1>
+<p>可以这样分：</p>
+<h3 id="wtexecutermgr"><code>WtExecuterMgr</code></h3>
+<p>负责：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>执行器注册
+</span></span><span style="display:flex;"><span>策略 → 执行通道路由
+</span></span><span style="display:flex;"><span>target 缓存
+</span></span><span style="display:flex;"><span>目标汇总
+</span></span><span style="display:flex;"><span>把目标派发给不同执行器
+</span></span></code></pre></div><p>属于：</p>
+<blockquote>
+<p>execution orchestration。</p>
+</blockquote>
+<h3 id="wtlocalexecuter"><code>WtLocalExecuter</code></h3>
+<p>负责：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>某账户/交易通道的整体目标
+</span></span><span style="display:flex;"><span>账户规模
+</span></span><span style="display:flex;"><span>目标同步
+</span></span><span style="display:flex;"><span>position reconciliation
+</span></span></code></pre></div><p>属于：</p>
+<blockquote>
+<p>account-level execution coordinator。</p>
+</blockquote>
+<h3 id="executeunit"><code>ExecuteUnit</code></h3>
+<p>负责：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>具体某合约怎么交易
+</span></span></code></pre></div><p>属于：</p>
+<blockquote>
+<p>execution algorithm。</p>
+</blockquote>
+<p>源码中 <code>WtLocalExecuter</code> 会按品种/策略选择执行策略 Factory，再创建对应 <code>ExecuteUnit</code>；而实际 buy/sell/cancel 最终委托给 Trader。(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtCore/WtLocalExecuter.cpp" title="wondertrader/src/WtCore/WtLocalExecuter.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<p>这三个对象千万不要混。</p>
+<hr>
+<h1 id="二十二完整订单链应该记成这一条">二十二、完整订单链应该记成这一条</h1>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>stra_set_position()
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>CtaStraBaseCtx Signal
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>WtCtaEngine
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ├── theoretical positions
+</span></span><span style="display:flex;"><span>   ├── merge
+</span></span><span style="display:flex;"><span>   ├── filter
+</span></span><span style="display:flex;"><span>   ├── hot contract resolve
+</span></span><span style="display:flex;"><span>   └── route
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>WtExecuterMgr
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>WtLocalExecuter
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>ExecuteUnit
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>ExecuteContext::buy/sell
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>TraderAdapter
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>ITraderApi
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>TraderXXX
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>Broker
+</span></span></code></pre></div><p>交易回报：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Broker
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>TraderXXX
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>ITraderSpi
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>TraderAdapter
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ├── Executor
+</span></span><span style="display:flex;"><span>  │      └── ExecuteUnit
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  └── HFT Context
+</span></span></code></pre></div><p>这条链建议你以后直接背下来。</p>
+<hr>
+<h1 id="二十三data-层实际上有两个不同问题">二十三、Data 层实际上有两个不同问题</h1>
+<p>这是 WonderTrader 源码第二个容易混淆的地方。</p>
+<p>要区分：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtDtCore
+</span></span></code></pre></div><p>和：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtCore/WtDtMgr
+</span></span></code></pre></div><hr>
+<h1 id="二十四wtdtcore数据采集落地基础设施">二十四、<code>WtDtCore</code>：数据采集/落地基础设施</h1>
+<p>它更像独立行情服务：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Market
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>Parser
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>WtDtCore::DataManager
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ├────────► IDataWriter
+</span></span><span style="display:flex;"><span>  │             │
+</span></span><span style="display:flex;"><span>  │             ▼
+</span></span><span style="display:flex;"><span>  │       WtDataStorageAD
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  └────────► IDataCaster
+</span></span><span style="display:flex;"><span>                │
+</span></span><span style="display:flex;"><span>                ▼
+</span></span><span style="display:flex;"><span>          UDP / 其他广播
+</span></span></code></pre></div><p><code>WtDtCore::DataManager</code> 的源码中，Tick/L2 等数据会送给 writer，并可进一步广播给 caster。(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtDtCore/DataManager.cpp" title="wondertrader/src/WtDtCore/DataManager.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<p>所以它解决的是：</p>
+<blockquote>
+<p><strong>行情如何接入、标准化、存下来、再分发。</strong></p>
+</blockquote>
+<hr>
+<h1 id="二十五wtdtmgr交易进程里的数据服务">二十五、<code>WtDtMgr</code>：交易进程里的数据服务</h1>
+<p><code>WtDtMgr</code> 属于 WtCore。</p>
+<p>它解决：</p>
+<blockquote>
+<p><strong>策略运行时如何快速取得历史/实时数据。</strong></p>
+</blockquote>
+<p>职责包括：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Tick cache
+</span></span><span style="display:flex;"><span>Bar cache
+</span></span><span style="display:flex;"><span>历史数据读取
+</span></span><span style="display:flex;"><span>K线重采样
+</span></span><span style="display:flex;"><span>实时Bar更新
+</span></span></code></pre></div><p>并通过：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>IDataReader
+</span></span></code></pre></div><p>加载具体数据存储实现。源码中 <code>WtDtMgr</code> 会动态加载 DataReader，并在 Bar 更新后通知 Engine。(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtCore/WtDtMgr.cpp" title="wondertrader/src/WtCore/WtDtMgr.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtDtCore
+</span></span></code></pre></div><p>更偏：</p>
+<blockquote>
+<p>data ingestion / persistence / distribution</p>
+</blockquote>
+<p>而：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtDtMgr
+</span></span></code></pre></div><p>更偏：</p>
+<blockquote>
+<p>strategy-side runtime data access。</p>
+</blockquote>
+<hr>
+<h1 id="二十六专业部署时为什么把-datakit-单独拆出来">二十六、专业部署时为什么把 DataKit 单独拆出来？</h1>
+<p>一种简单部署是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Parser
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Trading Engine
+</span></span></code></pre></div><p>机构部署则可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>              ┌── Strategy Process 1
+</span></span><span style="display:flex;"><span>              │
+</span></span><span style="display:flex;"><span>Market        ├── Strategy Process 2
+</span></span><span style="display:flex;"><span>  │           │
+</span></span><span style="display:flex;"><span>  ▼           └── Strategy Process N
+</span></span><span style="display:flex;"><span>WtDtCore             ▲
+</span></span><span style="display:flex;"><span>  │                  │
+</span></span><span style="display:flex;"><span>  ├── Storage        │
+</span></span><span style="display:flex;"><span>  │                  │
+</span></span><span style="display:flex;"><span>  └── Broadcast ─────┘
+</span></span></code></pre></div><p>官方 README 也描述了“一份行情数据服务多个交易进程”的 UDP 1+N 方案，以及内存缓存/低复制的数据服务思路。(<a href="https://github.com/wondertrader/wondertrader" title="GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub">GitHub</a>)</p>
+<h3 id="为什么这么设计">为什么这么设计？</h3>
+<p>因为机构系统里：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>行情接入
+</span></span></code></pre></div><p>往往不应该和：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>策略进程
+</span></span></code></pre></div><p>绑死。</p>
+<p>一份昂贵/有限连接数的行情：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>接一次
+</span></span><span style="display:flex;"><span>→ 统一落地
+</span></span><span style="display:flex;"><span>→ N个策略进程消费
+</span></span></code></pre></div><p>这样数据一致性和运维都更容易控制。</p>
+<hr>
+<h1 id="二十七基础数据并不是辅助小模块而是贯穿整套系统">二十七、基础数据并不是辅助小模块，而是贯穿整套系统</h1>
+<p><code>WtRunner</code> 一启动就先加载：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>session
+</span></span><span style="display:flex;"><span>commodity
+</span></span><span style="display:flex;"><span>contract
+</span></span><span style="display:flex;"><span>holiday
+</span></span><span style="display:flex;"><span>hot rules
+</span></span></code></pre></div><p>(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtRunner/WtRunner.cpp" title="wondertrader/src/WtRunner/WtRunner.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<p>原因是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>“rb2510”
+</span></span></code></pre></div><p>单独只是一个字符串。</p>
+<p>系统还需要知道：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>属于哪个交易所？
+</span></span><span style="display:flex;"><span>属于什么品种？
+</span></span><span style="display:flex;"><span>交易时间是什么？
+</span></span><span style="display:flex;"><span>价格步长？
+</span></span><span style="display:flex;"><span>合约乘数？
+</span></span><span style="display:flex;"><span>手续费？
+</span></span><span style="display:flex;"><span>主力映射？
+</span></span><span style="display:flex;"><span>夜盘属于哪个交易日？
+</span></span></code></pre></div><p>所以 WonderTrader 里：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WTSBaseDataMgr
+</span></span><span style="display:flex;"><span>IBaseDataMgr
+</span></span><span style="display:flex;"><span>IHotMgr
+</span></span><span style="display:flex;"><span>WTSSessionInfo
+</span></span><span style="display:flex;"><span>WTSContractInfo
+</span></span></code></pre></div><p>都是基础设施，不应当跳过。</p>
+<hr>
+<h1 id="二十八hot-为什么要由-engine-解析而不是策略自己解析">二十八、<code>.HOT</code> 为什么要由 Engine 解析，而不是策略自己解析？</h1>
+<p>策略希望写：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>SHFE.rb.HOT
+</span></span></code></pre></div><p>而不是每次换月改：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>rb2510
+</span></span><span style="display:flex;"><span>rb2601
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>因此：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>logical instrument
+</span></span><span style="display:flex;"><span>SHFE.rb.HOT
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>HotMgr / Engine
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>real contract
+</span></span><span style="display:flex;"><span>SHFE.rb2510
+</span></span></code></pre></div><p>这样：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Alpha logic
+</span></span></code></pre></div><p>不需要耦合：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>rollover logic
+</span></span></code></pre></div><p>而组合汇总时又必须把逻辑合约转换成实际交易合约再合并，否则：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>HOT
+</span></span></code></pre></div><p>和：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>rb2510
+</span></span></code></pre></div><p>可能被错误当成不同风险敞口。</p>
+<p>所以源码里 Engine 做真实合约 resolution 是合理的职责位置。</p>
+<hr>
+<h1 id="二十九回测框架的设计比读-csv-然后跑策略复杂得多">二十九、回测框架的设计比“读 CSV 然后跑策略”复杂得多</h1>
+<p>最核心的两个对象先记住：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>HisDataReplayer
+</span></span><span style="display:flex;"><span>CtaMocker
+</span></span></code></pre></div><p>其中：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">CtaMocker</span> <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> ICtaStraCtx,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> IDataSink
+</span></span></code></pre></div><p>这句话特别关键。</p>
+<p>因为它意味着：</p>
+<blockquote>
+<p><strong>回测 CtaMocker 直接实现了和实盘策略相同的 <code>ICtaStraCtx</code>。</strong></p>
+</blockquote>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>实盘：
+</span></span><span style="display:flex;"><span>CtaStrategy
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>CtaStraContext : ICtaStraCtx
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>回测：
+</span></span><span style="display:flex;"><span>CtaStrategy
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>CtaMocker : ICtaStraCtx
+</span></span></code></pre></div><p>Strategy 看到的接口保持一致。</p>
+<hr>
+<h1 id="三十hisdatareplayer-应该怎么理解">三十、HisDataReplayer 应该怎么理解？</h1>
+<p>不是：</p>
+<blockquote>
+<p>“一个读历史 Tick 的类”。</p>
+</blockquote>
+<p>更好的理解：</p>
+<blockquote>
+<p><strong>虚拟市场时钟 + 历史市场事件调度器。</strong></p>
+</blockquote>
+<p>它负责推进：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Trading Date
+</span></span><span style="display:flex;"><span>Time
+</span></span><span style="display:flex;"><span>Session Begin
+</span></span><span style="display:flex;"><span>Ticks
+</span></span><span style="display:flex;"><span>Bars
+</span></span><span style="display:flex;"><span>Schedule
+</span></span><span style="display:flex;"><span>Session End
+</span></span></code></pre></div><p>然后把这些事件交给 Mock Context。</p>
+<p>源码支持按 bar、tick 等方式推进历史数据，并伴随 session/schedule 等运行事件。</p>
+<p>所以回测：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>History
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>HisDataReplayer
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span> virtual clock
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>CtaMocker
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>CtaStrategy
+</span></span></code></pre></div><hr>
+<h1 id="三十一为什么这种回测设计很好">三十一、为什么这种回测设计很好？</h1>
+<p>因为它遵守：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy API stable
+</span></span><span style="display:flex;"><span>Environment replaceable
+</span></span></code></pre></div><p>即：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>          ICtaStraCtx
+</span></span><span style="display:flex;"><span>          ▲        ▲
+</span></span><span style="display:flex;"><span>          │        │
+</span></span><span style="display:flex;"><span>       Live       Backtest
+</span></span></code></pre></div><p>于是理论上：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>同一套策略
+</span></span></code></pre></div><p>可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Backtest
+</span></span><span style="display:flex;"><span>→ Live
+</span></span></code></pre></div><p>而不用重写策略 API。</p>
+<p>这是非常典型的：</p>
+<blockquote>
+<p><strong>Dependency Inversion + Simulation Runtime。</strong></p>
+</blockquote>
+<hr>
+<h1 id="三十二但同接口绝对不意味着回测等于实盘">三十二、但“同接口”绝对不意味着“回测等于实盘”</h1>
+<p>这点尤其重要。</p>
+<p>回测必须模拟：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>成交价格
+</span></span><span style="display:flex;"><span>滑点
+</span></span><span style="display:flex;"><span>订单延迟
+</span></span><span style="display:flex;"><span>Tick事件顺序
+</span></span><span style="display:flex;"><span>盘口
+</span></span><span style="display:flex;"><span>手续费
+</span></span><span style="display:flex;"><span>撮合规则
+</span></span><span style="display:flex;"><span>流动性
+</span></span></code></pre></div><p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>API consistency
+</span></span></code></pre></div><p>只能解决：</p>
+<blockquote>
+<p>策略代码一致。</p>
+</blockquote>
+<p>解决不了：</p>
+<blockquote>
+<p>市场行为一致。</p>
+</blockquote>
+<p>因此评价回测可信度时，真正需要读的是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>HisDataReplayer
+</span></span><span style="display:flex;"><span>MatchEngine
+</span></span><span style="display:flex;"><span>HftMocker/CtaMocker
+</span></span><span style="display:flex;"><span>ExecMocker
+</span></span></code></pre></div><p>而不只是策略代码。</p>
+<hr>
+<h1 id="三十三python-wtpy-在整个系统里处于什么位置">三十三、Python <code>wtpy</code> 在整个系统里处于什么位置？</h1>
+<p>最好把架构理解为：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>┌───────────────────────┐
+</span></span><span style="display:flex;"><span>│ Python Strategy       │
+</span></span><span style="display:flex;"><span>│ CtaStrategy           │
+</span></span><span style="display:flex;"><span>└─────────┬─────────────┘
+</span></span><span style="display:flex;"><span>          │
+</span></span><span style="display:flex;"><span>          ▼
+</span></span><span style="display:flex;"><span> Python Context / Engine
+</span></span><span style="display:flex;"><span>          │
+</span></span><span style="display:flex;"><span>          ▼
+</span></span><span style="display:flex;"><span>       wtpy wrapper
+</span></span><span style="display:flex;"><span>          │
+</span></span><span style="display:flex;"><span>          ▼
+</span></span><span style="display:flex;"><span> C ABI Porter Layer
+</span></span><span style="display:flex;"><span> WtPorter / WtBtPorter
+</span></span><span style="display:flex;"><span>          │
+</span></span><span style="display:flex;"><span>          ▼
+</span></span><span style="display:flex;"><span>       C++ Core
+</span></span></code></pre></div><p>C++ 源码目录中明确存在：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtPorter
+</span></span><span style="display:flex;"><span>WtBtPorter
+</span></span><span style="display:flex;"><span>WtDtPorter
+</span></span></code></pre></div><p>分别提供相关 C 接口导出；官方也将 <code>wtpy</code> 描述为 C++ 核心之上的应用层框架。(<a href="https://github.com/wondertrader/wondertrader" title="GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub">GitHub</a>)</p>
+<p>为什么不是 Python 直接调用 C++ class？</p>
+<p>因为跨语言边界上：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>C ABI
+</span></span></code></pre></div><p>一般比：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>C++ ABI
+</span></span></code></pre></div><p>简单稳定。</p>
+<h3 id="优点-2">优点</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>C++ 性能核心
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Python 研发效率
+</span></span></code></pre></div><h3 id="代价">代价</h3>
+<p>多一层：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>callback
+</span></span><span style="display:flex;"><span>type conversion
+</span></span><span style="display:flex;"><span>lifetime management
+</span></span><span style="display:flex;"><span>wrapper API
+</span></span></code></pre></div><p>调试 Python → C++ 调用链时会更麻烦。</p>
+<hr>
+<h1 id="三十四框架大量使用-factory--动态库是另一个主设计模式">三十四、框架大量使用 Factory + 动态库，是另一个主设计模式</h1>
+<p>你会反复看到类似：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>createParser
+</span></span><span style="display:flex;"><span>deleteParser
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>createTrader
+</span></span><span style="display:flex;"><span>deleteTrader
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>createStrategy
+</span></span><span style="display:flex;"><span>deleteStrategy
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>createExeUnit
+</span></span></code></pre></div><p>典型架构：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Core
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> │ load dll/so
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>Factory
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>Implementation
+</span></span></code></pre></div><p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ParserCTP.dll
+</span></span><span style="display:flex;"><span>TraderCTP.dll
+</span></span><span style="display:flex;"><span>WtCtaStraFact.dll
+</span></span><span style="display:flex;"><span>WtExeFact.dll
+</span></span></code></pre></div><p>都可以在框架核心不重新编译的情况下替换。</p>
+<h3 id="为什么这么设计-1">为什么这么设计？</h3>
+<p>因为量化交易系统最经常变化的是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>行情供应商
+</span></span><span style="display:flex;"><span>券商柜台
+</span></span><span style="display:flex;"><span>策略
+</span></span><span style="display:flex;"><span>执行算法
+</span></span></code></pre></div><p>而不应该因为：</p>
+<blockquote>
+<p>换一家券商</p>
+</blockquote>
+<p>就修改：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtCtaEngine
+</span></span></code></pre></div><hr>
+<h1 id="三十五它实际上大量使用了这些经典设计模式">三十五、它实际上大量使用了这些经典设计模式</h1>
+<table>
+	<thead>
+			<tr>
+					<th>模式</th>
+					<th>WonderTrader 中的体现</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Dependency Inversion</td>
+					<td>Engine 依赖 <code>IParserApi / ITraderApi / IDataReader</code></td>
+			</tr>
+			<tr>
+					<td>Adapter</td>
+					<td><code>ParserAdapter / TraderAdapter</code></td>
+			</tr>
+			<tr>
+					<td>Observer / SPI</td>
+					<td><code>IParserSpi / ITraderSpi</code></td>
+			</tr>
+			<tr>
+					<td>Factory</td>
+					<td>Strategy/Parser/Trader/Executer Factory</td>
+			</tr>
+			<tr>
+					<td>Facade / Context</td>
+					<td><code>ICtaStraCtx / IHftStraCtx</code></td>
+			</tr>
+			<tr>
+					<td>Strategy</td>
+					<td>Strategy / ExecuteUnit / RiskMonitor</td>
+			</tr>
+			<tr>
+					<td>Plugin Architecture</td>
+					<td>DLL/SO 动态加载</td>
+			</tr>
+			<tr>
+					<td>Event Driven</td>
+					<td>Tick/Bar/Schedule/Trade/Order</td>
+			</tr>
+			<tr>
+					<td>Replay Simulation</td>
+					<td><code>HisDataReplayer</code></td>
+			</tr>
+			<tr>
+					<td>Portfolio Aggregation</td>
+					<td>多 Strategy → Target Position</td>
+			</tr>
+			<tr>
+					<td>IR / Command-like Model</td>
+					<td>Target Position</td>
+			</tr>
+			<tr>
+					<td>Data-oriented optimization</td>
+					<td>slice/cache/refcount/object pool</td>
+			</tr>
+	</tbody>
+</table>
+<p>如果你带着这些模式看源码，会比逐函数硬啃快很多。</p>
+<hr>
+<h1 id="三十六内存模型为什么源码里经常看到-retain--release">三十六、内存模型：为什么源码里经常看到 <code>retain()</code> / <code>release()</code>？</h1>
+<p>WonderTrader 为性能没有把所有对象都简单交给：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>shared_ptr
+</span></span></code></pre></div><p>它有自己的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WTSObject
+</span></span></code></pre></div><p>体系，通过 intrusive reference count：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>retain()
+</span></span><span style="display:flex;"><span>release()
+</span></span></code></pre></div><p>管理生命周期，同时部分对象还结合 ObjectPool。</p>
+<p>这和项目强调的数据切片、内存缓存、减少复制是一致的性能方向。(<a href="https://github.com/wondertrader/wondertrader" title="GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub">GitHub</a>)</p>
+<h3 id="优点-3">优点</h3>
+<p>热路径上可以更精准控制：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>allocation
+</span></span><span style="display:flex;"><span>copy
+</span></span><span style="display:flex;"><span>ownership
+</span></span></code></pre></div><h3 id="缺点-2">缺点</h3>
+<p>这是源码学习中非常危险的一块：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>谁 retain？
+</span></span><span style="display:flex;"><span>谁 release？
+</span></span><span style="display:flex;"><span>跨线程安全吗？
+</span></span><span style="display:flex;"><span>对象来自哪个 pool？
+</span></span><span style="display:flex;"><span>什么时候失效？
+</span></span></code></pre></div><p>都必须自己跟。</p>
+<p>所以遇到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>WTSTickData<span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>WTSKlineSlice<span style="color:#f92672">*</span>
+</span></span></code></pre></div><p>千万不能用普通裸指针的思维理解生命周期。</p>
+<hr>
+<h1 id="三十七线程池也是性能和复杂性的交换">三十七、线程池也是性能和复杂性的交换</h1>
+<p><code>WtCtaEngine::on_schedule()</code> 已经能看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>多个 Strategy 并发 calculate
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>wait
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>统一 aggregation
+</span></span></code></pre></div><p>(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtCore/WtCtaEngine.cpp" title="wondertrader/src/WtCore/WtCtaEngine.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<p>这是非常合理的 barrier 模型：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Phase 1: Parallel Alpha Calculation
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        barrier
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Phase 2: Portfolio Aggregation
+</span></span></code></pre></div><p>但代价就是源码中需要非常小心：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>共享 Context 状态
+</span></span><span style="display:flex;"><span>Signal map
+</span></span><span style="display:flex;"><span>Position map
+</span></span><span style="display:flex;"><span>事件顺序
+</span></span><span style="display:flex;"><span>锁
+</span></span><span style="display:flex;"><span>引用生命周期
+</span></span></code></pre></div><p>所以你后面看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>spinlock
+</span></span><span style="display:flex;"><span>mutex
+</span></span><span style="display:flex;"><span>thread pool
+</span></span><span style="display:flex;"><span>atomic
+</span></span></code></pre></div><p>不要把它们当实现细节。</p>
+<p>它们实际上是：</p>
+<blockquote>
+<p>“并行策略计算 + 低延迟”的架构成本。</p>
+</blockquote>
+<hr>
+<h1 id="三十八风控也不是只有一道-if">三十八、风控也不是只有一道 <code>if</code></h1>
+<p>官方设计描述中至少区分了组合、交易通道、账户等不同层面的风险控制。(<a href="https://github.com/wondertrader/wondertrader" title="GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub">GitHub</a>)</p>
+<p>从架构思想看，一个目标通常会经历：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy target
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>Strategy filter
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>Portfolio aggregate
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>Portfolio risk
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>Execution limits
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>Trader/account constraints
+</span></span></code></pre></div><p>这很好理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>“策略能不能想这么做”
+</span></span></code></pre></div><p>和：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>“账户能不能真的这么做”
+</span></span></code></pre></div><p>不是同一个问题。</p>
+<hr>
+<h1 id="三十九把整个实盘系统重新组合一次">三十九、把整个实盘系统重新组合一次</h1>
+<p>到这里应该能看懂下面这张图：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                   ┌─────────────────────┐
+</span></span><span style="display:flex;"><span>                   │    Base Data        │
+</span></span><span style="display:flex;"><span>                   │ Contract/Commodity  │
+</span></span><span style="display:flex;"><span>                   │ Session/Hot rules   │
+</span></span><span style="display:flex;"><span>                   └─────────┬───────────┘
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                             ▼
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Market API
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>ParserXXX
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>IParserApi / ParserAdapter
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>══════════════════════════════════════════════════════
+</span></span><span style="display:flex;"><span>                    WT CORE
+</span></span><span style="display:flex;"><span>══════════════════════════════════════════════════════
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├────► WtDtMgr ─────► Tick / Bar / History
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>    │                        ▼
+</span></span><span style="display:flex;"><span>    │                CtaStraContext
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>    │                        ▼
+</span></span><span style="display:flex;"><span>    │                  CtaStrategy
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>    │                 stra_set_position
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>    │                        ▼
+</span></span><span style="display:flex;"><span>    │                     Signal
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>    │                        ▼
+</span></span><span style="display:flex;"><span>    │               Theoretical Position
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>    │                        ▼
+</span></span><span style="display:flex;"><span>    │                   WtCtaEngine
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>    │                ┌───────┴────────┐
+</span></span><span style="display:flex;"><span>    │                │                │
+</span></span><span style="display:flex;"><span>    │             filter         hot resolve
+</span></span><span style="display:flex;"><span>    │                │                │
+</span></span><span style="display:flex;"><span>    │                └───────┬────────┘
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>    │                 aggregate target
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>    │                        ▼
+</span></span><span style="display:flex;"><span>    │                  WtExecuterMgr
+</span></span><span style="display:flex;"><span>    │                        │
+</span></span><span style="display:flex;"><span>════════════════════════════╪═════════════════════════
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                             ▼
+</span></span><span style="display:flex;"><span>                    WtLocalExecuter
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                             ▼
+</span></span><span style="display:flex;"><span>                       ExecuteUnit
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                  buy / sell / cancel
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                             ▼
+</span></span><span style="display:flex;"><span>                      TraderAdapter
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                             ▼
+</span></span><span style="display:flex;"><span>                       ITraderApi
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                             ▼
+</span></span><span style="display:flex;"><span>                       TraderXXX
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                             ▼
+</span></span><span style="display:flex;"><span>                          Broker
+</span></span></code></pre></div><p><strong>这张图，就是后面读 WonderTrader 源码最重要的地图。</strong></p>
+<hr>
+<h1 id="四十从为什么这样设计重新评价-wondertrader">四十、从“为什么这样设计”重新评价 WonderTrader</h1>
+<h2 id="优势-1alpha-和-execution-真正分离">优势 1：Alpha 和 Execution 真正分离</h2>
+<p>很多小型量化框架是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> signal:
+</span></span><span style="display:flex;"><span>    buy(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>WonderTrader 更接近：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>signal
+</span></span><span style="display:flex;"><span>→ target position
+</span></span><span style="display:flex;"><span>→ portfolio
+</span></span><span style="display:flex;"><span>→ execution
+</span></span></code></pre></div><p>这更适合机构账户、多策略、多账户。</p>
+<hr>
+<h2 id="优势-2天然支持策略净额化">优势 2：天然支持策略净额化</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy A
+</span></span><span style="display:flex;"><span>Strategy B
+</span></span><span style="display:flex;"><span>Strategy C
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span> Portfolio
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span> one net target
+</span></span></code></pre></div><p>避免各策略互相交易。</p>
+<p>这是它非常明显的机构化特征。(<a href="https://github.com/wondertrader/wondertrader" title="GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub">GitHub</a>)</p>
+<hr>
+<h2 id="优势-3策略理论绩效与账户真实仓位分离">优势 3：策略理论绩效与账户真实仓位分离</h2>
+<p>因为各 Strategy 仍保存自己的 theoretical position，所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Broker = +4
+</span></span></code></pre></div><p>并不妨碍内部知道：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A = +10
+</span></span><span style="display:flex;"><span>B = -6
+</span></span></code></pre></div><p>这对：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>策略归因
+</span></span><span style="display:flex;"><span>绩效核算
+</span></span><span style="display:flex;"><span>组合管理
+</span></span></code></pre></div><p>非常重要。</p>
+<hr>
+<h2 id="优势-4交易柜台和行情柜台高度插件化">优势 4：交易柜台和行情柜台高度插件化</h2>
+<p>核心依赖：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>IParserApi
+</span></span><span style="display:flex;"><span>ITraderApi
+</span></span></code></pre></div><p>新接一家券商本质上应该是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>实现 Adapter Plugin
+</span></span></code></pre></div><p>而非修改 Engine。</p>
+<hr>
+<h2 id="优势-5回测实盘接口复用得比较彻底">优势 5：回测/实盘接口复用得比较彻底</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ICtaStraCtx
+</span></span></code></pre></div><p>既可以由 Live Context 实现，也可以由 <code>CtaMocker</code> 实现。</p>
+<p>这是非常健康的架构边界。</p>
+<hr>
+<h2 id="优势-6execution-是独立的一等公民">优势 6：Execution 是独立的一等公民</h2>
+<p>这一点比很多策略框架成熟。</p>
+<p>它明确承认：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>产生 Alpha
+</span></span></code></pre></div><p>和：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>获得成交
+</span></span></code></pre></div><p>是两个完全不同的问题。</p>
+<hr>
+<h1 id="四十一它的缺点工程代价也很明显">四十一、它的缺点/工程代价也很明显</h1>
+<h2 id="1-调用层数很多">1. 调用层数很多</h2>
+<p>一次委托可能是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>→ Context
+</span></span><span style="display:flex;"><span>→ Engine
+</span></span><span style="display:flex;"><span>→ ExecMgr
+</span></span><span style="display:flex;"><span>→ LocalExecuter
+</span></span><span style="display:flex;"><span>→ ExecuteUnit
+</span></span><span style="display:flex;"><span>→ ExecuteContext
+</span></span><span style="display:flex;"><span>→ TraderAdapter
+</span></span><span style="display:flex;"><span>→ TraderApi
+</span></span><span style="display:flex;"><span>→ VendorApi
+</span></span></code></pre></div><p>第一次调试会非常痛苦。</p>
+<hr>
+<h2 id="2-动态插件降低了编译期安全性">2. 动态插件降低了编译期安全性</h2>
+<p>Factory / DLL 很灵活，但很多问题：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>模块不存在
+</span></span><span style="display:flex;"><span>symbol 不存在
+</span></span><span style="display:flex;"><span>版本不匹配
+</span></span><span style="display:flex;"><span>配置名错误
+</span></span></code></pre></div><p>只能运行时暴露。</p>
+<hr>
+<h2 id="3-理论仓位和真实仓位形成多套状态">3. 理论仓位和真实仓位形成多套状态</h2>
+<p>架构能力增强以后，你必须处理：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>strategy target
+</span></span><span style="display:flex;"><span>executor target
+</span></span><span style="display:flex;"><span>local expected
+</span></span><span style="display:flex;"><span>broker actual
+</span></span></code></pre></div><p>因此：</p>
+<blockquote>
+<p>“为什么策略显示 3 手，但账户不是 3 手？”</p>
+</blockquote>
+<p>在这种系统中可能完全正常。</p>
+<p>排错必须先问：</p>
+<blockquote>
+<p>你说的是哪一层 position？</p>
+</blockquote>
+<hr>
+<h2 id="4-手工对象生命周期学习成本较高">4. 手工对象生命周期学习成本较高</h2>
+<p><code>retain/release</code> + object pool + 多线程意味着：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>性能高
+</span></span></code></pre></div><p>但：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ownership reasoning
+</span></span></code></pre></div><p>明显比纯现代 C++ RAII 系统复杂。</p>
+<hr>
+<h2 id="5-pythonc-apic-三层存在理解成本">5. Python/C API/C++ 三层存在理解成本</h2>
+<p>Python 调用异常时可能需要一路追：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Python Strategy
+</span></span><span style="display:flex;"><span>→ Python Context
+</span></span><span style="display:flex;"><span>→ ctypes/C API
+</span></span><span style="display:flex;"><span>→ Porter
+</span></span><span style="display:flex;"><span>→ C++ Engine
+</span></span></code></pre></div><p>所以如果目标是<strong>真正理解 WonderTrader</strong>：</p>
+<blockquote>
+<p>不建议只读 <code>wtpy</code>。</p>
+</blockquote>
+<hr>
+<h2 id="6-文档与最新源码存在一定年代差">6. 文档与最新源码存在一定年代差</h2>
+<p>例如 <code>src/README.md</code> 当前仍列出了 VS2017、GCC 8.4、较早的目录说明，同时当前代码树已经包含更丰富的 <code>Includes</code> 和适配模块。(<a href="https://github.com/wondertrader/wondertrader/tree/master/src" title="wondertrader/src at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<p>因此以后碰到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>README 和 code 不一致
+</span></span></code></pre></div><p>优先相信：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>当前 interface
+</span></span><span style="display:flex;"><span>→ 当前 implementation
+</span></span><span style="display:flex;"><span>→ 当前 runner/config
+</span></span></code></pre></div><hr>
+<h1 id="四十二你后面直接对源码学习我建议严格按这个顺序">四十二、你后面直接对源码学习，我建议严格按这个顺序</h1>
+<p>这是我认为效率最高的一条路线。</p>
+<h3 id="第-0-阶段先看数据类型和接口不看实现">第 0 阶段：先看数据类型和接口，不看实现</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>src/Includes/
+</span></span><span style="display:flex;"><span>    WTSDataDef.hpp
+</span></span><span style="display:flex;"><span>    WTSStruct.h
+</span></span><span style="display:flex;"><span>    WTSContractInfo.hpp
+</span></span><span style="display:flex;"><span>    WTSSessionInfo.hpp
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    ICtaStraCtx.h
+</span></span><span style="display:flex;"><span>    CtaStrategyDefs.h
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    IParserApi.h
+</span></span><span style="display:flex;"><span>    ITraderApi.h
+</span></span><span style="display:flex;"><span>    ExecuteDefs.h
+</span></span></code></pre></div><p>目标：</p>
+<blockquote>
+<p>能回答“系统中有哪些角色，以及它们互相允许调用什么”。</p>
+</blockquote>
+<p><code>Includes</code> 当前正是这些公共契约的集中位置。(<a href="https://github.com/wondertrader/wondertrader/tree/master/src/Includes" title="wondertrader/src/Includes at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<hr>
+<h3 id="第-1-阶段读-wtrunner">第 1 阶段：读 <code>WtRunner</code></h3>
+<p>重点：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtRunner::config
+</span></span><span style="display:flex;"><span>WtRunner::initEngine
+</span></span><span style="display:flex;"><span>WtRunner::initParsers
+</span></span><span style="display:flex;"><span>WtRunner::initTraders
+</span></span><span style="display:flex;"><span>WtRunner::initExecuters
+</span></span><span style="display:flex;"><span>WtRunner::initCtaStrategies
+</span></span><span style="display:flex;"><span>WtRunner::run
+</span></span></code></pre></div><p>目标：</p>
+<blockquote>
+<p>知道所有对象是怎么被组装起来的。</p>
+</blockquote>
+<p>特别关注 <code>initCtaStrategies()</code> 中：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>createStrategy
+</span></span><span style="display:flex;"><span>→ new CtaStraContext
+</span></span><span style="display:flex;"><span>→ set_strategy
+</span></span><span style="display:flex;"><span>→ engine.addContext
+</span></span></code></pre></div><p>源码正是这样建立 Strategy → Context → Engine 的关系。(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtRunner/WtRunner.cpp" title="wondertrader/src/WtRunner/WtRunner.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+<hr>
+<h3 id="第-2-阶段只攻-cta-主链">第 2 阶段：只攻 CTA 主链</h3>
+<p>顺序：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CtaStrategyDefs.h
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>ICtaStraCtx.h
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>CtaStraContext
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>CtaStraBaseCtx
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>WtCtaEngine
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>WtEngine
+</span></span></code></pre></div><p>重点函数：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>on_tick
+</span></span><span style="display:flex;"><span>on_bar
+</span></span><span style="display:flex;"><span>on_schedule
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>stra_set_position
+</span></span><span style="display:flex;"><span>append_signal
+</span></span><span style="display:flex;"><span>do_set_position
+</span></span><span style="display:flex;"><span>enum_position
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>WtCtaEngine::on_schedule
+</span></span><span style="display:flex;"><span>WtCtaEngine::handle_pos_change
+</span></span></code></pre></div><p>读完必须能够自己解释：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy target
+</span></span><span style="display:flex;"><span>≠
+</span></span><span style="display:flex;"><span>Broker position
+</span></span></code></pre></div><hr>
+<h3 id="第-3-阶段顺着行情反向追">第 3 阶段：顺着行情反向追</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>IParserApi
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>ParserAdapter
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>WtCtaEngine
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>WtDtMgr
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>CtaStraContext
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>CtaStrategy::on_tick
+</span></span></code></pre></div><p>然后挑一个具体：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ParserCTP
+</span></span></code></pre></div><p>看看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP struct
+</span></span></code></pre></div><p>怎样变成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WTSTickData
+</span></span></code></pre></div><hr>
+<h3 id="第-4-阶段顺着目标仓位向交易柜台追">第 4 阶段：顺着目标仓位向交易柜台追</h3>
+<p>这是最重要的一阶段：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtCtaEngine
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>WtExecMgr
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>WtLocalExecuter
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>ExecuteDefs.h
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>WtExeFact
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>TraderAdapter
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>ITraderApi
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>TraderCTP
+</span></span></code></pre></div><p>读完必须能回答：</p>
+<blockquote>
+<p><code>stra_set_position(+10)</code> 到底经过了哪些对象才变成 CTP 的报单？</p>
+</blockquote>
+<hr>
+<h3 id="第-5-阶段再读回测">第 5 阶段：再读回测</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CtaMocker
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>HisDataReplayer
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>MatchEngine
+</span></span></code></pre></div><p>然后对照：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CtaStraContext ↔ CtaMocker
+</span></span><span style="display:flex;"><span>WtCtaEngine     ↔ HisDataReplayer + Mocker runtime
+</span></span><span style="display:flex;"><span>real Trader     ↔ MatchEngine
+</span></span></code></pre></div><p>目标：</p>
+<blockquote>
+<p>找出“哪些代码实盘/回测共用，哪些是模拟出来的”。</p>
+</blockquote>
+<hr>
+<h3 id="第-6-阶段再比较-sel">第 6 阶段：再比较 SEL</h3>
+<p>此时不要重新从零学。</p>
+<p>直接做 diff：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtCtaEngine
+</span></span><span style="display:flex;"><span>vs
+</span></span><span style="display:flex;"><span>WtSelEngine
+</span></span></code></pre></div><p>问：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>为什么 SEL 更适合多标的？
+</span></span><span style="display:flex;"><span>为什么 scheduling 不一样？
+</span></span><span style="display:flex;"><span>Context API 哪里不一样？
+</span></span></code></pre></div><hr>
+<h3 id="第-7-阶段再比较-hft">第 7 阶段：再比较 HFT</h3>
+<p>重点：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>HftStrategyDefs.h
+</span></span><span style="display:flex;"><span>IHftStraCtx.h
+</span></span><span style="display:flex;"><span>HftStraContext
+</span></span><span style="display:flex;"><span>WtHftEngine
+</span></span><span style="display:flex;"><span>TraderAdapter
+</span></span></code></pre></div><p>特别观察：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>ctx<span style="color:#f92672">-&gt;</span>setTrader(...)
+</span></span></code></pre></div><p>这一步会让你彻底理解：</p>
+<blockquote>
+<p>为什么 CTA 以仓位为中心，而 HFT 以订单/事件为中心。(<a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtRunner/WtRunner.cpp" title="wondertrader/src/WtRunner/WtRunner.cpp at master · wondertrader/wondertrader · GitHub">GitHub</a>)</p>
+</blockquote>
+<hr>
+<h3 id="第-8-阶段最后读-uft">第 8 阶段：最后读 UFT</h3>
+<p>这时你已经理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>正常 abstraction path
+</span></span></code></pre></div><p>再看 UFT：</p>
+<blockquote>
+<p>它到底删掉了哪些抽象、缩短了哪些 hot path？</p>
+</blockquote>
+<p>这才有意义。</p>
+<hr>
+<h3 id="第-9-阶段最后回头看-wtpy">第 9 阶段：最后回头看 <code>wtpy</code></h3>
+<p>此时 Python 的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CtaContext
+</span></span><span style="display:flex;"><span>CtaStrategy
+</span></span><span style="display:flex;"><span>WtEngine
+</span></span><span style="display:flex;"><span>WtBtEngine
+</span></span></code></pre></div><p>你不会再把它们误以为“核心框架”。</p>
+<p>而能很清楚地知道：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Python
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Binding
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>C ABI
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>C++
+</span></span></code></pre></div><hr>
+<h1 id="四十三建议你读每个源码文件都固定问这-7-个问题">四十三、建议你读每个源码文件都固定问这 7 个问题</h1>
+<p>这是后面学习 WonderTrader 最有效的方法：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>1. 这个类属于哪一层？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2. 它持有哪些上游对象？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>3. 谁会调用它？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>4. 它又调用谁？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>5. 它保存的是哪一种状态？
+</span></span><span style="display:flex;"><span>   strategy / portfolio / executor / broker？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>6. 它处于数据流还是控制流？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>7. 如果把这个类删掉，
+</span></span><span style="display:flex;"><span>   哪两个模块会直接耦合？
+</span></span></code></pre></div><p>第 7 个问题尤其有用。</p>
+<p>例如问：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>为什么要 ParserAdapter？
+</span></span></code></pre></div><p>删掉以后：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Engine ↔ CTP
+</span></span></code></pre></div><p>直接耦合。</p>
+<p>为什么要 Context？</p>
+<p>删掉：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy ↔ Engine
+</span></span></code></pre></div><p>直接耦合。</p>
+<p>为什么要 ExecuteUnit？</p>
+<p>删掉：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy target ↔ Trader orders
+</span></span></code></pre></div><p>直接耦合。</p>
+<p>于是“为什么这么设计”就自然出来了。</p>
+<hr>
+<h1 id="四十四最终把-wondertrader-压缩成-5-层">四十四、最终把 WonderTrader 压缩成 5 层</h1>
+<p>如果以后读源码迷路，重新回到这张最小模型：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>┌─────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│ 1. Market / Data                │
+</span></span><span style="display:flex;"><span>│ Parser + DataManager            │
+</span></span><span style="display:flex;"><span>└──────────────┬──────────────────┘
+</span></span><span style="display:flex;"><span>               ↓
+</span></span><span style="display:flex;"><span>┌─────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│ 2. Strategy Runtime             │
+</span></span><span style="display:flex;"><span>│ Engine + Context + Strategy     │
+</span></span><span style="display:flex;"><span>└──────────────┬──────────────────┘
+</span></span><span style="display:flex;"><span>               ↓
+</span></span><span style="display:flex;"><span>        Target Position
+</span></span><span style="display:flex;"><span>               ↓
+</span></span><span style="display:flex;"><span>┌─────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│ 3. Portfolio                    │
+</span></span><span style="display:flex;"><span>│ Aggregate + Filter + Risk       │
+</span></span><span style="display:flex;"><span>└──────────────┬──────────────────┘
+</span></span><span style="display:flex;"><span>               ↓
+</span></span><span style="display:flex;"><span>┌─────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│ 4. Execution                    │
+</span></span><span style="display:flex;"><span>│ ExecMgr + Executer + Unit       │
+</span></span><span style="display:flex;"><span>└──────────────┬──────────────────┘
+</span></span><span style="display:flex;"><span>               ↓
+</span></span><span style="display:flex;"><span>┌─────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│ 5. Brokerage                    │
+</span></span><span style="display:flex;"><span>│ TraderAdapter + TraderXXX       │
+</span></span><span style="display:flex;"><span>└─────────────────────────────────┘
+</span></span></code></pre></div><p>外围再套两套环境：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                    ┌── Live Runtime
+</span></span><span style="display:flex;"><span>Strategy Interface ─┤
+</span></span><span style="display:flex;"><span>                    └── Backtest Runtime
+</span></span></code></pre></div><p>再套一层语言桥：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Python
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>C ABI
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>C++ Core
+</span></span></code></pre></div><p><strong>这基本就是 WonderTrader 的完整架构。</strong></p>
+<hr>
+<h1 id="四十五源码学习中最应该牢牢记住的-10-个类接口">四十五、源码学习中最应该牢牢记住的 10 个类/接口</h1>
+<p>如果只能先掌握十个，我会选：</p>
+<table>
+	<thead>
+			<tr>
+					<th>类/接口</th>
+					<th>一句话理解</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>CtaStrategy</code></td>
+					<td>Alpha 逻辑</td>
+			</tr>
+			<tr>
+					<td><code>ICtaStraCtx</code></td>
+					<td>策略能够看到的世界</td>
+			</tr>
+			<tr>
+					<td><code>CtaStraContext</code></td>
+					<td>实盘 Strategy Adapter</td>
+			</tr>
+			<tr>
+					<td><code>CtaStraBaseCtx</code></td>
+					<td>理论仓位/Signal/策略运行状态核心</td>
+			</tr>
+			<tr>
+					<td><code>WtCtaEngine</code></td>
+					<td>CTA 环境总调度器</td>
+			</tr>
+			<tr>
+					<td><code>WtDtMgr</code></td>
+					<td>实盘数据 Facade</td>
+			</tr>
+			<tr>
+					<td><code>IParserApi</code></td>
+					<td>行情供应商抽象</td>
+			</tr>
+			<tr>
+					<td><code>WtExecuterMgr</code></td>
+					<td>target → execution routing</td>
+			</tr>
+			<tr>
+					<td><code>ExecuteUnit</code></td>
+					<td>如何成交</td>
+			</tr>
+			<tr>
+					<td><code>ITraderApi</code></td>
+					<td>交易柜台抽象</td>
+			</tr>
+	</tbody>
+</table>
+<p>第 11、12 个：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CtaMocker
+</span></span><span style="display:flex;"><span>HisDataReplayer
+</span></span></code></pre></div><p>用来理解回测。</p>
+<hr>
+<h1 id="四十六下一步最值得直接对源码拆的是这一条">四十六、下一步最值得直接对源码拆的是这一条</h1>
+<p>如果你的目标不是“了解 WonderTrader”，而是最终做到<strong>能够修改框架源码</strong>，下一步不要继续泛读整个仓库。</p>
+<p>直接锁定这条：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WtRunner::config()
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>initCtaStrategies()
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>CtaStraContext
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>CtaStrategy::on_schedule()
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>stra_set_position()
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>append_signal()
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>enum_position()
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>WtCtaEngine::on_schedule()
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>WtExecuterMgr
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>WtLocalExecuter
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>ExecuteUnit
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>TraderAdapter
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>ITraderApi
+</span></span></code></pre></div><p>先把这条调用链做到<strong>函数级完全打通</strong>。</p>
+<p>因为一旦这条线通了：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Parser
+</span></span></code></pre></div><p>只是“行情怎么进来”；</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Backtest
+</span></span></code></pre></div><p>只是“谁替换真实环境”；</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>SEL
+</span></span></code></pre></div><p>只是“调度模型怎么变化”；</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>HFT
+</span></span></code></pre></div><p>只是“为什么绕过 target-position execution path”；</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>UFT
+</span></span></code></pre></div><p>只是“怎样进一步缩短 fast path”。</p>
+<p>也就是说，<strong>CTA 主链是整个 WonderTrader 源码最好的“脊柱”</strong>。</p>
+<p>如果按源码学习，我建议我们下一轮就从 <strong><code>WtRunner.cpp → CtaStrategy → CtaStraContext → CtaStraBaseCtx → WtCtaEngine</code></strong> 开始，我可以继续给你做成“<strong>逐文件 + 逐关键函数 + 实际调用时序 + 成员变量状态变化</strong>”的源码导读；第一轮先完整打通 <code>stra_set_position()</code> 从策略到真实报单这一条链。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

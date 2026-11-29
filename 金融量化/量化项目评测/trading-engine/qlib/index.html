@@ -1,0 +1,2943 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QLib | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>QLib</h1>
+    <div class="content"><p><a href="https://github.com/microsoft/qlib">https://github.com/microsoft/qlib</a></p>
+<p><a href="https://github.com/shizhengLi/qlib-learning/blob/main/tech-blog/01-qlib-architecture-overview.md">https://github.com/shizhengLi/qlib-learning/blob/main/tech-blog/01-qlib-architecture-overview.md</a></p>
+<p>下面重新给出一版完整的 Qlib 框架分析。为了便于你后面直接对着源码学习，我会尽量把“<strong>概念 → 模块职责 → 调用关系 → 为什么这么设计 → 优缺点</strong>”串起来讲。</p>
+<p>另外按照你的要求：<strong>所有关键流程图，先保留英文原版，再紧跟一个中文翻译版。</strong></p>
+<hr>
+<h1 id="一先给结论qlib-到底是什么">一、先给结论：Qlib 到底是什么</h1>
+<p>Qlib 不是单纯的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Backtest Framework
+</span></span></code></pre></div><p>也不只是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Machine Learning Library
+</span></span></code></pre></div><p>它更准确的定位是：</p>
+<blockquote>
+<p><strong>一个面向 AI / Machine Learning 的量化投资研究平台。</strong></p>
+</blockquote>
+<p>Qlib 官方把自己定义为 AI-oriented quantitative investment platform，目标是覆盖从研究想法探索到生产实现的整个流程。当前官方架构仍然强调各组件之间是 <strong>loose-coupled，松耦合</strong> 的，每个组件可以单独使用，也可以组合成完整工作流。(<a href="https://github.com/microsoft/qlib/blob/main/docs/introduction/introduction.rst?utm_source=chatgpt.com" title="qlib/docs/introduction/introduction.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<p>所以 Qlib 真正想解决的是下面这一整条链：</p>
+<h2 id="英文原版">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Raw Market Data
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Data Provider
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Expression Engine
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Model
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Prediction / Signal
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>TradeDecision
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Account / Position
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Backtest
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Analysis
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Experiment Recorder
+</span></span></code></pre></div><h2 id="中文翻译版">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>市场原始数据
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>数据提供器（Data Provider）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>表达式计算引擎（Expression Engine）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>数据加载器（DataLoader）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>数据处理器（DataHandler）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>数据集（Dataset）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>预测模型（Model）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>预测结果 / 预测信号（Prediction / Signal）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>投资策略（Strategy）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>交易决策（TradeDecision）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>交易执行器（Executor）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>交易所 / 市场仿真器（Exchange）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>账户 / 持仓状态（Account / Position）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>回测（Backtest）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>绩效分析（Analysis）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>实验记录管理（Experiment Recorder）
+</span></span></code></pre></div><p>这条链就是你理解 Qlib 最重要的一条主线。</p>
+<hr>
+<h1 id="二qlib-整体架构应该怎么理解">二、Qlib 整体架构应该怎么理解</h1>
+<p>官方架构从概念上分成几层：</p>
+<ul>
+<li>
+<p>Infrastructure Layer</p>
+</li>
+<li>
+<p>Learning Framework Layer</p>
+</li>
+<li>
+<p>Workflow Layer</p>
+</li>
+<li>
+<p>Interface Layer</p>
+</li>
+</ul>
+<p>其中 Workflow Layer 又包含 Forecast Model、Trading Agent、Decision Generator、Execution Env 等概念。官方还明确指出，不同层级的 Strategy 和 Executor 可以嵌套，例如日频组合决策下面嵌套日内订单执行。(<a href="https://github.com/microsoft/qlib/blob/main/docs/introduction/introduction.rst?utm_source=chatgpt.com" title="qlib/docs/introduction/introduction.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<p>但是，如果你是为了看源码，我建议把它重新理解成 4 层：</p>
+<h2 id="英文原版-1">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>┌──────────────────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│              Workflow Layer                  │
+</span></span><span style="display:flex;"><span>│  Experiment / Recorder / Record / qrun       │
+</span></span><span style="display:flex;"><span>└──────────────────────┬───────────────────────┘
+</span></span><span style="display:flex;"><span>                       │
+</span></span><span style="display:flex;"><span>          ┌────────────┴────────────┐
+</span></span><span style="display:flex;"><span>          ▼                         ▼
+</span></span><span style="display:flex;"><span>┌───────────────────┐      ┌──────────────────────┐
+</span></span><span style="display:flex;"><span>│  Learning Layer   │      │   Trading Layer      │
+</span></span><span style="display:flex;"><span>│                   │      │                      │
+</span></span><span style="display:flex;"><span>│ Dataset           │      │ Strategy             │
+</span></span><span style="display:flex;"><span>│ Model             │      │ TradeDecision        │
+</span></span><span style="display:flex;"><span>│ Train / Predict   │      │ Executor             │
+</span></span><span style="display:flex;"><span>│ ML / DL / RL      │      │ Exchange / Account   │
+</span></span><span style="display:flex;"><span>└─────────┬─────────┘      └──────────┬───────────┘
+</span></span><span style="display:flex;"><span>          │                           │
+</span></span><span style="display:flex;"><span>          └──────────────┬────────────┘
+</span></span><span style="display:flex;"><span>                         ▼
+</span></span><span style="display:flex;"><span>                ┌─────────────────┐
+</span></span><span style="display:flex;"><span>                │   Data Layer    │
+</span></span><span style="display:flex;"><span>                │                 │
+</span></span><span style="display:flex;"><span>                │ Provider        │
+</span></span><span style="display:flex;"><span>                │ Expression      │
+</span></span><span style="display:flex;"><span>                │ DataLoader      │
+</span></span><span style="display:flex;"><span>                │ DataHandler     │
+</span></span><span style="display:flex;"><span>                │ Dataset         │
+</span></span><span style="display:flex;"><span>                └─────────────────┘
+</span></span></code></pre></div><h2 id="中文翻译版-1">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>┌──────────────────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│               工作流层                       │
+</span></span><span style="display:flex;"><span>│ 实验 / 记录器 / 结果记录 / qrun              │
+</span></span><span style="display:flex;"><span>│ Experiment / Recorder / Record / qrun       │
+</span></span><span style="display:flex;"><span>└──────────────────────┬───────────────────────┘
+</span></span><span style="display:flex;"><span>                       │
+</span></span><span style="display:flex;"><span>          ┌────────────┴────────────┐
+</span></span><span style="display:flex;"><span>          ▼                         ▼
+</span></span><span style="display:flex;"><span>┌───────────────────┐      ┌──────────────────────┐
+</span></span><span style="display:flex;"><span>│   机器学习层       │      │    交易与回测层       │
+</span></span><span style="display:flex;"><span>│                   │      │                      │
+</span></span><span style="display:flex;"><span>│ 数据集 Dataset     │      │ 策略 Strategy         │
+</span></span><span style="display:flex;"><span>│ 模型 Model         │      │ 交易决策 TradeDecision│
+</span></span><span style="display:flex;"><span>│ 训练 / 预测        │      │ 执行器 Executor       │
+</span></span><span style="display:flex;"><span>│ ML / DL / RL      │      │ 市场/账户 Exchange    │
+</span></span><span style="display:flex;"><span>└─────────┬─────────┘      └──────────┬───────────┘
+</span></span><span style="display:flex;"><span>          │                           │
+</span></span><span style="display:flex;"><span>          └──────────────┬────────────┘
+</span></span><span style="display:flex;"><span>                         ▼
+</span></span><span style="display:flex;"><span>                ┌─────────────────┐
+</span></span><span style="display:flex;"><span>                │     数据层       │
+</span></span><span style="display:flex;"><span>                │                 │
+</span></span><span style="display:flex;"><span>                │ Provider        │
+</span></span><span style="display:flex;"><span>                │ Expression      │
+</span></span><span style="display:flex;"><span>                │ DataLoader      │
+</span></span><span style="display:flex;"><span>                │ DataHandler     │
+</span></span><span style="display:flex;"><span>                │ Dataset         │
+</span></span><span style="display:flex;"><span>                └─────────────────┘
+</span></span></code></pre></div><p>这样最容易对应源码。</p>
+<hr>
+<h1 id="三qlib-为什么要拆成这么多层">三、Qlib 为什么要拆成这么多层</h1>
+<p>这是理解 Qlib 最关键的问题。</p>
+<p>很多人第一次学 Qlib 会觉得：</p>
+<blockquote>
+<p>为什么 DataLoader、DataHandler、Dataset 要拆成三个东西？<br>
+为什么 Model 不能直接买卖？<br>
+为什么 Strategy 下面还要 Executor？<br>
+为什么 Executor 下面还有 Exchange？</p>
+</blockquote>
+<p>原因是 Qlib 在刻意区分不同职责。</p>
+<h2 id="英文原版-2">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Load Data
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>Process Data
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>Prepare Model Dataset
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>Predict Return
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>Construct Portfolio
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>Generate Orders
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>Execute Orders
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>Simulate Market
+</span></span></code></pre></div><h2 id="中文翻译版-2">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>加载数据
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>处理数据
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>组织模型数据集
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>预测未来收益
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>构建投资组合
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>生成交易订单
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>执行交易订单
+</span></span><span style="display:flex;"><span>   ≠
+</span></span><span style="display:flex;"><span>模拟真实市场成交
+</span></span></code></pre></div><p>这种拆分背后的核心原则就是：</p>
+<blockquote>
+<p><strong>Separation of Concerns，关注点分离。</strong></p>
+</blockquote>
+<p>结果就是：</p>
+<ul>
+<li>
+<p>模型可以换，而策略不一定要换。</p>
+</li>
+<li>
+<p>策略可以换，而模型不一定要换。</p>
+</li>
+<li>
+<p>数据存储可以换，而上层模型不一定要改。</p>
+</li>
+<li>
+<p>日频策略可以复用日内执行器。</p>
+</li>
+<li>
+<p>回测执行逻辑可以复用到 RL 环境。</p>
+</li>
+</ul>
+<p>这也是 Qlib 为什么代码结构显得“重”，但扩展能力比较强。</p>
+<hr>
+<h1 id="四data-layerqlib-最重要的基础设施">四、Data Layer：Qlib 最重要的基础设施</h1>
+<p>官方 Data Layer 主要包括：</p>
+<ul>
+<li>
+<p>Data Preparation</p>
+</li>
+<li>
+<p>Data API</p>
+</li>
+<li>
+<p>Data Loader</p>
+</li>
+<li>
+<p>Data Handler</p>
+</li>
+<li>
+<p>Dataset</p>
+</li>
+<li>
+<p>Cache</p>
+</li>
+</ul>
+<p>官方典型数据流程就是：</p>
+<ol>
+<li>
+<p>原始数据转成 Qlib <code>.bin</code></p>
+</li>
+<li>
+<p>使用 Expression Engine 生成基础特征</p>
+</li>
+<li>
+<p>Data Handler 用 Processor 做进一步处理</p>
+</li>
+<li>
+<p>Dataset 把数据组织给模型使用。(<a href="https://github.com/microsoft/qlib/blob/main/docs/component/data.rst?utm_source=chatgpt.com" title="qlib/docs/component/data.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+</li>
+</ol>
+<p>可以归纳为：</p>
+<h2 id="英文原版-3">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Raw OHLCV
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Qlib Storage
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Data Provider
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Expression Engine
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Processor
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Model
+</span></span></code></pre></div><h2 id="中文翻译版-3">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>原始行情数据 OHLCV
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Qlib 数据存储
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>数据提供器（Data Provider）
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>表达式计算引擎（Expression Engine）
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>数据加载器（DataLoader）
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>数据处理器（DataHandler）
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>数据处理组件（Processor）
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>模型数据集（Dataset）
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>预测模型（Model）
+</span></span></code></pre></div><hr>
+<h1 id="五provider最底层的数据访问抽象">五、Provider：最底层的数据访问抽象</h1>
+<p>Provider 可以理解成：</p>
+<blockquote>
+<p><strong>Qlib 上层访问金融数据的统一入口。</strong></p>
+</blockquote>
+<p>比如你写：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>D<span style="color:#f92672">.</span>features(
+</span></span><span style="display:flex;"><span>    instruments,
+</span></span><span style="display:flex;"><span>    [<span style="color:#e6db74">&#34;$close&#34;</span>, <span style="color:#e6db74">&#34;$volume&#34;</span>],
+</span></span><span style="display:flex;"><span>    start_time<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2024-01-01&#34;</span>,
+</span></span><span style="display:flex;"><span>    end_time<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2024-12-31&#34;</span>,
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>上层并不关心：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$close
+</span></span></code></pre></div><p>最终来自：</p>
+<ul>
+<li>
+<p>Qlib <code>.bin</code></p>
+</li>
+<li>
+<p>本地文件</p>
+</li>
+<li>
+<p>Cache</p>
+</li>
+<li>
+<p>Remote Provider</p>
+</li>
+<li>
+<p>自定义数据源</p>
+</li>
+</ul>
+<p>它只关心：</p>
+<blockquote>
+<p>“我要 close 和 volume。”</p>
+</blockquote>
+<p>所以整体结构类似：</p>
+<h2 id="英文原版-4">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Application
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Data API
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Provider
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Storage / Cache / Remote Data
+</span></span></code></pre></div><h2 id="中文翻译版-4">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>上层应用
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>统一数据 API
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>数据提供器（Provider）
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>本地存储 / 缓存 / 远程数据源
+</span></span></code></pre></div><p>这本质上是：</p>
+<blockquote>
+<p><strong>Repository / Adapter Pattern</strong></p>
+</blockquote>
+<hr>
+<h1 id="六provider-这样设计有什么好处">六、Provider 这样设计有什么好处</h1>
+<p>假设你的研究代码直接写：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>pd<span style="color:#f92672">.</span>read_parquet(<span style="color:#e6db74">&#34;xxx.parquet&#34;</span>)
+</span></span></code></pre></div><p>那么 Model、Factor、Backtest 很可能都慢慢依赖 Parquet 的具体格式。</p>
+<p>但 Qlib 希望做到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Upper Layer
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Provider Interface
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Concrete Storage
+</span></span></code></pre></div><p>也就是：</p>
+<h2 id="英文原版-5">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Model / Dataset / Strategy
+</span></span><span style="display:flex;"><span>           ↓
+</span></span><span style="display:flex;"><span>      Data Provider
+</span></span><span style="display:flex;"><span>           ↓
+</span></span><span style="display:flex;"><span> ┌─────────┼──────────┐
+</span></span><span style="display:flex;"><span> ▼         ▼          ▼
+</span></span><span style="display:flex;"><span>Qlib Bin  Cache    Remote DB
+</span></span></code></pre></div><h2 id="中文翻译版-5">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>模型 / 数据集 / 策略
+</span></span><span style="display:flex;"><span>           ↓
+</span></span><span style="display:flex;"><span>       数据提供器
+</span></span><span style="display:flex;"><span>           ↓
+</span></span><span style="display:flex;"><span> ┌─────────┼──────────┐
+</span></span><span style="display:flex;"><span> ▼         ▼          ▼
+</span></span><span style="display:flex;"><span>Qlib Bin   缓存      远程数据库
+</span></span></code></pre></div><h3 id="优点">优点</h3>
+<p>上层代码不和底层存储强绑定。</p>
+<h3 id="缺点">缺点</h3>
+<p>抽象层增加。</p>
+<p>如果你只做很小的个人项目：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>read_parquet(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>可能比 Provider 简单很多。</p>
+<hr>
+<h1 id="七expression-engineqlib-很有特色的一层">七、Expression Engine：Qlib 很有特色的一层</h1>
+<p>这是 Qlib 很值得学习的设计。</p>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Ref($close, 20) / $close
+</span></span></code></pre></div><p>表示用表达式描述一个因子。</p>
+<p>官方文档也直接用类似表达式说明 Data Layer 中如何计算基础特征。(<a href="https://github.com/microsoft/qlib/blob/main/docs/component/data.rst?utm_source=chatgpt.com" title="qlib/docs/component/data.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<p>比如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Mean($close, 20)
+</span></span></code></pre></div><p>从程序结构上可以想象成：</p>
+<h2 id="英文原版-6">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>        Mean
+</span></span><span style="display:flex;"><span>          │
+</span></span><span style="display:flex;"><span>        close
+</span></span><span style="display:flex;"><span>          │
+</span></span><span style="display:flex;"><span>       window=20
+</span></span></code></pre></div><h2 id="中文翻译版-6">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>      20日均值运算
+</span></span><span style="display:flex;"><span>          │
+</span></span><span style="display:flex;"><span>        收盘价
+</span></span><span style="display:flex;"><span>          │
+</span></span><span style="display:flex;"><span>       窗口 = 20
+</span></span></code></pre></div><p>更复杂一点：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Ref($close, 20) / $close
+</span></span></code></pre></div><p>可以理解成表达式树：</p>
+<h2 id="英文原版-7">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>            Divide
+</span></span><span style="display:flex;"><span>           /      \
+</span></span><span style="display:flex;"><span>        Ref       Close
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>       Close
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>      period=20
+</span></span></code></pre></div><h2 id="中文翻译版-7">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>             除法运算
+</span></span><span style="display:flex;"><span>            /        \
+</span></span><span style="display:flex;"><span>     20期历史引用       当前收盘价
+</span></span><span style="display:flex;"><span>           │
+</span></span><span style="display:flex;"><span>         收盘价
+</span></span><span style="display:flex;"><span>           │
+</span></span><span style="display:flex;"><span>        周期 = 20
+</span></span></code></pre></div><hr>
+<h1 id="八expression-engine-本质是什么">八、Expression Engine 本质是什么</h1>
+<p>从软件设计角度，它很像：</p>
+<blockquote>
+<p><strong>DSL + AST + Interpreter</strong></p>
+</blockquote>
+<p>也就是：</p>
+<ul>
+<li>
+<p>DSL：量化因子表达式语言</p>
+</li>
+<li>
+<p>AST：表达式树</p>
+</li>
+<li>
+<p>Interpreter：表达式执行器</p>
+</li>
+</ul>
+<p>这和 SQL 的思想非常像。</p>
+<p>SQL：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">AVG</span>(<span style="color:#66d9ef">close</span>)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> ...
+</span></span></code></pre></div><p>你只描述：</p>
+<blockquote>
+<p>我要什么。</p>
+</blockquote>
+<p>数据库决定：</p>
+<blockquote>
+<p>怎么执行。</p>
+</blockquote>
+<p>Qlib Expression：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Mean($close, 20)
+</span></span></code></pre></div><p>你描述：</p>
+<blockquote>
+<p>我要一个 20 日 close 均值。</p>
+</blockquote>
+<p>Qlib 决定：</p>
+<ul>
+<li>
+<p>怎么读取 close</p>
+</li>
+<li>
+<p>怎么对齐 calendar</p>
+</li>
+<li>
+<p>怎么计算窗口</p>
+</li>
+<li>
+<p>怎么缓存结果</p>
+</li>
+</ul>
+<p>所以：</p>
+<h2 id="英文原版-8">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Factor Definition
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Expression
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Expression Engine
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Data Retrieval + Calculation
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Feature Series
+</span></span></code></pre></div><h2 id="中文翻译版-8">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>因子定义
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>因子表达式
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>表达式计算引擎
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>数据获取 + 因子计算
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>最终特征序列
+</span></span></code></pre></div><hr>
+<h1 id="九为什么-qlib-不直接让你用-pandas-做因子">九、为什么 Qlib 不直接让你用 pandas 做因子</h1>
+<p>当然可以。</p>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df<span style="color:#f92672">.</span>groupby(<span style="color:#e6db74">&#34;instrument&#34;</span>)[<span style="color:#e6db74">&#34;close&#34;</span>]<span style="color:#f92672">.</span>pct_change(<span style="color:#ae81ff">20</span>)
+</span></span></code></pre></div><p>也没问题。</p>
+<p>但如果所有因子都写在 Python 中：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Factor Definition
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Data Loading
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Calculation
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Alignment
+</span></span></code></pre></div><p>全耦合在一起。</p>
+<p>Qlib 希望变成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Factor Definition
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Declarative Expression
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Reusable Execution Engine
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>因子定义
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>声明式因子表达式
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>统一、可复用的执行引擎
+</span></span></code></pre></div><p>这对大量因子研究尤其方便。</p>
+<hr>
+<h1 id="十dataloader解决加载哪些数据">十、DataLoader：解决“加载哪些数据”</h1>
+<p>官方定义很直接：</p>
+<blockquote>
+<p>Data Loader 用于从原始数据源加载 raw data，之后交给 Data Handler。(<a href="https://github.com/microsoft/qlib/blob/main/docs/component/data.rst?utm_source=chatgpt.com" title="qlib/docs/component/data.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+</blockquote>
+<p>它负责的是：</p>
+<blockquote>
+<p><strong>What data should be loaded?</strong></p>
+</blockquote>
+<p>而不是：</p>
+<blockquote>
+<p>数据应该怎样标准化。</p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>features:
+</span></span><span style="display:flex;"><span>    $close
+</span></span><span style="display:flex;"><span>    $volume
+</span></span><span style="display:flex;"><span>    Mean($close, 20)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>label:
+</span></span><span style="display:flex;"><span>    Ref($close, -2) / Ref($close, -1) - 1
+</span></span></code></pre></div><p>DataLoader 会把这些表达式转成真正的数据。</p>
+<h2 id="英文原版-9">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Feature Expressions
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Raw Feature DataFrame
+</span></span></code></pre></div><h2 id="中文翻译版-9">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>特征表达式
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>数据加载器（DataLoader）
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>原始特征 DataFrame
+</span></span></code></pre></div><hr>
+<h1 id="十一datahandler真正的数据处理-pipeline">十一、DataHandler：真正的数据处理 Pipeline</h1>
+<p>DataLoader 之后的数据，往往不能直接给模型。</p>
+<p>例如可能存在：</p>
+<ul>
+<li>
+<p>NaN</p>
+</li>
+<li>
+<p>极端值</p>
+</li>
+<li>
+<p>不同尺度</p>
+</li>
+<li>
+<p>Label 泄漏问题</p>
+</li>
+<li>
+<p>横截面标准化问题</p>
+</li>
+</ul>
+<p>所以有 DataHandler。</p>
+<p>可以理解成：</p>
+<blockquote>
+<p><strong>Feature Processing Pipeline</strong></p>
+</blockquote>
+<h2 id="英文原版-10">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>Raw Data
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>Processor 1
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>Processor 2
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>Processor 3
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>Processed Data
+</span></span></code></pre></div><h2 id="中文翻译版-10">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>数据加载器
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>原始数据
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>数据处理器（DataHandler）
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>处理步骤 1
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>处理步骤 2
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>处理步骤 3
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>处理后的数据
+</span></span></code></pre></div><p>官方也明确说明，Data Handler 负责模型中常见的数据处理逻辑，例如标准化、去除 NaN 等。(<a href="https://github.com/microsoft/qlib/blob/main/docs/component/data.rst?utm_source=chatgpt.com" title="qlib/docs/component/data.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="十二processordatahandler-内部真正执行处理的组件">十二、Processor：DataHandler 内部真正执行处理的组件</h1>
+<p>例如常见 Processor 可以负责：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DropNa
+</span></span><span style="display:flex;"><span>Normalize
+</span></span><span style="display:flex;"><span>FillNa
+</span></span><span style="display:flex;"><span>Rank
+</span></span><span style="display:flex;"><span>Robust ZScore
+</span></span></code></pre></div><p>你可以把它类比成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>sklearn Transformer
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>StandardScaler()
+</span></span></code></pre></div><p>或者：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>SimpleImputer()
+</span></span></code></pre></div><p>于是：</p>
+<h2 id="英文原版-11">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├── Processor A
+</span></span><span style="display:flex;"><span>    ├── Processor B
+</span></span><span style="display:flex;"><span>    ├── Processor C
+</span></span><span style="display:flex;"><span>    └── Processor D
+</span></span></code></pre></div><h2 id="中文翻译版-11">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>数据处理器（DataHandler）
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├── 数据处理组件 A
+</span></span><span style="display:flex;"><span>    ├── 数据处理组件 B
+</span></span><span style="display:flex;"><span>    ├── 数据处理组件 C
+</span></span><span style="display:flex;"><span>    └── 数据处理组件 D
+</span></span></code></pre></div><p>这相当于：</p>
+<blockquote>
+<p><strong>Chain of Responsibility / Pipeline Pattern</strong></p>
+</blockquote>
+<hr>
+<h1 id="十三datahandler-为什么还区分-learn--infer">十三、DataHandler 为什么还区分 learn / infer</h1>
+<p>这是量化里面非常重要的一点：</p>
+<blockquote>
+<p><strong>避免 Look-ahead Bias。</strong></p>
+</blockquote>
+<p>比如你做标准化：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>scaler<span style="color:#f92672">.</span>fit(all_data)
+</span></span></code></pre></div><p>如果 <code>all_data</code> 包含未来测试集，那么你实际上已经偷看未来。</p>
+<p>所以训练阶段和推理阶段的数据处理不能简单混在一起。</p>
+<p>可以概念化为：</p>
+<h2 id="英文原版-12">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                 DataHandler
+</span></span><span style="display:flex;"><span>                     │
+</span></span><span style="display:flex;"><span>          ┌──────────┴──────────┐
+</span></span><span style="display:flex;"><span>          ▼                     ▼
+</span></span><span style="display:flex;"><span>  learn_processors       infer_processors
+</span></span><span style="display:flex;"><span>          │                     │
+</span></span><span style="display:flex;"><span> Training Processing      Inference Processing
+</span></span></code></pre></div><h2 id="中文翻译版-12">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                 数据处理器
+</span></span><span style="display:flex;"><span>                     │
+</span></span><span style="display:flex;"><span>          ┌──────────┴──────────┐
+</span></span><span style="display:flex;"><span>          ▼                     ▼
+</span></span><span style="display:flex;"><span>      训练处理流程            推理处理流程
+</span></span><span style="display:flex;"><span>  learn_processors       infer_processors
+</span></span><span style="display:flex;"><span>          │                     │
+</span></span><span style="display:flex;"><span>       训练阶段处理           推理阶段处理
+</span></span></code></pre></div><p>这个分层体现了 Qlib 是针对机器学习量化场景设计的，而不仅是普通数据清洗框架。</p>
+<hr>
+<h1 id="十四dataset不要和-datahandler-混淆">十四、Dataset：不要和 DataHandler 混淆</h1>
+<p>这是 Qlib 初学者最容易混的地方。</p>
+<p>一句话：</p>
+<blockquote>
+<p><strong>DataHandler 负责“怎么处理数据”；Dataset 负责“怎么把数据交给模型”。</strong></p>
+</blockquote>
+<p>官方也明确说 Dataset 的职责是为模型训练和推理准备数据，并允许不同模型使用自己适合的数据结构。(<a href="https://github.com/microsoft/qlib/blob/main/docs/component/data.rst?utm_source=chatgpt.com" title="qlib/docs/component/data.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<p>区别可以记成：</p>
+<h2 id="英文原版-13">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>What data to load
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>How to process data
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>How to organize data for model
+</span></span></code></pre></div><h2 id="中文翻译版-13">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>加载哪些数据
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>如何处理这些数据
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>如何组织成模型可以使用的数据
+</span></span></code></pre></div><p>这个定义非常重要。</p>
+<hr>
+<h1 id="十五dataset-为什么存在">十五、Dataset 为什么存在</h1>
+<p>不同模型需要不同数据。</p>
+<p>例如 LightGBM：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>X.shape
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>[samples, features]
+</span></span></code></pre></div><p>LSTM：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>X.shape
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>[samples, sequence_length, features]
+</span></span></code></pre></div><p>所以：</p>
+<h2 id="英文原版-14">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Processed Data
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span> ┌────┴──────────────┐
+</span></span><span style="display:flex;"><span> ▼                   ▼
+</span></span><span style="display:flex;"><span>Tabular Model     Time-Series Model
+</span></span><span style="display:flex;"><span>LightGBM          LSTM / Transformer
+</span></span></code></pre></div><h2 id="中文翻译版-14">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>处理后的数据
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>数据集封装（Dataset）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span> ┌────┴──────────────┐
+</span></span><span style="display:flex;"><span> ▼                   ▼
+</span></span><span style="display:flex;"><span>表格型模型           时序模型
+</span></span><span style="display:flex;"><span>LightGBM          LSTM / Transformer
+</span></span></code></pre></div><p>也就是说 Dataset 相当于数据层和 Model 层之间的 Adapter。</p>
+<hr>
+<h1 id="十六dataseth">十六、DatasetH</h1>
+<p><code>DatasetH</code> 可以理解成：</p>
+<blockquote>
+<p><strong>基于 DataHandler 的通用 Dataset。</strong></p>
+</blockquote>
+<p>典型使用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>dataset<span style="color:#f92672">.</span>prepare(<span style="color:#e6db74">&#34;train&#34;</span>)
+</span></span><span style="display:flex;"><span>dataset<span style="color:#f92672">.</span>prepare(<span style="color:#e6db74">&#34;valid&#34;</span>)
+</span></span><span style="display:flex;"><span>dataset<span style="color:#f92672">.</span>prepare(<span style="color:#e6db74">&#34;test&#34;</span>)
+</span></span></code></pre></div><p>于是：</p>
+<h2 id="英文原版-15">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>              DatasetH
+</span></span><span style="display:flex;"><span>                 │
+</span></span><span style="display:flex;"><span>       ┌─────────┼─────────┐
+</span></span><span style="display:flex;"><span>       ▼         ▼         ▼
+</span></span><span style="display:flex;"><span>     Train     Valid      Test
+</span></span></code></pre></div><h2 id="中文翻译版-15">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>             DatasetH
+</span></span><span style="display:flex;"><span>                 │
+</span></span><span style="display:flex;"><span>       ┌─────────┼─────────┐
+</span></span><span style="display:flex;"><span>       ▼         ▼         ▼
+</span></span><span style="display:flex;"><span>      训练集      验证集      测试集
+</span></span></code></pre></div><p>这相当于把时间区间切分正式纳入 Dataset 的职责。</p>
+<hr>
+<h1 id="十七为什么这对量化很重要">十七、为什么这对量化很重要</h1>
+<p>因为普通机器学习经常随机切分：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>train_test_split(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>但量化不能随便这样做。</p>
+<p>通常应该是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>2010 -------- 2017
+</span></span><span style="display:flex;"><span>        Train
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2018 -------- 2019
+</span></span><span style="display:flex;"><span>        Valid
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2020 -------- 2022
+</span></span><span style="display:flex;"><span>        Test
+</span></span></code></pre></div><p>而不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>random shuffle
+</span></span></code></pre></div><p>否则容易发生严重的未来信息污染。</p>
+<p>所以 Qlib 把时间 segment 设计成 Dataset 的核心内容，是比较合理的。</p>
+<hr>
+<h1 id="十八learning-layermodel">十八、Learning Layer：Model</h1>
+<p>到了 Model 层，逻辑反而简单很多。</p>
+<p>最典型接口可以概括成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>model<span style="color:#f92672">.</span>fit(dataset)
+</span></span><span style="display:flex;"><span>pred <span style="color:#f92672">=</span> model<span style="color:#f92672">.</span>predict(dataset)
+</span></span></code></pre></div><p>也就是：</p>
+<h2 id="英文原版-16">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Model.fit()
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Trained Model
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Model.predict()
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Prediction Score
+</span></span></code></pre></div><h2 id="中文翻译版-16">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>数据集
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>模型训练 Model.fit()
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>训练完成的模型
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>模型预测 Model.predict()
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>预测分数
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Date        Instrument    Score
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2025-01-01  AAPL           0.082
+</span></span><span style="display:flex;"><span>2025-01-01  MSFT           0.041
+</span></span><span style="display:flex;"><span>2025-01-01  NVDA           0.123
+</span></span></code></pre></div><p>这里最重要的一点是：</p>
+<h1 id="model-不应该决定最终怎么交易">Model 不应该决定最终怎么交易。</h1>
+<hr>
+<h1 id="十九为什么-model-和-strategy-要分开">十九、为什么 Model 和 Strategy 要分开</h1>
+<p>假设模型预测：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A    0.20
+</span></span><span style="display:flex;"><span>B    0.15
+</span></span><span style="display:flex;"><span>C    0.10
+</span></span><span style="display:flex;"><span>D   -0.02
+</span></span></code></pre></div><p>这只是在回答：</p>
+<blockquote>
+<p>哪些股票未来表现可能更好？</p>
+</blockquote>
+<p>但没有回答：</p>
+<ul>
+<li>
+<p>买多少？</p>
+</li>
+<li>
+<p>持有多少只？</p>
+</li>
+<li>
+<p>是否行业中性？</p>
+</li>
+<li>
+<p>是否等权？</p>
+</li>
+<li>
+<p>是否考虑换手？</p>
+</li>
+<li>
+<p>是否卖掉原有持仓？</p>
+</li>
+<li>
+<p>是否允许做空？</p>
+</li>
+</ul>
+<p>因此：</p>
+<h2 id="英文原版-17">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Forecast Model
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Prediction / Signal
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Portfolio Strategy
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Trade Decision
+</span></span></code></pre></div><h2 id="中文翻译版-17">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>预测模型
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>预测结果 / 交易信号
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>投资组合策略
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span></code></pre></div><p>这就是：</p>
+<blockquote>
+<p><strong>Forecasting 和 Portfolio Construction 分离。</strong></p>
+</blockquote>
+<p>是非常重要的设计。</p>
+<hr>
+<h1 id="二十model-与-strategy-分离带来的复用能力">二十、Model 与 Strategy 分离带来的复用能力</h1>
+<p>同一个模型：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>LightGBM
+</span></span></code></pre></div><p>可以搭配：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TopK
+</span></span><span style="display:flex;"><span>TopK Dropout
+</span></span><span style="display:flex;"><span>Long/Short
+</span></span><span style="display:flex;"><span>Risk Parity
+</span></span><span style="display:flex;"><span>Mean Variance
+</span></span><span style="display:flex;"><span>Industry Neutral
+</span></span></code></pre></div><p>反过来也一样。</p>
+<h2 id="英文原版-18">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>             LightGBM ─┐
+</span></span><span style="display:flex;"><span>             LSTM     ─┼── Signal ──&gt; Strategy
+</span></span><span style="display:flex;"><span>             Transformer┘
+</span></span></code></pre></div><h2 id="中文翻译版-18">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>             LightGBM ─┐
+</span></span><span style="display:flex;"><span>             LSTM     ─┼── 预测信号 ──&gt; 投资策略
+</span></span><span style="display:flex;"><span>             Transformer┘
+</span></span></code></pre></div><p>或者：</p>
+<h2 id="英文原版-19">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Signal
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ├── TopK Strategy
+</span></span><span style="display:flex;"><span>  ├── Long/Short Strategy
+</span></span><span style="display:flex;"><span>  ├── Risk Neutral Strategy
+</span></span><span style="display:flex;"><span>  └── Portfolio Optimizer
+</span></span></code></pre></div><h2 id="中文翻译版-19">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>预测信号
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ├── TopK 选股策略
+</span></span><span style="display:flex;"><span>  ├── 多空策略
+</span></span><span style="display:flex;"><span>  ├── 风险中性策略
+</span></span><span style="display:flex;"><span>  └── 投资组合优化器
+</span></span></code></pre></div><p>这就是松耦合。</p>
+<hr>
+<h1 id="二十一strategy真正负责投资决策">二十一、Strategy：真正负责投资决策</h1>
+<p>例如常见：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TopkDropoutStrategy
+</span></span></code></pre></div><p>可以理解为：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>按照 score 排名
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>选择 Top K
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>保留部分已有持仓
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>卖出排名明显下降的股票
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>生成目标交易
+</span></span></code></pre></div><p>因此：</p>
+<h2 id="英文原版-20">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Prediction Score
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Ranking
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Portfolio Rule
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Target Position
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>TradeDecision
+</span></span></code></pre></div><h2 id="中文翻译版-20">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>预测分数
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>股票排序
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>投资组合规则
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>目标持仓
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span></code></pre></div><hr>
+<h1 id="二十二tradedecisionstrategy-与-executor-的接口">二十二、TradeDecision：Strategy 与 Executor 的接口</h1>
+<p>这也是一个很好的职责分离。</p>
+<p>Strategy 不直接修改账户。</p>
+<p>它产生：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TradeDecision
+</span></span></code></pre></div><p>也就是：</p>
+<blockquote>
+<p>“我希望执行哪些交易。”</p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Buy AAPL 1000
+</span></span><span style="display:flex;"><span>Sell MSFT 500
+</span></span></code></pre></div><p>所以：</p>
+<h2 id="英文原版-21">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>TradeDecision
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Executor
+</span></span></code></pre></div><h2 id="中文翻译版-21">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>投资策略
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>交易执行器
+</span></span></code></pre></div><p><code>TradeDecision</code> 相当于 Strategy 和交易执行系统之间的 DTO / Command。</p>
+<hr>
+<h1 id="二十三executor解决的是怎么执行">二十三、Executor：解决的是“怎么执行”</h1>
+<p>Strategy 说：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Buy 10,000 shares
+</span></span></code></pre></div><p>Executor 决定：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>How?
+</span></span></code></pre></div><p>例如：</p>
+<h2 id="英文原版-22">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Portfolio Strategy
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Buy 10,000 shares
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>500 + 500 + 500 + ...
+</span></span></code></pre></div><h2 id="中文翻译版-22">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>投资组合策略
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>买入 10,000 股
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>交易执行器
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>拆分成 500 + 500 + 500 + ...
+</span></span></code></pre></div><p>所以：</p>
+<blockquote>
+<p>Strategy 负责 <strong>What to trade</strong><br>
+Executor 负责 <strong>How to execute</strong></p>
+</blockquote>
+<hr>
+<h1 id="二十四executor-为什么单独存在">二十四、Executor 为什么单独存在</h1>
+<p>如果没有 Executor：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>直接成交
+</span></span></code></pre></div><p>这其实隐含假设：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>每次都能瞬间全部成交
+</span></span></code></pre></div><p>现实里显然不是这样。</p>
+<p>实际执行要考虑：</p>
+<ul>
+<li>
+<p>交易频率</p>
+</li>
+<li>
+<p>订单拆分</p>
+</li>
+<li>
+<p>成交价格</p>
+</li>
+<li>
+<p>成交量限制</p>
+</li>
+<li>
+<p>市场状态</p>
+</li>
+<li>
+<p>子策略</p>
+</li>
+<li>
+<p>订单执行算法</p>
+</li>
+</ul>
+<p>因此 Executor 必须成为一等公民。</p>
+<p>当前 <code>BaseExecutor</code> 源码中也明确持有 Account、Exchange、TradeCalendar 等基础设施，同时支持 <code>NestedExecutor</code>。(<a href="https://github.com/microsoft/qlib/blob/main/qlib/backtest/executor.py?utm_source=chatgpt.com" title="qlib/qlib/backtest/executor.py at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="二十五exchange市场仿真层">二十五、Exchange：市场仿真层</h1>
+<p>Executor 想成交订单，就需要一个市场。</p>
+<p>这个市场就是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Exchange
+</span></span></code></pre></div><p>它模拟：</p>
+<ul>
+<li>
+<p>能不能交易</p>
+</li>
+<li>
+<p>成交价格</p>
+</li>
+<li>
+<p>交易费用</p>
+</li>
+<li>
+<p>涨跌停</p>
+</li>
+<li>
+<p>交易单位</p>
+</li>
+<li>
+<p>流动性限制</p>
+</li>
+<li>
+<p>成交量限制</p>
+</li>
+</ul>
+<p>当前 <code>Exchange</code> 实现位于 <code>qlib/backtest/exchange.py</code>，并直接依赖市场数据 <code>D</code>、Position 和 Order 等组件。(<a href="https://github.com/microsoft/qlib/blob/main/qlib/backtest/exchange.py?utm_source=chatgpt.com" title="qlib/qlib/backtest/exchange.py at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<p>关系是：</p>
+<h2 id="英文原版-23">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Order
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>    ├── Tradable?
+</span></span><span style="display:flex;"><span>    ├── Deal Price?
+</span></span><span style="display:flex;"><span>    ├── Trading Cost?
+</span></span><span style="display:flex;"><span>    └── Volume Limit?
+</span></span></code></pre></div><h2 id="中文翻译版-23">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>交易执行器
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>订单
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>市场仿真器（Exchange）
+</span></span><span style="display:flex;"><span>    ├── 是否允许交易？
+</span></span><span style="display:flex;"><span>    ├── 成交价格是多少？
+</span></span><span style="display:flex;"><span>    ├── 手续费是多少？
+</span></span><span style="display:flex;"><span>    └── 是否受到成交量限制？
+</span></span></code></pre></div><hr>
+<h1 id="二十六account--position记录交易状态">二十六、Account / Position：记录交易状态</h1>
+<p>成交以后必须修改账户。</p>
+<p>Account 通常维护：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Cash
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>Portfolio Value
+</span></span><span style="display:flex;"><span>Transaction Cost
+</span></span><span style="display:flex;"><span>Performance Metrics
+</span></span></code></pre></div><p>也就是：</p>
+<h2 id="英文原版-24">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Account
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ├── Cash
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ├── Positions
+</span></span><span style="display:flex;"><span>  │      ├── Stock A
+</span></span><span style="display:flex;"><span>  │      ├── Stock B
+</span></span><span style="display:flex;"><span>  │      └── Stock C
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  └── Portfolio Metrics
+</span></span></code></pre></div><h2 id="中文翻译版-24">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>交易账户
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ├── 现金
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ├── 当前持仓
+</span></span><span style="display:flex;"><span>  │      ├── 股票 A
+</span></span><span style="display:flex;"><span>  │      ├── 股票 B
+</span></span><span style="display:flex;"><span>  │      └── 股票 C
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  └── 投资组合绩效指标
+</span></span></code></pre></div><p>所以整个回测其实是：</p>
+<blockquote>
+<p><strong>状态不断演化的模拟系统。</strong></p>
+</blockquote>
+<hr>
+<h1 id="二十七backtest-的本质">二十七、Backtest 的本质</h1>
+<p>把前面的东西串起来：</p>
+<h2 id="英文原版-25">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Trading Calendar
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>TradeDecision
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Transaction
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Account Update
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Next Trading Step
+</span></span></code></pre></div><h2 id="中文翻译版-25">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>交易日历
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>投资策略
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>交易执行器
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>市场仿真器
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>实际模拟成交
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>账户状态更新
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>进入下一个交易时间点
+</span></span></code></pre></div><p>从程序角度，可以近似理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">for</span> step <span style="color:#f92672">in</span> trade_calendar:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    decision <span style="color:#f92672">=</span> strategy<span style="color:#f92672">.</span>generate_trade_decision()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    result <span style="color:#f92672">=</span> executor<span style="color:#f92672">.</span>execute(decision)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    account<span style="color:#f92672">.</span>update(result)
+</span></span></code></pre></div><p>当然 Qlib 实际代码会复杂很多，尤其是嵌套 Executor。</p>
+<hr>
+<h1 id="二十八nested-decision-executionqlib-很重要的高级设计">二十八、Nested Decision Execution：Qlib 很重要的高级设计</h1>
+<p>这是 Qlib 的亮点之一。</p>
+<p>官方设计明确允许：</p>
+<blockquote>
+<p>某一个 Execution Environment 内部，再包含一个更高频率的 Trading Agent 和 Execution Environment。(<a href="https://github.com/microsoft/qlib/blob/main/docs/component/highfreq.rst?plain=1&amp;utm_source=chatgpt.com" title="qlib/docs/component/highfreq.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+</blockquote>
+<p>例如：</p>
+<h2 id="英文原版-26">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Daily Portfolio Strategy
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Daily Trade Decision
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Daily Executor
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Intraday Execution Strategy
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>5-Minute Executor
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Exchange
+</span></span></code></pre></div><h2 id="中文翻译版-26">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>日频投资组合策略
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>日频交易决策
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>日频执行器
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>日内订单执行策略
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>5 分钟级执行器
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>市场仿真器
+</span></span></code></pre></div><p>这非常接近真实基金交易系统。</p>
+<hr>
+<h1 id="二十九为什么需要多层执行">二十九、为什么需要多层执行</h1>
+<p>举例：</p>
+<p>基金经理今天决定：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Buy 100,000 shares of A
+</span></span></code></pre></div><p>但不会真的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>09:30 一把买完
+</span></span></code></pre></div><p>执行团队可能变成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>09:35   5,000
+</span></span><span style="display:flex;"><span>09:40   5,000
+</span></span><span style="display:flex;"><span>09:45   4,500
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>所以：</p>
+<h2 id="英文原版-27">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Portfolio Decision
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Order Execution Problem
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Intraday Execution Strategy
+</span></span></code></pre></div><h2 id="中文翻译版-27">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>投资组合层决策
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>订单执行问题
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>日内订单执行策略
+</span></span></code></pre></div><p>这是：</p>
+<blockquote>
+<p><strong>Portfolio Management 和 Execution Algorithm 分离。</strong></p>
+</blockquote>
+<hr>
+<h1 id="三十nestedexecutor-源码层面的意义">三十、NestedExecutor 源码层面的意义</h1>
+<p>当前 <code>NestedExecutor</code> 源码中会：</p>
+<ul>
+<li>
+<p>创建 inner executor</p>
+</li>
+<li>
+<p>创建 inner strategy</p>
+</li>
+<li>
+<p>接收上层 trade decision</p>
+</li>
+<li>
+<p>在更高频环境中继续产生 inner decision</p>
+</li>
+<li>
+<p>继续执行下去。(<a href="https://github.com/microsoft/qlib/blob/main/qlib/backtest/executor.py?utm_source=chatgpt.com" title="qlib/qlib/backtest/executor.py at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+</li>
+</ul>
+<p>所以它可以理解成递归结构：</p>
+<h2 id="英文原版-28">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>   └── Inner Strategy
+</span></span><span style="display:flex;"><span>           ↓
+</span></span><span style="display:flex;"><span>       Inner Executor
+</span></span><span style="display:flex;"><span>           ↓
+</span></span><span style="display:flex;"><span>           └── Inner Strategy
+</span></span><span style="display:flex;"><span>                  ↓
+</span></span><span style="display:flex;"><span>               ...
+</span></span></code></pre></div><h2 id="中文翻译版-28">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>外层策略
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>外层执行器
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>   └── 内层策略
+</span></span><span style="display:flex;"><span>           ↓
+</span></span><span style="display:flex;"><span>       内层执行器
+</span></span><span style="display:flex;"><span>           ↓
+</span></span><span style="display:flex;"><span>           └── 更内层策略
+</span></span><span style="display:flex;"><span>                  ↓
+</span></span><span style="display:flex;"><span>               ...
+</span></span></code></pre></div><p>从设计模式上很像：</p>
+<blockquote>
+<p><strong>Composite Pattern / Recursive Architecture</strong></p>
+</blockquote>
+<hr>
+<h1 id="三十一qlib-rl-为什么也能接进来">三十一、Qlib RL 为什么也能接进来</h1>
+<p>这也是前面这种抽象带来的好处。</p>
+<p>传统 Strategy：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Rule / ML Signal
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Decision
+</span></span></code></pre></div><p>RL：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>State
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Policy
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Action
+</span></span></code></pre></div><p>Qlib 把最终输出统一成“Decision”，所以 RL 可以进入同一执行环境。</p>
+<p>官方 RL order execution 示例现在依然使用 <code>strategy + policy + interpreter + execution</code> 组合，而且能够跑 backtest。(<a href="https://github.com/microsoft/qlib/blob/main/examples/rl_order_execution/exp_configs/backtest_ppo.yml?utm_source=chatgpt.com" title="qlib/examples/rl_order_execution/exp_configs/backtest_ppo.yml at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<p>可以理解成：</p>
+<h2 id="英文原版-29">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Environment State
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>RL Policy
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Action
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Trade Decision
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Executor
+</span></span></code></pre></div><h2 id="中文翻译版-29">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>环境状态
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>强化学习策略（RL Policy）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>强化学习动作
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>交易执行器
+</span></span></code></pre></div><hr>
+<h1 id="三十二workflow-layerqlib-不只是一个-python-library">三十二、Workflow Layer：Qlib 不只是一个 Python Library</h1>
+<p>如果你只是偶尔训练一个模型：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>model<span style="color:#f92672">.</span>fit(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>完全没必要设计 Workflow。</p>
+<p>但真实量化研究通常是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Experiment 001
+</span></span><span style="display:flex;"><span>Experiment 002
+</span></span><span style="display:flex;"><span>Experiment 003
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>每个 Experiment 又有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Different features
+</span></span><span style="display:flex;"><span>Different labels
+</span></span><span style="display:flex;"><span>Different model
+</span></span><span style="display:flex;"><span>Different parameters
+</span></span><span style="display:flex;"><span>Different strategy
+</span></span><span style="display:flex;"><span>Different backtest settings
+</span></span></code></pre></div><p>所以 Qlib 需要实验管理。</p>
+<hr>
+<h1 id="三十三qlib-recorder">三十三、Qlib Recorder</h1>
+<p>官方 QlibRecorder 由三层组成：</p>
+<ul>
+<li>
+<p>ExperimentManager</p>
+</li>
+<li>
+<p>Experiment</p>
+</li>
+<li>
+<p>Recorder</p>
+</li>
+</ul>
+<p>其中 Recorder 对应单次 run。(<a href="https://github.com/microsoft/qlib/blob/main/docs/component/recorder.rst?utm_source=chatgpt.com" title="qlib/docs/component/recorder.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<p>结构：</p>
+<h2 id="英文原版-30">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ExperimentManager
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├── Experiment A
+</span></span><span style="display:flex;"><span>    │      ├── Recorder / Run 1
+</span></span><span style="display:flex;"><span>    │      ├── Recorder / Run 2
+</span></span><span style="display:flex;"><span>    │      └── Recorder / Run 3
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    └── Experiment B
+</span></span><span style="display:flex;"><span>           ├── Recorder / Run 1
+</span></span><span style="display:flex;"><span>           └── Recorder / Run 2
+</span></span></code></pre></div><h2 id="中文翻译版-30">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>实验管理器
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├── 实验 A
+</span></span><span style="display:flex;"><span>    │      ├── 第 1 次实验运行
+</span></span><span style="display:flex;"><span>    │      ├── 第 2 次实验运行
+</span></span><span style="display:flex;"><span>    │      └── 第 3 次实验运行
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    └── 实验 B
+</span></span><span style="display:flex;"><span>           ├── 第 1 次实验运行
+</span></span><span style="display:flex;"><span>           └── 第 2 次实验运行
+</span></span></code></pre></div><p>Recorder 会记录：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>parameters
+</span></span><span style="display:flex;"><span>metrics
+</span></span><span style="display:flex;"><span>artifacts
+</span></span><span style="display:flex;"><span>models
+</span></span><span style="display:flex;"><span>predictions
+</span></span></code></pre></div><hr>
+<h1 id="三十四为什么-recorder-很重要">三十四、为什么 Recorder 很重要</h1>
+<p>比如两个月后你看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Sharpe = 1.82
+</span></span></code></pre></div><p>你会问：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>哪个模型？
+</span></span><span style="display:flex;"><span>哪些特征？
+</span></span><span style="display:flex;"><span>什么训练时间？
+</span></span><span style="display:flex;"><span>什么参数？
+</span></span><span style="display:flex;"><span>什么策略？
+</span></span><span style="display:flex;"><span>什么交易费用？
+</span></span></code></pre></div><p>如果没有 Recorder，研究很快不可复现。</p>
+<p>所以：</p>
+<h2 id="英文原版-31">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Experiment Config
+</span></span><span style="display:flex;"><span>      +
+</span></span><span style="display:flex;"><span>Training Result
+</span></span><span style="display:flex;"><span>      +
+</span></span><span style="display:flex;"><span>Prediction
+</span></span><span style="display:flex;"><span>      +
+</span></span><span style="display:flex;"><span>Backtest Result
+</span></span><span style="display:flex;"><span>      +
+</span></span><span style="display:flex;"><span>Metrics
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Recorder
+</span></span></code></pre></div><h2 id="中文翻译版-31">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>实验配置
+</span></span><span style="display:flex;"><span>      +
+</span></span><span style="display:flex;"><span>模型训练结果
+</span></span><span style="display:flex;"><span>      +
+</span></span><span style="display:flex;"><span>预测结果
+</span></span><span style="display:flex;"><span>      +
+</span></span><span style="display:flex;"><span>回测结果
+</span></span><span style="display:flex;"><span>      +
+</span></span><span style="display:flex;"><span>绩效指标
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>统一实验记录器
+</span></span></code></pre></div><hr>
+<h1 id="三十五record-是什么">三十五、Record 是什么</h1>
+<p>Qlib 里还有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>SignalRecord
+</span></span><span style="display:flex;"><span>PortAnaRecord
+</span></span></code></pre></div><p>可以把 Record 理解成：</p>
+<blockquote>
+<p><strong>某一种实验结果生成任务。</strong></p>
+</blockquote>
+<p>例如：</p>
+<h2 id="英文原版-32">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Model
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>SignalRecord
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Prediction File
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Signal Analysis
+</span></span></code></pre></div><h2 id="中文翻译版-32">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>预测模型
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>信号记录任务
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>预测结果文件
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>信号质量分析
+</span></span></code></pre></div><p>或者：</p>
+<h2 id="英文原版-33">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Prediction
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>PortAnaRecord
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Strategy Backtest
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Portfolio Analysis
+</span></span></code></pre></div><h2 id="中文翻译版-33">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>预测结果
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>投资组合分析记录任务
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>策略回测
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>投资组合绩效分析
+</span></span></code></pre></div><hr>
+<h1 id="三十六qrun配置驱动工作流">三十六、qrun：配置驱动工作流</h1>
+<p>这是 Qlib 很典型的设计。</p>
+<p>官方 Quick Start 当前仍然推荐通过：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qrun workflow_config_lightgbm.yaml
+</span></span></code></pre></div><p>完成：</p>
+<ul>
+<li>
+<p>Dataset 构造</p>
+</li>
+<li>
+<p>Model 训练</p>
+</li>
+<li>
+<p>Backtest</p>
+</li>
+<li>
+<p>Evaluation。(<a href="https://github.com/microsoft/qlib/blob/main/docs/introduction/quick.rst?utm_source=chatgpt.com" title="qlib/docs/introduction/quick.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+</li>
+</ul>
+<p>例如配置：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">model</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">class</span>: <span style="color:#ae81ff">LGBModel</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">module_path</span>: <span style="color:#ae81ff">qlib.contrib.model.gbdt</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">dataset</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">class</span>: <span style="color:#ae81ff">DatasetH</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">module_path</span>: <span style="color:#ae81ff">qlib.data.dataset</span>
+</span></span></code></pre></div><p>然后 Qlib 会动态创建对象。</p>
+<hr>
+<h1 id="三十七配置驱动的本质">三十七、配置驱动的本质</h1>
+<p>本质类似：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>module <span style="color:#f92672">=</span> importlib<span style="color:#f92672">.</span>import_module(module_path)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cls <span style="color:#f92672">=</span> getattr(module, class_name)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>instance <span style="color:#f92672">=</span> cls(<span style="color:#f92672">**</span>kwargs)
+</span></span></code></pre></div><p>Qlib 中大量使用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>init_instance_by_config
+</span></span></code></pre></div><p>当前 benchmark 示例依然通过这个函数根据 YAML 动态创建 dataset 和 model。(<a href="https://github.com/microsoft/qlib/blob/main/examples/benchmarks/TRA/example.py?utm_source=chatgpt.com" title="qlib/examples/benchmarks/TRA/example.py at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<p>所以：</p>
+<h2 id="英文原版-34">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>YAML Config
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>init_instance_by_config
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Dynamic Import
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Instantiate Object
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Run Workflow
+</span></span></code></pre></div><h2 id="中文翻译版-34">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>YAML 配置文件
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>init_instance_by_config
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>动态加载 Python 模块
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>动态创建对象实例
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>执行完整工作流
+</span></span></code></pre></div><hr>
+<h1 id="三十八这实际上是-dependency-injection">三十八、这实际上是 Dependency Injection</h1>
+<p>也就是说，上层 Workflow 不一定直接写：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>model <span style="color:#f92672">=</span> LGBModel()
+</span></span></code></pre></div><p>而是通过配置告诉系统：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>我要哪个 class
+</span></span><span style="display:flex;"><span>我要哪个 module
+</span></span><span style="display:flex;"><span>我要什么 kwargs
+</span></span></code></pre></div><p>于是实现：</p>
+<blockquote>
+<p><strong>Configuration-driven Dependency Injection</strong></p>
+</blockquote>
+<p>中文可以理解：</p>
+<blockquote>
+<p><strong>配置驱动的依赖注入。</strong></p>
+</blockquote>
+<hr>
+<h1 id="三十九为什么这样设计">三十九、为什么这样设计</h1>
+<p>最大的原因是：</p>
+<h1 id="可复现性">可复现性</h1>
+<p>假如所有东西都写 Python：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>model <span style="color:#f92672">=</span> LGBModel(
+</span></span><span style="display:flex;"><span>    learning_rate<span style="color:#f92672">=</span><span style="color:#ae81ff">0.05</span>,
+</span></span><span style="display:flex;"><span>    num_leaves<span style="color:#f92672">=</span><span style="color:#ae81ff">31</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>几个月后你可能已经不知道：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>哪个 commit？
+</span></span><span style="display:flex;"><span>哪些参数？
+</span></span><span style="display:flex;"><span>哪个 dataset？
+</span></span><span style="display:flex;"><span>哪个 handler？
+</span></span></code></pre></div><p>但如果实验定义集中在 YAML：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Config
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>Experiment Specification
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>配置文件
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>完整实验说明书
+</span></span></code></pre></div><p>这就是为什么 Qlib 大量配置化。</p>
+<hr>
+<h1 id="四十完整的-qlib-research-pipeline">四十、完整的 Qlib Research Pipeline</h1>
+<p>现在把所有东西串起来。</p>
+<h2 id="英文原版-35">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Raw Market Data
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Qlib Storage
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Data Provider
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Expression Engine
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Processor
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Model Training
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Prediction
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Signal
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Portfolio Strategy
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>TradeDecision
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Account Update
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Backtest Result
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Performance Analysis
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Recorder
+</span></span></code></pre></div><h2 id="中文翻译版-35">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>市场原始数据
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Qlib 数据存储
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>数据提供器
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>表达式计算引擎
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>数据加载器
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>数据处理器
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>数据预处理组件
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>模型数据集
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>模型训练
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>模型预测
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>预测信号
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>投资组合策略
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>交易执行器
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>市场成交仿真
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>账户与持仓更新
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>回测结果
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>绩效分析
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>实验记录器
+</span></span></code></pre></div><p>这就是 Qlib 最核心的一条主干。</p>
+<hr>
+<h1 id="四十一用-lightgbm-举一个完整例子">四十一、用 LightGBM 举一个完整例子</h1>
+<p>假设你做：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Alpha158 + LightGBM + TopK
+</span></span></code></pre></div><hr>
+<h2 id="step-1raw-data">Step 1：Raw Data</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>open
+</span></span><span style="display:flex;"><span>high
+</span></span><span style="display:flex;"><span>low
+</span></span><span style="display:flex;"><span>close
+</span></span><span style="display:flex;"><span>volume
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>开盘价
+</span></span><span style="display:flex;"><span>最高价
+</span></span><span style="display:flex;"><span>最低价
+</span></span><span style="display:flex;"><span>收盘价
+</span></span><span style="display:flex;"><span>成交量
+</span></span></code></pre></div><hr>
+<h2 id="step-2expression">Step 2：Expression</h2>
+<p>比如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Mean($close, 20)
+</span></span><span style="display:flex;"><span>Std($close, 20)
+</span></span><span style="display:flex;"><span>Ref($close, 5) / $close
+</span></span></code></pre></div><p>中文含义：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>20 日收盘均价
+</span></span><span style="display:flex;"><span>20 日收盘价波动率
+</span></span><span style="display:flex;"><span>5 日历史价格相对当前价格关系
+</span></span></code></pre></div><hr>
+<h2 id="step-3datahandler">Step 3：DataHandler</h2>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Drop NaN
+</span></span><span style="display:flex;"><span>Normalize
+</span></span><span style="display:flex;"><span>Label Processing
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>删除缺失值
+</span></span><span style="display:flex;"><span>标准化
+</span></span><span style="display:flex;"><span>标签处理
+</span></span></code></pre></div><hr>
+<h2 id="step-4dataset">Step 4：Dataset</h2>
+<h2 id="英文原版-36">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>2010-2017
+</span></span><span style="display:flex;"><span>Train
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2018-2019
+</span></span><span style="display:flex;"><span>Valid
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2020-2022
+</span></span><span style="display:flex;"><span>Test
+</span></span></code></pre></div><h2 id="中文翻译版-36">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>2010-2017
+</span></span><span style="display:flex;"><span>训练集
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2018-2019
+</span></span><span style="display:flex;"><span>验证集
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2020-2022
+</span></span><span style="display:flex;"><span>测试集
+</span></span></code></pre></div><hr>
+<h2 id="step-5model">Step 5：Model</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>LightGBM.fit(dataset)
+</span></span></code></pre></div><p>得到模型。</p>
+<hr>
+<h2 id="step-6prediction">Step 6：Prediction</h2>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Stock A     0.12
+</span></span><span style="display:flex;"><span>Stock B     0.08
+</span></span><span style="display:flex;"><span>Stock C    -0.01
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>股票 A    预测得分 0.12
+</span></span><span style="display:flex;"><span>股票 B    预测得分 0.08
+</span></span><span style="display:flex;"><span>股票 C    预测得分 -0.01
+</span></span></code></pre></div><hr>
+<h2 id="step-7strategy">Step 7：Strategy</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Sort by score
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Select Top 50
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Drop weak holdings
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Generate trade decision
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>按照预测分数排序
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>选择前 50 只股票
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>卖出表现较弱的已有持仓
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>生成交易决策
+</span></span></code></pre></div><hr>
+<h2 id="step-8executor">Step 8：Executor</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TradeDecision
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Generate Orders
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Execute Orders
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>交易决策
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>生成具体订单
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>执行订单
+</span></span></code></pre></div><hr>
+<h2 id="step-9exchange">Step 9：Exchange</h2>
+<p>检查：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Tradable?
+</span></span><span style="display:flex;"><span>Price?
+</span></span><span style="display:flex;"><span>Limit?
+</span></span><span style="display:flex;"><span>Volume?
+</span></span><span style="display:flex;"><span>Cost?
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>是否允许交易？
+</span></span><span style="display:flex;"><span>成交价格？
+</span></span><span style="display:flex;"><span>是否涨跌停？
+</span></span><span style="display:flex;"><span>成交量是否足够？
+</span></span><span style="display:flex;"><span>交易费用是多少？
+</span></span></code></pre></div><hr>
+<h2 id="step-10account">Step 10：Account</h2>
+<p>更新：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Cash
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>NAV
+</span></span><span style="display:flex;"><span>Turnover
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>现金
+</span></span><span style="display:flex;"><span>当前持仓
+</span></span><span style="display:flex;"><span>净资产
+</span></span><span style="display:flex;"><span>换手率
+</span></span></code></pre></div><hr>
+<h2 id="step-11analysis">Step 11：Analysis</h2>
+<p>计算：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Return
+</span></span><span style="display:flex;"><span>Sharpe
+</span></span><span style="display:flex;"><span>Max Drawdown
+</span></span><span style="display:flex;"><span>IC
+</span></span><span style="display:flex;"><span>ICIR
+</span></span><span style="display:flex;"><span>Turnover
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>收益率
+</span></span><span style="display:flex;"><span>夏普比率
+</span></span><span style="display:flex;"><span>最大回撤
+</span></span><span style="display:flex;"><span>信息系数 IC
+</span></span><span style="display:flex;"><span>信息比率 ICIR
+</span></span><span style="display:flex;"><span>换手率
+</span></span></code></pre></div><hr>
+<h1 id="四十二从软件工程角度看-qlib">四十二、从软件工程角度看 Qlib</h1>
+<p>Qlib 很适合拿来学习架构设计。</p>
+<table>
+	<thead>
+			<tr>
+					<th>Qlib 组件</th>
+					<th>软件工程思想</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Provider</td>
+					<td>Repository / Adapter</td>
+			</tr>
+			<tr>
+					<td>Expression Engine</td>
+					<td>Interpreter / AST</td>
+			</tr>
+			<tr>
+					<td>Processor</td>
+					<td>Pipeline / Chain</td>
+			</tr>
+			<tr>
+					<td>Dataset</td>
+					<td>Adapter / Data Abstraction</td>
+			</tr>
+			<tr>
+					<td>Model</td>
+					<td>Interface / Strategy Pattern</td>
+			</tr>
+			<tr>
+					<td>Strategy</td>
+					<td>Strategy Pattern</td>
+			</tr>
+			<tr>
+					<td>TradeDecision</td>
+					<td>Command / DTO</td>
+			</tr>
+			<tr>
+					<td>Executor</td>
+					<td>Execution Engine</td>
+			</tr>
+			<tr>
+					<td>Exchange</td>
+					<td>Simulator / Adapter</td>
+			</tr>
+			<tr>
+					<td>NestedExecutor</td>
+					<td>Composite / Recursive Architecture</td>
+			</tr>
+			<tr>
+					<td>Config</td>
+					<td>Dependency Injection</td>
+			</tr>
+			<tr>
+					<td>Recorder</td>
+					<td>Repository / Experiment Tracking</td>
+			</tr>
+			<tr>
+					<td>Workflow</td>
+					<td>Orchestrator</td>
+			</tr>
+	</tbody>
+</table>
+<p>所以它不是单纯的量化项目。</p>
+<p>它其实也是一个比较典型的：</p>
+<blockquote>
+<p><strong>大型模块化 Python Framework。</strong></p>
+</blockquote>
+<hr>
+<h1 id="四十三qlib-架构最大的优点-1模块化">四十三、Qlib 架构最大的优点 1：模块化</h1>
+<p>例如你研究模型：</p>
+<h2 id="英文原版-37">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>LightGBM
+</span></span></code></pre></div><p>可以换成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Transformer
+</span></span></code></pre></div><p>而：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>Backtest
+</span></span></code></pre></div><p>不一定修改。</p>
+<p>这使得你能够做公平实验：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Same Data
+</span></span><span style="display:flex;"><span>Same Dataset
+</span></span><span style="display:flex;"><span>Same Strategy
+</span></span><span style="display:flex;"><span>Same Backtest
+</span></span><span style="display:flex;"><span>Different Model
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>相同数据
+</span></span><span style="display:flex;"><span>相同 Dataset
+</span></span><span style="display:flex;"><span>相同策略
+</span></span><span style="display:flex;"><span>相同回测配置
+</span></span><span style="display:flex;"><span>只更换模型
+</span></span></code></pre></div><p>这对于科研非常重要。</p>
+<hr>
+<h1 id="四十四优点-2forecast-与-trading-分离">四十四、优点 2：Forecast 与 Trading 分离</h1>
+<p>很多简单框架：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Signal = Strategy
+</span></span></code></pre></div><p>Qlib：</p>
+<h2 id="英文原版-38">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Forecast Model
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Signal
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Decision Generator
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Trade Decision
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Execution
+</span></span></code></pre></div><h2 id="中文翻译版-37">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>预测模型
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>预测信号
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>决策生成器
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>交易执行
+</span></span></code></pre></div><p>这个设计更接近专业资管流程。</p>
+<hr>
+<h1 id="四十五优点-3实验可复现">四十五、优点 3：实验可复现</h1>
+<p>Qlib 使用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Config
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Recorder
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Workflow
+</span></span></code></pre></div><p>从而把：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Model Parameters
+</span></span><span style="display:flex;"><span>Dataset Segments
+</span></span><span style="display:flex;"><span>Feature Config
+</span></span><span style="display:flex;"><span>Strategy Config
+</span></span><span style="display:flex;"><span>Backtest Config
+</span></span><span style="display:flex;"><span>Metrics
+</span></span><span style="display:flex;"><span>Artifacts
+</span></span></code></pre></div><p>统一管理。</p>
+<p>这是非常典型的 MLOps 思路。</p>
+<p>Recorder 官方实现甚至提供了基于 MLflow 的 Experiment Manager。(<a href="https://github.com/microsoft/qlib/blob/main/docs/component/recorder.rst?utm_source=chatgpt.com" title="qlib/docs/component/recorder.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="四十六优点-4expression-engine-适合因子研究">四十六、优点 4：Expression Engine 适合因子研究</h1>
+<p>你可以把因子写成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Ref
+</span></span><span style="display:flex;"><span>Mean
+</span></span><span style="display:flex;"><span>Std
+</span></span><span style="display:flex;"><span>Rank
+</span></span><span style="display:flex;"><span>Corr
+</span></span></code></pre></div><p>然后组合。</p>
+<p>这样 Factor 更接近：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Mathematical Expression
+</span></span></code></pre></div><p>而不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Custom Pandas Script
+</span></span></code></pre></div><p>对于 Alpha158、Alpha360 这类大规模表达式特征体系很合适。官方 Data Layer 当前仍提供 Alpha158 和 Alpha360 的预定义数据集体系。(<a href="https://github.com/microsoft/qlib/blob/main/docs/component/data.rst?utm_source=chatgpt.com" title="qlib/docs/component/data.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="四十七优点-5nested-execution-非常灵活">四十七、优点 5：Nested Execution 非常灵活</h1>
+<p>普通回测：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Daily Signal
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Instant Fill
+</span></span></code></pre></div><p>Qlib 可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Daily Portfolio Decision
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Intraday Execution
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>5min Execution
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Market
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>日频投资组合决策
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>日内执行策略
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>5 分钟级订单执行
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>市场仿真
+</span></span></code></pre></div><p>这个抽象非常适合：</p>
+<ul>
+<li>
+<p>execution research</p>
+</li>
+<li>
+<p>high frequency research</p>
+</li>
+<li>
+<p>RL execution</p>
+</li>
+<li>
+<p>multi-level trading</p>
+</li>
+</ul>
+<hr>
+<h1 id="四十八优点-6支持从研究到生产的思维">四十八、优点 6：支持从研究到生产的思维</h1>
+<p>Qlib 官方定位不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Just Backtest
+</span></span></code></pre></div><p>而是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Research
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Experiment
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Model
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Backtest
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Online / Production
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>量化研究
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>实验管理
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>模型训练
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>策略构建
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>回测验证
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>在线运行 / 生产部署
+</span></span></code></pre></div><p>这也是为什么它整体比较“平台化”。(<a href="https://github.com/microsoft/qlib" title="GitHub - microsoft/qlib: Qlib is an AI-oriented Quant investment platform that aims to use AI tech to empower Quant Research, from exploring ideas to implementing productions. Qlib supports diverse ML modeling paradigms, including supervised learning, market dynamics modeling, and RL, and is now equipped with https://github.com/microsoft/RD-Agent to automate R&amp;D process. · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="四十九qlib-最大缺点-1学习曲线很高">四十九、Qlib 最大缺点 1：学习曲线很高</h1>
+<p>你刚开始会同时看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Provider
+</span></span><span style="display:flex;"><span>Expression
+</span></span><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>Processor
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>Model
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>Decision
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>Account
+</span></span><span style="display:flex;"><span>Recorder
+</span></span></code></pre></div><p>很容易产生：</p>
+<blockquote>
+<p>“这些东西到底有什么区别？”</p>
+</blockquote>
+<p>这是平台化设计的代价。</p>
+<p>如果任务只是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df <span style="color:#f92672">-&gt;</span> LightGBM <span style="color:#f92672">-&gt;</span> backtest
+</span></span></code></pre></div><p>Qlib 明显比简单代码复杂。</p>
+<hr>
+<h1 id="五十缺点-2大量动态配置导致调用链不好追">五十、缺点 2：大量动态配置导致调用链不好追</h1>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">class</span>: <span style="color:#ae81ff">LGBModel</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">module_path</span>: <span style="color:#ae81ff">qlib.contrib.model.gbdt</span>
+</span></span></code></pre></div><p>源码真正创建对象时：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>init_instance_by_config
+</span></span></code></pre></div><p>所以 IDE 静态分析不容易直接看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>谁调用了谁。
+</span></span></code></pre></div><p>这对源码学习比较痛苦。</p>
+<hr>
+<h1 id="五十一缺点-3抽象过度的风险">五十一、缺点 3：抽象过度的风险</h1>
+<p>比如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>Dataset
+</span></span></code></pre></div><p>如果只看表面：</p>
+<blockquote>
+<p>三个东西不都是“搞数据”吗？</p>
+</blockquote>
+<p>所以它对新用户的认知负担较大。</p>
+<p>但理解以后你会发现：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataLoader = load
+</span></span><span style="display:flex;"><span>DataHandler = process
+</span></span><span style="display:flex;"><span>Dataset = organize
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataLoader = 加载
+</span></span><span style="display:flex;"><span>DataHandler = 处理
+</span></span><span style="display:flex;"><span>Dataset = 面向模型组织
+</span></span></code></pre></div><p>边界其实是比较清楚的。</p>
+<hr>
+<h1 id="五十二缺点-4简单策略用-qlib-有点重">五十二、缺点 4：简单策略用 Qlib 有点重</h1>
+<p>比如只做：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>MA5 &gt; MA20 Buy
+</span></span><span style="display:flex;"><span>MA5 &lt; MA20 Sell
+</span></span></code></pre></div><p>Pandas + vectorized backtest 就够了。</p>
+<p>没必要上：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Provider
+</span></span><span style="display:flex;"><span>Handler
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>Recorder
+</span></span></code></pre></div><p>所以 Qlib 更适合：</p>
+<ul>
+<li>
+<p>ML Quant</p>
+</li>
+<li>
+<p>Factor Research</p>
+</li>
+<li>
+<p>Benchmark Research</p>
+</li>
+<li>
+<p>多模型实验</p>
+</li>
+<li>
+<p>多频交易研究</p>
+</li>
+<li>
+<p>复杂执行模拟</p>
+</li>
+</ul>
+<p>而不是所有策略都必须用。</p>
+<hr>
+<h1 id="五十三缺点-5exchange-仍然只是模拟">五十三、缺点 5：Exchange 仍然只是模拟</h1>
+<p>虽然 Qlib Exchange 比普通 vectorized backtest 更真实，但仍然不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Real Exchange Matching Engine
+</span></span></code></pre></div><p>它无法完全还原：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Order Book Queue
+</span></span><span style="display:flex;"><span>Latency
+</span></span><span style="display:flex;"><span>Market Impact
+</span></span><span style="display:flex;"><span>Partial Fill
+</span></span><span style="display:flex;"><span>Microstructure
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>订单簿排队位置
+</span></span><span style="display:flex;"><span>网络与系统延迟
+</span></span><span style="display:flex;"><span>市场冲击
+</span></span><span style="display:flex;"><span>部分成交
+</span></span><span style="display:flex;"><span>市场微观结构
+</span></span></code></pre></div><p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Qlib Backtest
+</span></span><span style="display:flex;"><span>≠
+</span></span><span style="display:flex;"><span>Real Trading
+</span></span></code></pre></div><hr>
+<h1 id="五十四缺点-6平台灵活性换来了运行时复杂性">五十四、缺点 6：平台灵活性换来了运行时复杂性</h1>
+<p>Qlib 允许：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Config
+</span></span><span style="display:flex;"><span>Plugin-like Module
+</span></span><span style="display:flex;"><span>Nested Executor
+</span></span><span style="display:flex;"><span>Custom Handler
+</span></span><span style="display:flex;"><span>Custom Dataset
+</span></span><span style="display:flex;"><span>Custom Model
+</span></span><span style="display:flex;"><span>Custom Strategy
+</span></span></code></pre></div><p>这很好。</p>
+<p>但意味着 debug 的时候：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>真正运行的是哪个类？
+</span></span><span style="display:flex;"><span>配置从哪里来的？
+</span></span><span style="display:flex;"><span>哪个 Processor 被加载了？
+</span></span><span style="display:flex;"><span>哪个 Provider 生效？
+</span></span></code></pre></div><p>不一定一眼能看出来。</p>
+<p>所以它的核心 trade-off 是：</p>
+<h2 id="英文原版-39">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Extensibility
+</span></span><span style="display:flex;"><span>Reusability
+</span></span><span style="display:flex;"><span>Reproducibility
+</span></span><span style="display:flex;"><span>Flexibility
+</span></span><span style="display:flex;"><span>      ↑
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      │ trade-off
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Complexity
+</span></span><span style="display:flex;"><span>Learning Cost
+</span></span><span style="display:flex;"><span>Runtime Indirection
+</span></span><span style="display:flex;"><span>Debugging Difficulty
+</span></span></code></pre></div><h2 id="中文翻译版-38">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>可扩展性
+</span></span><span style="display:flex;"><span>可复用性
+</span></span><span style="display:flex;"><span>实验可复现性
+</span></span><span style="display:flex;"><span>灵活性
+</span></span><span style="display:flex;"><span>      ↑
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      │ 架构取舍
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>系统复杂度
+</span></span><span style="display:flex;"><span>学习成本
+</span></span><span style="display:flex;"><span>运行时动态调用
+</span></span><span style="display:flex;"><span>调试难度
+</span></span></code></pre></div><p>这就是 Qlib 的核心架构取舍。</p>
+<hr>
+<h1 id="五十五qlib-目录结构应该怎么读">五十五、Qlib 目录结构应该怎么读</h1>
+<p>当前 GitHub 仓库核心仍然包括：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>docs/
+</span></span><span style="display:flex;"><span>examples/
+</span></span><span style="display:flex;"><span>qlib/
+</span></span><span style="display:flex;"><span>scripts/
+</span></span><span style="display:flex;"><span>tests/
+</span></span></code></pre></div><p>(<a href="https://github.com/microsoft/qlib" title="GitHub - microsoft/qlib: Qlib is an AI-oriented Quant investment platform that aims to use AI tech to empower Quant Research, from exploring ideas to implementing productions. Qlib supports diverse ML modeling paradigms, including supervised learning, market dynamics modeling, and RL, and is now equipped with https://github.com/microsoft/RD-Agent to automate R&amp;D process. · GitHub">GitHub</a>)</p>
+<p>真正要研究源码，主要看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>qlib/
+</span></span></code></pre></div><p>我建议你建立下面的心智模型。</p>
+<h2 id="英文原版-40">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>qlib/
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>├── data/
+</span></span><span style="display:flex;"><span>│   ├── provider
+</span></span><span style="display:flex;"><span>│   ├── dataset
+</span></span><span style="display:flex;"><span>│   ├── handler
+</span></span><span style="display:flex;"><span>│   ├── loader
+</span></span><span style="display:flex;"><span>│   ├── ops
+</span></span><span style="display:flex;"><span>│   └── cache
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── model/
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── contrib/
+</span></span><span style="display:flex;"><span>│   ├── model
+</span></span><span style="display:flex;"><span>│   ├── strategy
+</span></span><span style="display:flex;"><span>│   ├── evaluate
+</span></span><span style="display:flex;"><span>│   └── report
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── backtest/
+</span></span><span style="display:flex;"><span>│   ├── decision
+</span></span><span style="display:flex;"><span>│   ├── executor
+</span></span><span style="display:flex;"><span>│   ├── exchange
+</span></span><span style="display:flex;"><span>│   ├── account
+</span></span><span style="display:flex;"><span>│   └── position
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── strategy/
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── workflow/
+</span></span><span style="display:flex;"><span>│   ├── recorder
+</span></span><span style="display:flex;"><span>│   ├── experiment
+</span></span><span style="display:flex;"><span>│   └── record
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>└── utils/
+</span></span></code></pre></div><h2 id="中文翻译版-39">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>qlib/
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>├── data/                  数据基础设施
+</span></span><span style="display:flex;"><span>│   ├── provider           数据访问
+</span></span><span style="display:flex;"><span>│   ├── dataset            模型数据集
+</span></span><span style="display:flex;"><span>│   ├── handler            数据处理
+</span></span><span style="display:flex;"><span>│   ├── loader             数据加载
+</span></span><span style="display:flex;"><span>│   ├── ops                表达式运算符
+</span></span><span style="display:flex;"><span>│   └── cache              数据缓存
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── model/                 模型抽象
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── contrib/               官方扩展实现
+</span></span><span style="display:flex;"><span>│   ├── model              各种 ML / DL 模型
+</span></span><span style="display:flex;"><span>│   ├── strategy           策略实现
+</span></span><span style="display:flex;"><span>│   ├── evaluate           评估工具
+</span></span><span style="display:flex;"><span>│   └── report             分析报告
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── backtest/              回测核心
+</span></span><span style="display:flex;"><span>│   ├── decision           交易决策
+</span></span><span style="display:flex;"><span>│   ├── executor           执行器
+</span></span><span style="display:flex;"><span>│   ├── exchange           市场仿真
+</span></span><span style="display:flex;"><span>│   ├── account            账户
+</span></span><span style="display:flex;"><span>│   └── position           持仓
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── strategy/              策略抽象
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── workflow/              实验工作流
+</span></span><span style="display:flex;"><span>│   ├── recorder           实验记录
+</span></span><span style="display:flex;"><span>│   ├── experiment         实验管理
+</span></span><span style="display:flex;"><span>│   └── record             结果生成任务
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>└── utils/                 通用工具
+</span></span></code></pre></div><hr>
+<h1 id="五十六源码学习顺序不要从-initpy-一路硬读">五十六、源码学习顺序：不要从 <strong>init</strong>.py 一路硬读</h1>
+<p>这是我最建议你采用的路线。</p>
+<hr>
+<h1 id="第一阶段只研究-data-layer">第一阶段：只研究 Data Layer</h1>
+<p>先搞明白：</p>
+<h2 id="英文原版-41">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>qlib.init()
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>D.features()
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Provider
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Expression
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>DatasetH
+</span></span></code></pre></div><h2 id="中文翻译版-40">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>初始化 Qlib
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>调用统一数据接口 D.features()
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>数据提供器
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>表达式计算
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>数据加载器
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>数据处理器
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>最终 DatasetH
+</span></span></code></pre></div><p>这一阶段最核心的问题：</p>
+<blockquote>
+<p><strong>股票行情是怎么最终变成 X、y 的？</strong></p>
+</blockquote>
+<hr>
+<h1 id="第二阶段model">第二阶段：Model</h1>
+<p>只看简单模型：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Linear
+</span></span><span style="display:flex;"><span>LightGBM
+</span></span></code></pre></div><p>先不要上 Transformer。</p>
+<p>理解：</p>
+<h2 id="英文原版-42">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Model.fit()
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Model.predict()
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Score
+</span></span></code></pre></div><h2 id="中文翻译版-41">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>模型数据集
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>训练模型
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>进行预测
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>得到预测分数
+</span></span></code></pre></div><hr>
+<h1 id="第三阶段workflow">第三阶段：Workflow</h1>
+<p>追：</p>
+<h2 id="英文原版-43">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>YAML Config
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>qrun
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>init_instance_by_config
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Model
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Recorder
+</span></span></code></pre></div><h2 id="中文翻译版-42">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>YAML 配置文件
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>qrun 工作流入口
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>根据配置动态实例化组件
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>创建 Dataset
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>创建并训练 Model
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>记录实验结果
+</span></span></code></pre></div><p>重点理解：</p>
+<blockquote>
+<p>YAML 为什么能运行整个实验。</p>
+</blockquote>
+<hr>
+<h1 id="第四阶段strategy">第四阶段：Strategy</h1>
+<p>追：</p>
+<h2 id="英文原版-44">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Prediction
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Signal
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>TopkDropoutStrategy
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>TradeDecision
+</span></span></code></pre></div><h2 id="中文翻译版-43">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>模型预测结果
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>预测信号
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>TopK 换仓策略
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span></code></pre></div><p>重点理解：</p>
+<blockquote>
+<p><strong>Signal 不等于 Order。</strong></p>
+</blockquote>
+<hr>
+<h1 id="第五阶段backtest">第五阶段：Backtest</h1>
+<p>追：</p>
+<h2 id="英文原版-45">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>TradeDecision
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Account
+</span></span></code></pre></div><h2 id="中文翻译版-44">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>投资策略
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>交易执行器
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>市场仿真器
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>账户状态
+</span></span></code></pre></div><p>这是 Qlib 比较难的一部分。</p>
+<hr>
+<h1 id="第六阶段nestedexecutor">第六阶段：NestedExecutor</h1>
+<p>最后看：</p>
+<h2 id="英文原版-46">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Daily Strategy
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Daily Executor
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Intraday Strategy
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Intraday Executor
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>Exchange
+</span></span></code></pre></div><h2 id="中文翻译版-45">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>日频投资策略
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>日频执行器
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>日内交易执行策略
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>日内执行器
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>市场仿真器
+</span></span></code></pre></div><p>这时你就会理解为什么 Qlib 一开始必须把：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>Exchange
+</span></span></code></pre></div><p>拆开。</p>
+<hr>
+<h1 id="五十七再用量化基金公司类比一次">五十七、再用“量化基金公司”类比一次</h1>
+<p>这是最容易记忆的。</p>
+<table>
+	<thead>
+			<tr>
+					<th>Qlib</th>
+					<th>可以类比成</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Data Provider</td>
+					<td>数据库团队</td>
+			</tr>
+			<tr>
+					<td>Expression Engine</td>
+					<td>因子计算引擎</td>
+			</tr>
+			<tr>
+					<td>DataLoader</td>
+					<td>数据提取工程师</td>
+			</tr>
+			<tr>
+					<td>DataHandler</td>
+					<td>特征工程团队</td>
+			</tr>
+			<tr>
+					<td>Dataset</td>
+					<td>模型数据管理员</td>
+			</tr>
+			<tr>
+					<td>Model</td>
+					<td>Quant Researcher</td>
+			</tr>
+			<tr>
+					<td>Prediction / Signal</td>
+					<td>研究员预测观点</td>
+			</tr>
+			<tr>
+					<td>Strategy</td>
+					<td>Portfolio Manager</td>
+			</tr>
+			<tr>
+					<td>TradeDecision</td>
+					<td>PM 下达的交易目标</td>
+			</tr>
+			<tr>
+					<td>Executor</td>
+					<td>Trader</td>
+			</tr>
+			<tr>
+					<td>Exchange</td>
+					<td>交易所 / 市场</td>
+			</tr>
+			<tr>
+					<td>Account</td>
+					<td>基金账户</td>
+			</tr>
+			<tr>
+					<td>Backtest</td>
+					<td>模拟交易</td>
+			</tr>
+			<tr>
+					<td>Analysis</td>
+					<td>绩效分析</td>
+			</tr>
+			<tr>
+					<td>Recorder</td>
+					<td>实验数据库</td>
+			</tr>
+			<tr>
+					<td>Workflow</td>
+					<td>研究项目管理系统</td>
+			</tr>
+	</tbody>
+</table>
+<p>那么整家公司运行：</p>
+<h2 id="英文原版-47">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Market Data
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Data Infrastructure
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Feature Engineering
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Quant Model
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Forecast Signal
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Portfolio Manager
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Trade Decision
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Trader / Executor
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Portfolio Account
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Performance Analysis
+</span></span></code></pre></div><h2 id="中文翻译版-46">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>市场数据
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>数据基础设施
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>因子与特征工程
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>模型训练数据集
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>量化预测模型
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>预测信号
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>投资组合经理
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>交易目标
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>交易执行员
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>真实市场 / 模拟市场
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>投资组合账户
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>绩效分析
+</span></span></code></pre></div><hr>
+<h1 id="五十八最终需要牢牢记住的-5-个边界">五十八、最终需要牢牢记住的 5 个边界</h1>
+<p>如果后面准备读源码，这五个区别最重要。</p>
+<h3 id="1-dataloader-vs-datahandler">1. DataLoader vs DataHandler</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>What to load
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>How to process
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataLoader
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>加载什么数据
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>怎么处理数据
+</span></span></code></pre></div><hr>
+<h3 id="2-datahandler-vs-dataset">2. DataHandler vs Dataset</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>Process data
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>Organize data for model
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataHandler
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>进行特征和数据处理
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>把处理好的数据组织给模型
+</span></span></code></pre></div><hr>
+<h3 id="3-model-vs-strategy">3. Model vs Strategy</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Model
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>What may outperform?
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>What should I hold?
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Model
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>哪些资产未来可能表现更好？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>最终应该持有哪些资产、持多少？
+</span></span></code></pre></div><hr>
+<h3 id="4-strategy-vs-executor">4. Strategy vs Executor</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>What to trade?
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>How to trade?
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>买什么、卖什么？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>具体怎么执行这些交易？
+</span></span></code></pre></div><hr>
+<h3 id="5-executor-vs-exchange">5. Executor vs Exchange</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>Execution logic
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>Market constraints and simulated fills
+</span></span></code></pre></div><p>中文：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Executor
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>交易执行逻辑
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>市场交易规则以及成交仿真
+</span></span></code></pre></div><hr>
+<h1 id="五十九最后把整个-qlib-压缩成一句话">五十九、最后把整个 Qlib 压缩成一句话</h1>
+<p>Qlib 的核心架构不是某一个 LightGBM、Transformer 或某一种策略。</p>
+<p>它真正有价值的是：</p>
+<h2 id="英文原版-48">英文原版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Data
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Feature
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Forecast Model
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Signal
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Portfolio Strategy
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Trade Decision
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Execution
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Market Simulation
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Evaluation
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Experiment Management
+</span></span></code></pre></div><h2 id="中文翻译版-47">中文翻译版</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>市场数据
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>因子与特征
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>模型数据集
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>预测模型
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>预测信号
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>投资组合策略
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>交易决策
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>交易执行
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>市场仿真
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>策略评估
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>实验管理
+</span></span></code></pre></div><p>并且把这些东西设计成：</p>
+<blockquote>
+<p><strong>松耦合、配置驱动、可组合、可替换、可复现的一组组件。</strong></p>
+</blockquote>
+<p>这就是 Qlib 整体架构最核心的思想。官方当前文档对其描述也依然是：组件是 loose-coupled，可以独立使用，也可以组成覆盖 Forecast、Decision、Execution 的完整 Quant Workflow。(<a href="https://github.com/microsoft/qlib/blob/main/docs/introduction/introduction.rst?utm_source=chatgpt.com" title="qlib/docs/introduction/introduction.rst at main · microsoft/qlib · GitHub">GitHub</a>)</p>
+<p>如果接下来继续深入 Qlib，我建议下一部分直接进入源码级分析：</p>
+<p><strong><code>qlib.init() → D.features() → Provider → Expression → DataLoader → DataHandler → DatasetH</code></strong></p>
+<p>这条链最值得先啃，因为它解决的是整个 Qlib 最基础的问题：</p>
+<blockquote>
+<p><strong>“一条原始股票行情，是怎么一步一步变成机器学习模型最终拿到的 X 和 y 的？”</strong></p>
+</blockquote>
+<p>把这条源码调用链吃透以后，后面的 <code>Model → Strategy → Executor → Exchange</code> 会容易很多。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

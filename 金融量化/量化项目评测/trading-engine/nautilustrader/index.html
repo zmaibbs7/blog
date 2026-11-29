@@ -1,0 +1,2613 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NautilusTrader | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>NautilusTrader</h1>
+    <div class="content"><p>下面这份分析以 <strong>2026-08-26 的 <code>develop</code> / nightly 架构</strong>为基准。先强调一个对源码学习非常重要的事实：当前仓库处在 <strong>v1 legacy 与 v2 Rust-native 并存</strong>阶段。<code>crates/</code> 是新的 v2 Rust 实现，<code>python/nautilus_trader/ + crates/pyo3</code> 是 v2 Python/PyO3 表面；仓库里仍保留旧的 <code>nautilus_trader/*.pyx</code> Cython/Python v1 实现。官方目前也明确把它们区分为 <strong>v1 legacy、v2 Rust、v2 PyO3</strong> 三条路径。你如果是为了理解未来架构，建议<strong>主读 <code>crates/</code>，Python 只用来观察 API 映射；暂时不要拿 <code>.pyx</code> 当核心实现读</strong>。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<hr>
+<h1 id="1-先建立一张总脑图">1. 先建立一张总脑图</h1>
+<p>我认为理解 NautilusTrader 最有效的方式，不是记住几十个 crate，而是先记住这一句话：</p>
+<blockquote>
+<p><strong>NautilusTrader = 统一领域模型 + 单线程确定性事件内核 + Cache/Portfolio 状态投影 + Data/Risk/Execution 三大业务引擎 + 环境 Runner + Ports/Adapters。</strong></p>
+</blockquote>
+<p>大致可以画成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                          ┌──────────────────────────┐
+</span></span><span style="display:flex;"><span>                          │       Strategy/Actor     │
+</span></span><span style="display:flex;"><span>                          │   用户真正写交易逻辑的地方   │
+</span></span><span style="display:flex;"><span>                          └────────────┬─────────────┘
+</span></span><span style="display:flex;"><span>                                       │
+</span></span><span style="display:flex;"><span>                           subscriptions / commands
+</span></span><span style="display:flex;"><span>                                       │
+</span></span><span style="display:flex;"><span>                 ┌─────────────────────▼────────────────────┐
+</span></span><span style="display:flex;"><span>                 │                 Trader                    │
+</span></span><span style="display:flex;"><span>                 │ 注册、生命周期、Clock、Strategy/Actor管理 │
+</span></span><span style="display:flex;"><span>                 └─────────────────────┬────────────────────┘
+</span></span><span style="display:flex;"><span>                                       │
+</span></span><span style="display:flex;"><span>                                       │ MessageBus
+</span></span><span style="display:flex;"><span>          ┌────────────────────────────┼────────────────────────────┐
+</span></span><span style="display:flex;"><span>          │                            │                            │
+</span></span><span style="display:flex;"><span>   ┌──────▼──────┐              ┌──────▼──────┐             ┌──────▼──────┐
+</span></span><span style="display:flex;"><span>   │ DataEngine  │              │ RiskEngine  │             │ExecutionEngine│
+</span></span><span style="display:flex;"><span>   │ 行情/订阅/请求│              │ 下单前风险控制 │             │订单生命周期/路由│
+</span></span><span style="display:flex;"><span>   └──────┬──────┘              └──────┬──────┘             └──────┬───────┘
+</span></span><span style="display:flex;"><span>          │                            │                            │
+</span></span><span style="display:flex;"><span>          └──────────────┬─────────────┴──────────────┬─────────────┘
+</span></span><span style="display:flex;"><span>                         │                            │
+</span></span><span style="display:flex;"><span>                  ┌──────▼──────┐             ┌──────▼──────┐
+</span></span><span style="display:flex;"><span>                  │    Cache    │             │  Portfolio  │
+</span></span><span style="display:flex;"><span>                  │ 当前事实/索引 │             │ 财务状态投影  │
+</span></span><span style="display:flex;"><span>                  └─────────────┘             └─────────────┘
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>────────────────────────────── 核心同步线程 ──────────────────────────────
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>           DataClient                                   ExecutionClient
+</span></span><span style="display:flex;"><span>               ▲                                             │
+</span></span><span style="display:flex;"><span>               │                                             ▼
+</span></span><span style="display:flex;"><span>        ┌──────┴─────────────────────────────────────────────┴──────┐
+</span></span><span style="display:flex;"><span>        │                         Adapter                            │
+</span></span><span style="display:flex;"><span>        │      Binance / OKX / IB / Bybit / Databento / ...         │
+</span></span><span style="display:flex;"><span>        └──────────────────────────┬─────────────────────────────────┘
+</span></span><span style="display:flex;"><span>                                   │
+</span></span><span style="display:flex;"><span>                          REST / WebSocket / FIX...
+</span></span><span style="display:flex;"><span>                                   │
+</span></span><span style="display:flex;"><span>                              外部世界
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>外层 Runtime：
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>      BacktestEngine          Sandbox/LiveNode
+</span></span><span style="display:flex;"><span>           │                        │
+</span></span><span style="display:flex;"><span>      Historical data          Tokio async tasks
+</span></span><span style="display:flex;"><span>      Simulated venue          network / channel
+</span></span><span style="display:flex;"><span>           │                        │
+</span></span><span style="display:flex;"><span>           └────────── NautilusKernel ──────────┘
+</span></span></code></pre></div><p>官方对架构的定义基本就是 DDD + Event-driven + Messaging + Ports &amp; Adapters，并把可靠性、性能、模块化、可测试性放在架构目标的前列。Backtest、Sandbox 和 Live 共享同一个 <code>NautilusKernel</code>。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<hr>
+<h1 id="2-最关键的架构思想同步内核--异步外围">2. 最关键的架构思想：同步内核 + 异步外围</h1>
+<p>这是整个框架最值得先理解的设计。</p>
+<h2 id="核心线程故意保持单线程">核心线程故意保持单线程</h2>
+<p>Strategy callback、MessageBus dispatch、Cache 更新、RiskEngine、ExecutionEngine 协调等，核心部分都在<strong>一个线程顺序执行</strong>。</p>
+<p>也就是说：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>event 1
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>DataEngine
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>MessageBus
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Strategy callback
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>event 2
+</span></span></code></pre></div><p>而不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Data thread ───┐
+</span></span><span style="display:flex;"><span>Risk thread ───┼──&gt; 一堆 Mutex / race condition
+</span></span><span style="display:flex;"><span>Strategy ──────┤
+</span></span><span style="display:flex;"><span>Exec thread ───┘
+</span></span></code></pre></div><p>官方明确指出，这样做的主要目的就是：</p>
+<ul>
+<li>
+<p>确定事件顺序；</p>
+</li>
+<li>
+<p>减少锁；</p>
+</li>
+<li>
+<p>提高 backtest/live 语义一致性；</p>
+</li>
+<li>
+<p>让状态变化容易推理；</p>
+</li>
+<li>
+<p>让交易路径具有类似 transaction processor 的性质。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+</li>
+</ul>
+<p>而真正需要异步的部分：</p>
+<ul>
+<li>
+<p>WebSocket；</p>
+</li>
+<li>
+<p>REST；</p>
+</li>
+<li>
+<p>网络 I/O；</p>
+</li>
+<li>
+<p>Redis/PostgreSQL；</p>
+</li>
+<li>
+<p>logging worker；</p>
+</li>
+<li>
+<p>catalog query；</p>
+</li>
+<li>
+<p>venue adapter；</p>
+</li>
+</ul>
+<p>则放到 Tokio/background task，再通过 channel 把事件送回核心线程。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>所以你以后看到很多：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>Rc<span style="color:#f92672">&lt;</span>RefCell<span style="color:#f92672">&lt;</span>Cache<span style="color:#f92672">&gt;&gt;</span>
+</span></span><span style="display:flex;"><span>Rc<span style="color:#f92672">&lt;</span>RefCell<span style="color:#f92672">&lt;</span>Portfolio<span style="color:#f92672">&gt;&gt;</span>
+</span></span><span style="display:flex;"><span>Rc<span style="color:#f92672">&lt;</span>RefCell<span style="color:#f92672">&lt;</span><span style="color:#66d9ef">dyn</span> Clock<span style="color:#f92672">&gt;&gt;</span>
+</span></span></code></pre></div><p>不要第一反应是：</p>
+<blockquote>
+<p>为什么不用 <code>Arc&lt;Mutex&lt;...&gt;&gt;</code>？</p>
+</blockquote>
+<p>答案就在这里：</p>
+<blockquote>
+<p>因为这些对象原则上属于<strong>单线程 deterministic runtime</strong>。</p>
+</blockquote>
+<p><code>Rc&lt;RefCell&lt;T&gt;&gt;</code> 是单线程共享可变状态方案，避免了 <code>Arc&lt;Mutex&lt;T&gt;&gt;</code> 的同步成本。</p>
+<hr>
+<h1 id="3-nautiluskernel不是业务-engine而是-composition-root">3. <code>NautilusKernel</code>：不是业务 Engine，而是 Composition Root</h1>
+<p>源码第一站我建议直接打开：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/system/src/kernel.rs
+</span></span></code></pre></div><p>不要先读 Strategy。</p>
+<p><code>NautilusKernel</code> 可以理解成：</p>
+<blockquote>
+<p><strong>整个交易 runtime 的 Composition Root / IoC Container + Lifecycle Coordinator。</strong></p>
+</blockquote>
+<p>它负责创建并把这些东西接起来：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>MessageBus
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Clock
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Portfolio
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>OrderEmulator
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>DataEngine
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Trader
+</span></span></code></pre></div><p>这里的顺序非常有意义。</p>
+<p>比如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>    ↓ depends on
+</span></span><span style="display:flex;"><span>Portfolio + Cache
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span>    ↓ depends on
+</span></span><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Portfolio
+</span></span><span style="display:flex;"><span>    ↓ depends on
+</span></span><span style="display:flex;"><span>Cache + Clock
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Trader
+</span></span><span style="display:flex;"><span>    ↓ depends on
+</span></span><span style="display:flex;"><span>Cache + Portfolio + ClockFactory
+</span></span></code></pre></div><p>因此 Kernel 是理解<strong>依赖方向</strong>最好的文件。</p>
+<p>你看完 <code>kernel.rs</code> 后，整个 repository 就不会再是一堆 crate，而会开始变成 dependency graph。</p>
+<hr>
+<h1 id="4-model整个框架真正的共同语言">4. <code>model</code>：整个框架真正的“共同语言”</h1>
+<p>第二个非常重要的 crate：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/model/
+</span></span></code></pre></div><p>它不是普通的数据结构库。</p>
+<p>它实际上承担了 DDD 里的 <strong>Domain Model / Ubiquitous Language</strong>。</p>
+<p>里面大致包括：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Instrument
+</span></span><span style="display:flex;"><span>Account
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>QuoteTick
+</span></span><span style="display:flex;"><span>TradeTick
+</span></span><span style="display:flex;"><span>Bar
+</span></span><span style="display:flex;"><span>OrderBook
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Order
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>OrderAccepted
+</span></span><span style="display:flex;"><span>OrderFilled
+</span></span><span style="display:flex;"><span>OrderCanceled
+</span></span><span style="display:flex;"><span>PositionOpened
+</span></span><span style="display:flex;"><span>AccountState
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Price
+</span></span><span style="display:flex;"><span>Quantity
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>TraderId
+</span></span><span style="display:flex;"><span>StrategyId
+</span></span><span style="display:flex;"><span>InstrumentId
+</span></span><span style="display:flex;"><span>ClientOrderId
+</span></span><span style="display:flex;"><span>VenueOrderId
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>官方把 <code>model</code> 定义为 instruments、accounts、orders、positions、market data 等核心交易领域类型。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<h3 id="为什么一定要统一-model">为什么一定要统一 model？</h3>
+<p>假设没有这一层：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BinanceTrade
+</span></span><span style="display:flex;"><span>OKXTrade
+</span></span><span style="display:flex;"><span>IBTrade
+</span></span><span style="display:flex;"><span>BybitTrade
+</span></span></code></pre></div><p>Strategy 就会被交易所 API 污染：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> venue <span style="color:#f92672">==</span> BINANCE:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">elif</span> venue <span style="color:#f92672">==</span> OKX:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span></code></pre></div><p>Nautilus 做的是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Binance WS JSON
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>Binance Adapter
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>TradeTick
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>OKX WS JSON
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>OKX Adapter
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>TradeTick
+</span></span></code></pre></div><p>从 <code>DataEngine</code> 往上，全部看到统一的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>TradeTick
+</span></span><span style="display:flex;"><span>QuoteTick
+</span></span><span style="display:flex;"><span>OrderFilled
+</span></span><span style="display:flex;"><span><span style="color:#f92672">..</span>.
+</span></span></code></pre></div><p>这就是 Ports &amp; Adapters 能成立的基础。</p>
+<hr>
+<h1 id="5-为什么-price--quantity-不直接使用-f64">5. 为什么 <code>Price</code> / <code>Quantity</code> 不直接使用 <code>f64</code></h1>
+<p>这是理解 Nautilus 风格的另一个关键。</p>
+<p>框架大量使用强类型 value object：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Price
+</span></span><span style="display:flex;"><span>Quantity
+</span></span><span style="display:flex;"><span>UnixNanos
+</span></span><span style="display:flex;"><span>Money
+</span></span><span style="display:flex;"><span>Currency
+</span></span><span style="display:flex;"><span>InstrumentId
+</span></span><span style="display:flex;"><span>OrderId
+</span></span></code></pre></div><p>而不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#66d9ef">f64</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">f64</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">u64</span>
+</span></span><span style="display:flex;"><span>String
+</span></span><span style="display:flex;"><span>String
+</span></span></code></pre></div><p>原因不仅是 Rust 类型洁癖，而是：</p>
+<blockquote>
+<p><strong>交易错误经常不是算法错误，而是单位、精度、ID 和数据边界错误。</strong></p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>price = NaN
+</span></span><span style="display:flex;"><span>quantity = -2
+</span></span><span style="display:flex;"><span>timestamp overflow
+</span></span><span style="display:flex;"><span>ETH quantity 精度超过交易所限制
+</span></span><span style="display:flex;"><span>BTCUSDT.BINANCE 和 BTCUSDT.OKX 混用
+</span></span></code></pre></div><p>Nautilus 的原则是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>错误尽量在 domain boundary 被拒绝
+</span></span><span style="display:flex;"><span>               ↓
+</span></span><span style="display:flex;"><span>不要让坏值进入 Risk/Execution
+</span></span></code></pre></div><p>官方甚至明确采用 fail-fast 策略：NaN、非法价格/数量、timestamp overflow 等会返回错误，严重违反 invariant 时甚至 panic；release repository profile 配置的是 <code>panic = &quot;abort&quot;</code>。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>这也是为什么这个项目读起来会比一般 Python backtester “重”。</p>
+<hr>
+<h1 id="6-messagebus系统里的神经网络">6. MessageBus：系统里的“神经网络”</h1>
+<p>对应：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/common/src/msgbus/
+</span></span></code></pre></div><p>MessageBus 支持三种基本模式：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>1. Point-to-point
+</span></span><span style="display:flex;"><span>2. Publish / Subscribe
+</span></span><span style="display:flex;"><span>3. Request / Response
+</span></span></code></pre></div><p>官方明确将其定义为组件之间的中央消息路由机制。(<a href="https://nautilustrader.io/docs/nightly/concepts/message_bus/" title="Message Bus | NautilusTrader">NautilusTrader</a>)</p>
+<h3 id="61-point-to-point">6.1 Point-to-point</h3>
+<p>典型：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   │ SubmitOrder
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span></code></pre></div><p>这是 command。</p>
+<p>发送方知道：</p>
+<blockquote>
+<p>我要把这个动作交给某个 endpoint。</p>
+</blockquote>
+<hr>
+<h3 id="62-pubsub">6.2 Pub/Sub</h3>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataEngine
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    │ QuoteTick
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>data.quotes.BINANCE.BTCUSDT-PERP
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span> ┌──┴─────────────┐
+</span></span><span style="display:flex;"><span> ▼                ▼
+</span></span><span style="display:flex;"><span>Strategy A     Strategy B
+</span></span></code></pre></div><p>Publisher 不需要知道 subscriber 是谁。</p>
+<p>非常适合：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>market data
+</span></span><span style="display:flex;"><span>order events
+</span></span><span style="display:flex;"><span>position events
+</span></span><span style="display:flex;"><span>account events
+</span></span><span style="display:flex;"><span>signals
+</span></span></code></pre></div><hr>
+<h3 id="63-requestresponse">6.3 Request/Response</h3>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   │ request_bars(...)
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>DataEngine
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>DataClient
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span> historical data
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>Response(correlation_id)
+</span></span></code></pre></div><p>用 correlation ID 对请求和响应。</p>
+<hr>
+<h1 id="7-messagebus-为什么不等于所有东西都走消息">7. MessageBus 为什么不等于“所有东西都走消息”</h1>
+<p>这是源码学习特别容易产生的误解。</p>
+<p>Nautilus 实际上同时使用两种交互方式：</p>
+<h3 id="行为流转">行为流转</h3>
+<p>走：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>MessageBus
+</span></span><span style="display:flex;"><span>commands
+</span></span><span style="display:flex;"><span>events
+</span></span><span style="display:flex;"><span>publications
+</span></span></code></pre></div><h3 id="高频状态读取">高频状态读取</h3>
+<p>直接走：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>Portfolio
+</span></span><span style="display:flex;"><span>Clock
+</span></span></code></pre></div><p>所以 Strategy 可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>cache<span style="color:#f92672">.</span>quote(<span style="color:#f92672">...</span>)
+</span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>cache<span style="color:#f92672">.</span>orders_open(<span style="color:#f92672">...</span>)
+</span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>portfolio<span style="color:#f92672">.</span>net_position(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>而不是每次都：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>request -&gt; bus -&gt; cache service -&gt; response
+</span></span></code></pre></div><p>这实际上是在做 CQRS 风格的分离：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Command/Event plane
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>   MessageBus
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Read plane
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Cache / Portfolio
+</span></span></code></pre></div><p>这样避免“读一个最新报价也要异步 RPC”。</p>
+<hr>
+<h1 id="8-cache不是简单缓存而是系统当前状态投影">8. Cache：不是简单缓存，而是系统当前状态投影</h1>
+<p>源码：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/common/src/cache/
+</span></span></code></pre></div><p>官方定义很清楚：</p>
+<blockquote>
+<p>Cache 是系统当前 trading state 和近期市场数据的中心内存存储。(<a href="https://nautilustrader.io/docs/nightly/concepts/cache/" title="Cache | NautilusTrader">NautilusTrader</a>)</p>
+</blockquote>
+<p>典型内容：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Instrument
+</span></span><span style="display:flex;"><span>Account
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Order
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>latest Quote
+</span></span><span style="display:flex;"><span>latest Trade
+</span></span><span style="display:flex;"><span>Bars
+</span></span><span style="display:flex;"><span>OrderBook
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>open orders
+</span></span><span style="display:flex;"><span>closed orders
+</span></span><span style="display:flex;"><span>positions
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>你可以把它理解成：</p>
+<blockquote>
+<p><strong>当前世界快照 / read model。</strong></p>
+</blockquote>
+<hr>
+<h2 id="为什么-dataengine-一般先-cache-再通知-strategy">为什么 DataEngine 一般先 Cache 再通知 Strategy？</h2>
+<p>行情链：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>QuoteTick
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>DataEngine
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Cache.add_quote()
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>MessageBus.publish()
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Strategy.on_quote()
+</span></span></code></pre></div><p>这样 Strategy 收到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">on_quote</span>(self, quote):
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>cache<span style="color:#f92672">.</span>quote(quote<span style="color:#f92672">.</span>instrument_id)
+</span></span></code></pre></div><p>理论上看到的就是当前事件对应的状态。</p>
+<p>官方对 Quote/Trade/Bar 明确规定了这种 <strong>cache-before-publish</strong> 顺序。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>这是一个非常重要的 invariant。</p>
+<p>否则你会得到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>on_quote(new price = 100)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>self.cache.quote(...)
+</span></span><span style="display:flex;"><span>→ old price = 99
+</span></span></code></pre></div><p>框架内部就会产生时间一致性问题。</p>
+<hr>
+<h1 id="9-cache-和-portfolio-千万不要混为一谈">9. Cache 和 Portfolio 千万不要混为一谈</h1>
+<p>很多刚读 Nautilus 的人会觉得：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Cache 有 position
+</span></span><span style="display:flex;"><span>Portfolio 也有 position
+</span></span></code></pre></div><p>为什么两个？</p>
+<p>区别其实是：</p>
+<h3 id="cache">Cache</h3>
+<p>回答：</p>
+<blockquote>
+<p><strong>系统当前知道哪些事实？</strong></p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>order ABC 状态是什么？
+</span></span><span style="display:flex;"><span>有哪些 open orders？
+</span></span><span style="display:flex;"><span>position XYZ 是什么？
+</span></span><span style="display:flex;"><span>最新 quote 是多少？
+</span></span><span style="display:flex;"><span>instrument specification 是什么？
+</span></span></code></pre></div><h3 id="portfolio">Portfolio</h3>
+<p>回答：</p>
+<blockquote>
+<p><strong>这些事实意味着什么金融状态？</strong></p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>净持仓多少？
+</span></span><span style="display:flex;"><span>realized PnL？
+</span></span><span style="display:flex;"><span>unrealized PnL？
+</span></span><span style="display:flex;"><span>margin？
+</span></span><span style="display:flex;"><span>exposure？
+</span></span><span style="display:flex;"><span>account balance？
+</span></span></code></pre></div><p>Portfolio 是一个<strong>派生财务投影</strong>。</p>
+<p>官方把它定义为维护 balances、net positions、margin、realized/unrealized PnL 和 exposure，并根据 account/order/position/market-price 等事件持续更新。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>   │ raw/current state
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>Portfolio
+</span></span><span style="display:flex;"><span>   │ accounting projection
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>RiskEngine / Strategy
+</span></span></code></pre></div><hr>
+<h1 id="10-event-sourcing当前状态和历史事实再次分开">10. Event sourcing：当前状态和历史事实再次分开</h1>
+<p>当前 nightly 已把 Event Store 的架构契约讲得非常明确：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>→ what is true now
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Event Store
+</span></span><span style="display:flex;"><span>→ how did Nautilus get here
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Data Catalog
+</span></span><span style="display:flex;"><span>→ what happened in the market
+</span></span></code></pre></div><p>这三个一定不要混。(<a href="https://nautilustrader.io/docs/nightly/concepts/event_sourcing/" title="Event Sourcing | NautilusTrader">NautilusTrader</a>)</p>
+<p>即：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                     ┌── Cache ───────── 当前状态
+</span></span><span style="display:flex;"><span>                     │
+</span></span><span style="display:flex;"><span>Trading Runtime ─────┼── Event Store ─── 状态变化历史
+</span></span><span style="display:flex;"><span>                     │
+</span></span><span style="display:flex;"><span>                     └── Data Catalog ─── 市场历史数据
+</span></span></code></pre></div><p>例如 BTC 的 50 亿个 tick：</p>
+<blockquote>
+<p>不应该全放 Event Store。</p>
+</blockquote>
+<p>应该进：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Parquet / Data Catalog
+</span></span></code></pre></div><p>而：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>SubmitOrder
+</span></span><span style="display:flex;"><span>OrderAccepted
+</span></span><span style="display:flex;"><span>OrderFilled
+</span></span><span style="display:flex;"><span>PositionOpened
+</span></span><span style="display:flex;"><span>AccountState
+</span></span></code></pre></div><p>则属于 state-affecting history，可以进入 Event Store。</p>
+<p>官方明确说 Event Store 是状态影响历史的 durable authority，而 Cache 是 write-through projection；市场数据仍由 data catalog 保存。(<a href="https://nautilustrader.io/docs/nightly/concepts/event_sourcing/" title="Event Sourcing | NautilusTrader">NautilusTrader</a>)</p>
+<p>这是非常漂亮的边界划分。</p>
+<hr>
+<h1 id="11-dataengine行情系统的交通枢纽">11. DataEngine：行情系统的交通枢纽</h1>
+<p>源码建议从：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/data/src/engine/
+</span></span></code></pre></div><p>开始。</p>
+<p>不要把它理解成：</p>
+<blockquote>
+<p>接 websocket 的东西。</p>
+</blockquote>
+<p>WebSocket 属于 Adapter。</p>
+<p>DataEngine 是：</p>
+<blockquote>
+<p><strong>统一市场数据 command/request/event 的内部路由器和处理器。</strong></p>
+</blockquote>
+<p>官方职责包括：</p>
+<ul>
+<li>
+<p>quote；</p>
+</li>
+<li>
+<p>trade；</p>
+</li>
+<li>
+<p>bar；</p>
+</li>
+<li>
+<p>order book；</p>
+</li>
+<li>
+<p>custom data；</p>
+</li>
+<li>
+<p>subscription；</p>
+</li>
+<li>
+<p>request/response；</p>
+</li>
+<li>
+<p>data client routing。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+</li>
+</ul>
+<hr>
+<h1 id="12-完整行情调用链">12. 完整行情调用链</h1>
+<p>以 Binance quote 为例：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Binance WebSocket
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      │ JSON / SBE / venue message
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>BinanceDataClient
+</span></span><span style="display:flex;"><span>      │ parse + normalize
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>QuoteTick
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      │ DataEvent::Data(...)
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>Live async MPSC channel
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>LiveNode runner
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>DataEngine::process_data
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>handle_quote()
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ├──&gt; Cache.add_quote()
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      └──&gt; MessageBus.publish(
+</span></span><span style="display:flex;"><span>               data.quotes.BINANCE....
+</span></span><span style="display:flex;"><span>           )
+</span></span><span style="display:flex;"><span>                    │
+</span></span><span style="display:flex;"><span>            ┌───────┴──────────┐
+</span></span><span style="display:flex;"><span>            ▼                  ▼
+</span></span><span style="display:flex;"><span>       Strategy A          Strategy B
+</span></span><span style="display:flex;"><span>       on_quote()          on_quote()
+</span></span></code></pre></div><p>这是官方文档直接给出的完整 flow。live 使用 async channel；backtest 则可以直接把事件喂给 engine。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>注意最后这一点。</p>
+<hr>
+<h1 id="13-backtestlive-parity-的核心不是共享-strategy-api">13. Backtest/Live parity 的核心不是“共享 Strategy API”</h1>
+<p>很多框架说：</p>
+<blockquote>
+<p>backtest 和 live 用同一份策略代码。</p>
+</blockquote>
+<p>实际上可能只是 API 看起来一样。</p>
+<p>Nautilus 更进一步：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                       same
+</span></span><span style="display:flex;"><span>               ┌─────────────────┐
+</span></span><span style="display:flex;"><span>Backtest ──────&gt;│  DataEngine     │
+</span></span><span style="display:flex;"><span>               │  RiskEngine     │
+</span></span><span style="display:flex;"><span>               │  ExecEngine     │
+</span></span><span style="display:flex;"><span>               │  Portfolio      │
+</span></span><span style="display:flex;"><span>               │  Cache          │
+</span></span><span style="display:flex;"><span>               │  Trader         │
+</span></span><span style="display:flex;"><span>               │  Strategy       │
+</span></span><span style="display:flex;"><span>Live ──────────&gt;│                 │
+</span></span><span style="display:flex;"><span>               └─────────────────┘
+</span></span></code></pre></div><p>不同主要发生在边界：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Backtest
+</span></span><span style="display:flex;"><span>HistoricalData + SimulatedExecution
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Live
+</span></span><span style="display:flex;"><span>LiveDataClient + LiveExecutionClient
+</span></span></code></pre></div><p>所以：</p>
+<blockquote>
+<p><strong>它不是两套 engine 共用 Strategy API，而是同一个 Kernel 换 environment/adapters。</strong></p>
+</blockquote>
+<p>官方把 Backtest/Sandbox/Live 都定义为共享 <code>NautilusKernel</code>。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>这是整个项目最核心的设计价值之一。</p>
+<hr>
+<h1 id="14-riskengine订单进入外部世界前的-policy-gate">14. RiskEngine：订单进入外部世界前的 policy gate</h1>
+<p>源码：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/risk/src/engine/
+</span></span></code></pre></div><p>它位于：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span></code></pre></div><p>但要注意，不是所有 command 都经过 RiskEngine。</p>
+<p>官方当前执行模型里：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Submit
+</span></span><span style="display:flex;"><span>Modify
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Cancel
+</span></span><span style="display:flex;"><span>Query
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>其他 execution component
+</span></span></code></pre></div><p>RiskEngine 会检查：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Price precision
+</span></span><span style="display:flex;"><span>Quantity precision
+</span></span><span style="display:flex;"><span>Min/max quantity
+</span></span><span style="display:flex;"><span>Max notional
+</span></span><span style="display:flex;"><span>reduce_only
+</span></span><span style="display:flex;"><span>balance
+</span></span><span style="display:flex;"><span>GTD expiry
+</span></span><span style="display:flex;"><span>submission rate limit
+</span></span><span style="display:flex;"><span>modification rate limit
+</span></span><span style="display:flex;"><span>TradingState
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>(<a href="https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/concepts/execution.md?utm_source=chatgpt.com" title="nautilus_trader/docs/concepts/execution.md at develop · nautechsystems/nautilus_trader · GitHub">GitHub</a>)</p>
+<p>所以 RiskEngine 更准确的定义不是：</p>
+<blockquote>
+<p>风控系统。</p>
+</blockquote>
+<p>而是：</p>
+<blockquote>
+<p><strong>同步 pre-trade policy enforcement engine。</strong></p>
+</blockquote>
+<hr>
+<h1 id="15-为什么-riskengine-要放在核心同步线程">15. 为什么 RiskEngine 要放在核心同步线程？</h1>
+<p>因为下面这个检查：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>position = 10 BTC
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>order:
+</span></span><span style="display:flex;"><span>SELL 5
+</span></span><span style="display:flex;"><span>reduce_only = true
+</span></span></code></pre></div><p>如果：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>risk thread
+</span></span><span style="display:flex;"><span>portfolio thread
+</span></span><span style="display:flex;"><span>execution thread
+</span></span></code></pre></div><p>分别异步，那么你必须解决：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>RiskEngine 看到的是哪个时刻的 position？
+</span></span></code></pre></div><p>Nautilus 通过：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>事件顺序
+</span></span><span style="display:flex;"><span>   +
+</span></span><span style="display:flex;"><span>single-thread state mutation
+</span></span></code></pre></div><p>降低这种问题复杂度。</p>
+<p>也就是说：</p>
+<blockquote>
+<p>风控不仅依赖“正确的规则”，还依赖“规则看到的是正确时间点的状态”。</p>
+</blockquote>
+<hr>
+<h1 id="16-executionengine不要把它理解成-exchange-client">16. ExecutionEngine：不要把它理解成 Exchange Client</h1>
+<p>源码：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/execution/src/engine/
+</span></span></code></pre></div><p>ExecutionEngine 主要负责：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TradingCommand routing
+</span></span><span style="display:flex;"><span>Order lifecycle
+</span></span><span style="display:flex;"><span>ExecutionEvent processing
+</span></span><span style="display:flex;"><span>Position updates
+</span></span><span style="display:flex;"><span>Reconciliation
+</span></span><span style="display:flex;"><span>ExecutionClient routing
+</span></span><span style="display:flex;"><span>OMS behavior
+</span></span></code></pre></div><p>实际网络请求：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ExecutionClient
+</span></span></code></pre></div><p>才负责。</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     │ normalized command
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>ExecutionClient interface
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>BinanceExecutionClient
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>Binance API
+</span></span></code></pre></div><p>这就是 Hexagonal Architecture：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>       Core
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        │ Port
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>ExecutionClient trait
+</span></span><span style="display:flex;"><span>        ▲
+</span></span><span style="display:flex;"><span>        │ Adapter
+</span></span><span style="display:flex;"><span> Binance / OKX / IB
+</span></span></code></pre></div><hr>
+<h1 id="17-一张完整订单调用链">17. 一张完整订单调用链</h1>
+<p>假设 Strategy：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>submit_order(order)
+</span></span></code></pre></div><p>逻辑上：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   │ SubmitOrder
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>OrderEmulator / ExecAlgorithm / RiskEngine
+</span></span><span style="display:flex;"><span>                  │
+</span></span><span style="display:flex;"><span>                  │ validation OK
+</span></span><span style="display:flex;"><span>                  ▼
+</span></span><span style="display:flex;"><span>           ExecutionEngine
+</span></span><span style="display:flex;"><span>                  │
+</span></span><span style="display:flex;"><span>                  │ choose client by venue/client
+</span></span><span style="display:flex;"><span>                  ▼
+</span></span><span style="display:flex;"><span>           ExecutionClient
+</span></span><span style="display:flex;"><span>                  │
+</span></span><span style="display:flex;"><span>          REST / websocket
+</span></span><span style="display:flex;"><span>                  ▼
+</span></span><span style="display:flex;"><span>               Venue
+</span></span></code></pre></div><p>返回：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Venue
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> │ ACK / fill
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>ExecutionClient
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> │ OrderAccepted
+</span></span><span style="display:flex;"><span> │ OrderFilled
+</span></span><span style="display:flex;"><span> ▼
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ├────&gt; Cache
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ├────&gt; Position state
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> ├────&gt; Portfolio
+</span></span><span style="display:flex;"><span> │
+</span></span><span style="display:flex;"><span> └────&gt; MessageBus
+</span></span><span style="display:flex;"><span>             │
+</span></span><span style="display:flex;"><span>             ▼
+</span></span><span style="display:flex;"><span>         Strategy
+</span></span><span style="display:flex;"><span>       on_order_filled()
+</span></span></code></pre></div><p>官方的简化 order flow 正是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>→ RiskEngine
+</span></span><span style="display:flex;"><span>→ ExecutionEngine
+</span></span><span style="display:flex;"><span>→ ExecutionClient
+</span></span><span style="display:flex;"><span>→ Venue
+</span></span><span style="display:flex;"><span>→ ExecutionEngine
+</span></span><span style="display:flex;"><span>→ Cache/Portfolio/Strategy
+</span></span></code></pre></div><p>(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<hr>
+<h1 id="18-为什么订单是-event-driven而不是直接修改状态">18. 为什么订单是 Event-driven，而不是直接修改状态？</h1>
+<p>不推荐这种：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>order.status = FILLED
+</span></span></code></pre></div><p>而是逻辑上：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OrderSubmitted
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>OrderAccepted
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>OrderPartiallyFilled
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>OrderFilled
+</span></span></code></pre></div><p>Order 的状态是事件序列的结果。</p>
+<p>这样带来非常重要的能力：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>audit
+</span></span><span style="display:flex;"><span>replay
+</span></span><span style="display:flex;"><span>reconciliation
+</span></span><span style="display:flex;"><span>debugging
+</span></span><span style="display:flex;"><span>event store
+</span></span></code></pre></div><p>比如：</p>
+<blockquote>
+<p>为什么最终 position 是 3 BTC？</p>
+</blockquote>
+<p>你可以回溯：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Submit 5
+</span></span><span style="display:flex;"><span>Accepted 5
+</span></span><span style="display:flex;"><span>Fill 2
+</span></span><span style="display:flex;"><span>Fill 1
+</span></span><span style="display:flex;"><span>Cancel remaining 2
+</span></span></code></pre></div><p>而不是只剩：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>position = 3
+</span></span></code></pre></div><p>官方当前事件体系覆盖 Order、Position、Account 和 Time 等类别，并通过 MessageBus 路由。(<a href="https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/concepts/events/index.md?utm_source=chatgpt.com" title="nautilus_trader/docs/concepts/events/index.md at develop · nautechsystems/nautilus_trader · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="19-live-为什么一定需要-reconciliation">19. Live 为什么一定需要 Reconciliation</h1>
+<p>这是理解生产交易系统和普通 backtester 差距的关键。</p>
+<p>现实世界会发生：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>发订单
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>venue 收到了
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>网络断了
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>本地不知道结果
+</span></span></code></pre></div><p>你不能简单：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>retry submit
+</span></span></code></pre></div><p>因为可能变成重复下单。</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>本地状态
+</span></span><span style="display:flex;"><span> ≠
+</span></span><span style="display:flex;"><span>交易所状态
+</span></span></code></pre></div><p>时需要 reconciliation。</p>
+<p>Live startup 大致：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>启动
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>恢复 Cache
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>连接 Data Clients
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>获得 Instruments
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>连接 Execution Clients
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>查询交易所订单/成交/持仓
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>Reconciliation
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>本地状态对齐 venue
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>启动 Strategy
+</span></span></code></pre></div><p>Nautilus 明确规定 startup reconciliation 在 trader components 开始交易之前完成。(<a href="https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/concepts/live.md?utm_source=chatgpt.com" title="nautilus_trader/docs/concepts/live.md at develop · nautechsystems/nautilus_trader · GitHub">GitHub</a>)</p>
+<p>这是非常正确的生产设计。</p>
+<p>否则 Strategy <code>on_start()</code> 第一秒看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>本地 position = 0
+</span></span></code></pre></div><p>但 Binance 实际：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>position = +10
+</span></span></code></pre></div><p>然后再买 10……</p>
+<hr>
+<h1 id="20-trader-到底是什么">20. <code>Trader</code> 到底是什么？</h1>
+<p>推荐源码：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/system/src/trader.rs
+</span></span></code></pre></div><p>这名字很容易误导。</p>
+<p>Trader 不是“交易算法”。</p>
+<p>它更像：</p>
+<blockquote>
+<p><strong>用户组件容器 + lifecycle supervisor。</strong></p>
+</blockquote>
+<p>负责：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Actor
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>ExecutionAlgorithm
+</span></span><span style="display:flex;"><span>Controller
+</span></span></code></pre></div><p>的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>register
+</span></span><span style="display:flex;"><span>initialize
+</span></span><span style="display:flex;"><span>start
+</span></span><span style="display:flex;"><span>stop
+</span></span><span style="display:flex;"><span>resume
+</span></span><span style="display:flex;"><span>reset
+</span></span><span style="display:flex;"><span>dispose
+</span></span><span style="display:flex;"><span>clock assignment
+</span></span><span style="display:flex;"><span>subscription wiring
+</span></span></code></pre></div><p>官方定义也是“注册 actors、strategies、execution algorithms，并管理 lifecycle、clocks 和 event subscriptions”。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>NautilusKernel
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    └── Trader
+</span></span><span style="display:flex;"><span>           ├── Strategy A
+</span></span><span style="display:flex;"><span>           ├── Strategy B
+</span></span><span style="display:flex;"><span>           ├── Actor
+</span></span><span style="display:flex;"><span>           └── ExecutionAlgorithm
+</span></span></code></pre></div><hr>
+<h1 id="21-actor--dataactor--strategy-的层次">21. Actor / DataActor / Strategy 的层次</h1>
+<p>大致可以形成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Actor
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>DataActor
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>Strategy
+</span></span></code></pre></div><p>语义上：</p>
+<h3 id="actor">Actor</h3>
+<p>能够：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>接受消息
+</span></span><span style="display:flex;"><span>管理状态
+</span></span><span style="display:flex;"><span>timer
+</span></span><span style="display:flex;"><span>lifecycle
+</span></span></code></pre></div><h3 id="dataactor">DataActor</h3>
+<p>增加：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>market-data subscriptions
+</span></span><span style="display:flex;"><span>historical requests
+</span></span><span style="display:flex;"><span>on_quote
+</span></span><span style="display:flex;"><span>on_trade
+</span></span><span style="display:flex;"><span>on_bar
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><h3 id="strategy">Strategy</h3>
+<p>再增加：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>order_factory
+</span></span><span style="display:flex;"><span>order management
+</span></span><span style="display:flex;"><span>portfolio
+</span></span><span style="display:flex;"><span>submit/cancel/modify
+</span></span><span style="display:flex;"><span>position management
+</span></span></code></pre></div><p>官方当前描述是：</p>
+<blockquote>
+<p>Strategy builds on DataActor and adds order management. (<a href="https://nautilustrader.io/docs/nightly/concepts/strategies/" title="Strategies | NautilusTrader">NautilusTrader</a>)</p>
+</blockquote>
+<hr>
+<h1 id="22-rust-这里为什么看起来不像-python-继承">22. Rust 这里为什么看起来不像 Python 继承？</h1>
+<p>Python 用户看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MyStrategy</span>(Strategy):
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span></code></pre></div><p>Rust 内部更偏组合：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#66d9ef">struct</span> <span style="color:#a6e22e">MyStrategy</span> {
+</span></span><span style="display:flex;"><span>    core: <span style="color:#a6e22e">StrategyCore</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">..</span>.
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>配合：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#66d9ef">impl</span> DataActor <span style="color:#66d9ef">for</span> MyStrategy { <span style="color:#f92672">..</span>. }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">nautilus_strategy!</span>(MyStrategy);
+</span></span></code></pre></div><p>官方 Rust strategy 也是推荐通过 <code>DataActor</code> callback + <code>nautilus_strategy!</code> macro 生成 Strategy 实现。(<a href="https://nautilustrader.io/docs/nightly/concepts/strategies/" title="Strategies | NautilusTrader">NautilusTrader</a>)</p>
+<p>这是典型的 Rust：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Python
+</span></span><span style="display:flex;"><span>inheritance facade
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Rust
+</span></span><span style="display:flex;"><span>composition + trait + macro
+</span></span></code></pre></div><p>读源码时一定要转换思维。</p>
+<hr>
+<h1 id="23-component-和-actor-又不是同一回事">23. <code>Component</code> 和 <code>Actor</code> 又不是同一回事</h1>
+<p>这里是比较容易绕进去的点。</p>
+<h3 id="actor-trait">Actor trait</h3>
+<p>关注：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>如何收到 targeted message
+</span></span></code></pre></div><h3 id="component-trait">Component trait</h3>
+<p>关注：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>生命周期状态机
+</span></span></code></pre></div><p>例如 Component 状态：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>READY
+</span></span><span style="display:flex;"><span>RUNNING
+</span></span><span style="display:flex;"><span>STOPPED
+</span></span><span style="display:flex;"><span>DEGRADED
+</span></span><span style="display:flex;"><span>FAULTED
+</span></span><span style="display:flex;"><span>DISPOSED
+</span></span></code></pre></div><p>以及：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>STARTING
+</span></span><span style="display:flex;"><span>STOPPING
+</span></span><span style="display:flex;"><span>RESETTING
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>官方特意把两者拆开：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Actor only
+</span></span><span style="display:flex;"><span>Component only
+</span></span><span style="display:flex;"><span>Actor + Component
+</span></span></code></pre></div><p>Data/Risk/Execution engines 有自己的 lifecycle，但并不实现这个 <code>Component</code> trait。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>因此你可以把两个维度想成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                message receiving
+</span></span><span style="display:flex;"><span>                      ↑
+</span></span><span style="display:flex;"><span>                      │ Actor
+</span></span><span style="display:flex;"><span>                      │
+</span></span><span style="display:flex;"><span>lifecycle ────────────┼───────────
+</span></span><span style="display:flex;"><span>Component             │
+</span></span></code></pre></div><p>不是继承树。</p>
+<hr>
+<h1 id="24-clock实现-backtestlive-parity-的隐藏核心">24. Clock：实现 backtest/live parity 的隐藏核心</h1>
+<p>很多人会先研究 MatchingEngine，却忽略 Clock。</p>
+<p>实际上 Clock 是整个统一 runtime 最关键的 abstraction 之一。</p>
+<p>Strategy 应该问：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>clock<span style="color:#f92672">.</span>utc_now()
+</span></span></code></pre></div><p>而不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>datetime<span style="color:#f92672">.</span>now()
+</span></span></code></pre></div><p>这样：</p>
+<h3 id="live">Live</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Clock
+</span></span><span style="display:flex;"><span>→ real wall time
+</span></span></code></pre></div><h3 id="backtest">Backtest</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Clock
+</span></span><span style="display:flex;"><span>→ simulated time
+</span></span></code></pre></div><p>Strategy 不知道自己在哪。</p>
+<hr>
+<h1 id="25-为什么每个-strategyactor-有自己的-clock">25. 为什么每个 Strategy/Actor 有自己的 Clock？</h1>
+<p>Trader 注册组件时会为组件配置 clock。</p>
+<p>原因之一是 timer ownership：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy A
+</span></span><span style="display:flex;"><span>  timer X
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Strategy B
+</span></span><span style="display:flex;"><span>  timer X
+</span></span></code></pre></div><p>必须相互独立。</p>
+<p>而 backtest engine 可以统一推进这些 TestClock：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>market timestamp = 10:01:00
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>advance clocks
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>fire due timers
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>dispatch market event
+</span></span></code></pre></div><p>这就是 deterministic event simulation 的基础。</p>
+<hr>
+<h1 id="26-backtestengine我建议作为第二阶段源码主战场">26. BacktestEngine：我建议作为第二阶段源码主战场</h1>
+<p>对应：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/backtest/src/engine.rs
+</span></span></code></pre></div><p>它内部不是另一套 trading architecture。</p>
+<p>本质上：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BacktestEngine {
+</span></span><span style="display:flex;"><span>    kernel: NautilusKernel,
+</span></span><span style="display:flex;"><span>    ...
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>然后增加：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>historical data iterator
+</span></span><span style="display:flex;"><span>simulated venue
+</span></span><span style="display:flex;"><span>matching engine
+</span></span><span style="display:flex;"><span>simulated execution
+</span></span><span style="display:flex;"><span>test clock coordination
+</span></span></code></pre></div><p>所以可以把它看成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>             NautilusKernel
+</span></span><span style="display:flex;"><span>                   ▲
+</span></span><span style="display:flex;"><span>                   │
+</span></span><span style="display:flex;"><span>        ┌──────────┴──────────┐
+</span></span><span style="display:flex;"><span>        │                     │
+</span></span><span style="display:flex;"><span>BacktestEngine             LiveNode
+</span></span><span style="display:flex;"><span>        │                     │
+</span></span><span style="display:flex;"><span>historical world           real world
+</span></span></code></pre></div><hr>
+<h1 id="27-为什么先读-backtestengine-而不是-livenode">27. 为什么先读 BacktestEngine 而不是 LiveNode？</h1>
+<p>因为 BacktestEngine：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>没有真实 socket
+</span></span><span style="display:flex;"><span>没有网络 race
+</span></span><span style="display:flex;"><span>没有 reconnect
+</span></span><span style="display:flex;"><span>没有 API rate limit
+</span></span><span style="display:flex;"><span>没有 async runtime noise
+</span></span></code></pre></div><p>但：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataEngine
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span>Portfolio
+</span></span><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>Trader
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>MessageBus
+</span></span></code></pre></div><p>都还在。</p>
+<p>所以 BacktestEngine 是观察整个 Nautilus runtime 的最佳“实验室”。</p>
+<hr>
+<h1 id="28-backtestnode-和-backtestengine-的区别">28. <code>BacktestNode</code> 和 <code>BacktestEngine</code> 的区别</h1>
+<p>可以简单理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BacktestEngine
+</span></span><span style="display:flex;"><span>= runtime / low-level engine
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>BacktestNode
+</span></span><span style="display:flex;"><span>= orchestration / configuration / multiple runs
+</span></span></code></pre></div><p>Node 更适合：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>catalog
+</span></span><span style="display:flex;"><span>configuration
+</span></span><span style="display:flex;"><span>venue config
+</span></span><span style="display:flex;"><span>data config
+</span></span><span style="display:flex;"><span>multiple backtest runs
+</span></span></code></pre></div><p>Engine 更适合：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>直接 add instrument
+</span></span><span style="display:flex;"><span>add data
+</span></span><span style="display:flex;"><span>add strategy
+</span></span><span style="display:flex;"><span>run
+</span></span><span style="display:flex;"><span>观察内部行为
+</span></span></code></pre></div><p>所以<strong>源码学习先 Engine，再 Node</strong>。</p>
+<hr>
+<h1 id="29-matching-engine--simulated-exchange-为什么属于边界层">29. Matching Engine / Simulated Exchange 为什么属于边界层</h1>
+<p>回测里的 venue：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>SimulatedExecutionClient
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>SimulatedExchange
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>MatchingEngine
+</span></span></code></pre></div><p>live：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>BinanceExecutionClient
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>Binance
+</span></span></code></pre></div><p>注意上面前 3 层不变。</p>
+<p>这就是最漂亮的地方：</p>
+<blockquote>
+<p><strong>simulation 被实现成一个 execution-side adapter/world，而不是另写一套 strategy engine。</strong></p>
+</blockquote>
+<hr>
+<h1 id="30-这种回测方式和-vectorized-backtester-有本质区别">30. 这种回测方式和 Vectorized Backtester 有本质区别</h1>
+<p>例如 pandas/vectorbt 风格：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>prices
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>vector signal
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>returns calculation
+</span></span></code></pre></div><p>Nautilus：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>market event
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>strategy callback
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>order
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>risk
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>execution
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>matching
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>fill
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>position
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>portfolio
+</span></span></code></pre></div><p>优点：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>订单生命周期真实
+</span></span><span style="display:flex;"><span>状态路径真实
+</span></span><span style="display:flex;"><span>microstructure simulation 更自然
+</span></span><span style="display:flex;"><span>live 迁移成本低
+</span></span></code></pre></div><p>缺点：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>简单因子的百万参数扫描
+</span></span><span style="display:flex;"><span>通常不如纯向量引擎快
+</span></span></code></pre></div><p>所以 Nautilus 的定位更接近：</p>
+<blockquote>
+<p><strong>trading-system simulator</strong></p>
+</blockquote>
+<p>而不是：</p>
+<blockquote>
+<p>statistical vector backtester。</p>
+</blockquote>
+<hr>
+<h1 id="31-livenodebacktestengine-的现实世界兄弟">31. LiveNode：BacktestEngine 的现实世界兄弟</h1>
+<p>核心看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/live/
+</span></span></code></pre></div><p>LiveNode 的主要工作不是重新实现交易逻辑。</p>
+<p>而是提供：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>async runtime
+</span></span><span style="display:flex;"><span>client connection
+</span></span><span style="display:flex;"><span>channel dispatch
+</span></span><span style="display:flex;"><span>startup sequencing
+</span></span><span style="display:flex;"><span>reconciliation
+</span></span><span style="display:flex;"><span>shutdown sequencing
+</span></span><span style="display:flex;"><span>metrics
+</span></span></code></pre></div><p>Live 网络层运行在 Tokio；Python asyncio 和 Rust Tokio 也是两个不同 runtime，PyO3 不会自动把 Python coroutine 变成 Tokio task。(<a href="https://nautilustrader.io/docs/nightly/concepts/python/" title="Python | NautilusTrader">NautilusTrader</a>)</p>
+<hr>
+<h1 id="32-live-的-channel-是同步异步边界">32. Live 的 Channel 是同步/异步边界</h1>
+<p>大致：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Tokio WebSocket task
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      │ DataEvent
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>MPSC channel
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>────────────────────── thread boundary
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>Live runner
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>DataEngine
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>single-thread deterministic core
+</span></span></code></pre></div><p>这个 channel 非常重要：</p>
+<blockquote>
+<p>它把非确定性的网络世界和顺序确定的交易核心隔开了。</p>
+</blockquote>
+<hr>
+<h1 id="33-为什么这里会出现-unbounded-mpsc">33. 为什么这里会出现 unbounded MPSC？</h1>
+<p>官方当前 quote flow 明确说 live 使用 async <strong>unbounded channel</strong>。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>好处：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>producer 不容易因为短暂 core 忙而阻塞网络 task
+</span></span><span style="display:flex;"><span>实现简单
+</span></span><span style="display:flex;"><span>latency 较低
+</span></span></code></pre></div><p>但代价：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>producer rate &gt; consumer rate
+</span></span><span style="display:flex;"><span>                ↓
+</span></span><span style="display:flex;"><span>queue grows
+</span></span><span style="display:flex;"><span>                ↓
+</span></span><span style="display:flex;"><span>memory pressure
+</span></span><span style="display:flex;"><span>                ↓
+</span></span><span style="display:flex;"><span>stale data
+</span></span></code></pre></div><p>这是当前架构一个很实际的工程 trade-off。</p>
+<p>LiveNode 也专门提供 queue depth、dispatch utilization、event staleness 等 runner metrics 来观察这类问题。(<a href="https://nautilustrader.io/docs/nightly/concepts/live/" title="Live Trading | NautilusTrader">NautilusTrader</a>)</p>
+<hr>
+<h1 id="34-一个非常重要的性能结论">34. 一个非常重要的性能结论</h1>
+<p>因为：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy callback
+</span></span><span style="display:flex;"><span>Risk
+</span></span><span style="display:flex;"><span>Execution coordination
+</span></span><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>MessageBus
+</span></span></code></pre></div><p>都在核心线程，</p>
+<p>所以 Strategy 如果：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">on_quote</span>(<span style="color:#f92672">...</span>):
+</span></span><span style="display:flex;"><span>    requests<span style="color:#f92672">.</span>get(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>或者：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>large_model<span style="color:#f92672">.</span>predict(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>耗时 300ms，</p>
+<p>那不是“这个 Strategy 慢 300ms”。</p>
+<p>而是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>整个 node 的核心事件流
+</span></span><span style="display:flex;"><span>暂停 300ms
+</span></span></code></pre></div><p>官方明确警告 Python callback 同步运行在 event-processing thread，blocking I/O、model inference 或长计算会延迟行情和订单处理。(<a href="https://nautilustrader.io/docs/nightly/concepts/python/" title="Python | NautilusTrader">NautilusTrader</a>)</p>
+<p>这个结论以后写 Strategy 时必须牢记。</p>
+<hr>
+<h1 id="35-adapterports--adapters-真正落地的地方">35. Adapter：Ports &amp; Adapters 真正落地的地方</h1>
+<p>路径：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/adapters/*
+</span></span></code></pre></div><p>当前官方仓库包含 Binance、Bybit、OKX、IB、Kraken、Databento、Deribit、Hyperliquid 等大量 integration。(<a href="https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters" title="nautilus_trader/crates/adapters at develop · nautechsystems/nautilus_trader · GitHub">GitHub</a>)</p>
+<p>建议你以后只挑一个 adapter 深读。</p>
+<p>我推荐：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Binance
+</span></span></code></pre></div><p>因为功能比较完整。</p>
+<p>大致会看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>HTTP client
+</span></span><span style="display:flex;"><span>WebSocket client
+</span></span><span style="display:flex;"><span>InstrumentProvider
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>SpotDataClient
+</span></span><span style="display:flex;"><span>FuturesDataClient
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>SpotExecutionClient
+</span></span><span style="display:flex;"><span>FuturesExecutionClient
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>DataClientFactory
+</span></span><span style="display:flex;"><span>ExecClientFactory
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>venue DTO/models
+</span></span><span style="display:flex;"><span>normalization/parsing
+</span></span><span style="display:flex;"><span>config
+</span></span></code></pre></div><p>官方 Binance integration 也正是这么分层的。(<a href="https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/binance/README.md?utm_source=chatgpt.com" title="nautilus_trader/crates/adapters/binance/README.md at develop · nautechsystems/nautilus_trader · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="36-一个好的-adapter-到底承担什么职责">36. 一个好的 Adapter 到底承担什么职责？</h1>
+<p>绝对不仅是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>JSON -&gt; struct
+</span></span></code></pre></div><p>而是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Venue semantics
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Nautilus semantics
+</span></span></code></pre></div><p>例如 Binance：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>&#34;FILLED&#34;
+</span></span></code></pre></div><p>要转换为统一：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OrderFilled
+</span></span></code></pre></div><p>交易所 symbol：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BTCUSDT
+</span></span></code></pre></div><p>转换为：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>InstrumentId
+</span></span></code></pre></div><p>venue timestamp：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>milliseconds
+</span></span></code></pre></div><p>转换成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>UnixNanos
+</span></span></code></pre></div><p>venue precision / minQty / tickSize：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ExchangeInfo
+</span></span></code></pre></div><p>转换成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Instrument
+</span></span></code></pre></div><p>官方 adapter developer guide 明确要求 adapter “preserves venue semantics、produces valid Nautilus domain events、makes uncertain outcomes explicit”。(<a href="https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/developer_guide/adapters.md?utm_source=chatgpt.com" title="nautilus_trader/docs/developer_guide/adapters.md at develop · nautechsystems/nautilus_trader · GitHub">GitHub</a>)</p>
+<p>这句话非常值得记。</p>
+<hr>
+<h1 id="37-为什么-factory-这么多">37. 为什么 Factory 这么多？</h1>
+<p>你会看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BinanceLiveDataClientFactory
+</span></span><span style="display:flex;"><span>BinanceLiveExecClientFactory
+</span></span></code></pre></div><p>这是为了把：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>配置
+</span></span></code></pre></div><p>和：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>实际 runtime instance
+</span></span></code></pre></div><p>解耦。</p>
+<p>Node 只需要知道：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataClientFactory
+</span></span><span style="display:flex;"><span>ExecutionClientFactory
+</span></span></code></pre></div><p>不需要：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>if BINANCE
+</span></span><span style="display:flex;"><span>elif OKX
+</span></span><span style="display:flex;"><span>elif BYBIT
+</span></span></code></pre></div><p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Configuration
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>Factory
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>Port implementation
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>Adapter instance
+</span></span></code></pre></div><p>插件化自然成立。</p>
+<hr>
+<h1 id="38-python-层现在应该怎么理解">38. Python 层现在应该怎么理解？</h1>
+<p>v2 Python 模型非常清楚：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Python application
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Python public facade
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>PyO3
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Rust runtime
+</span></span></code></pre></div><p>官方给出的责任边界是：</p>
+<table>
+	<thead>
+			<tr>
+					<th>层</th>
+					<th>职责</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Python application</td>
+					<td>config、composition、user components、analysis</td>
+			</tr>
+			<tr>
+					<td>PyO3</td>
+					<td>类型转换、参数验证、异常映射、ownership wrapper</td>
+			</tr>
+			<tr>
+					<td>Rust core</td>
+					<td>model、engines、nodes、cache、portfolio、msgbus、adapter、persistence</td>
+			</tr>
+	</tbody>
+</table>
+<p>(<a href="https://nautilustrader.io/docs/nightly/concepts/python/" title="Python | NautilusTrader">NautilusTrader</a>)</p>
+<p>所以你写：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>cache<span style="color:#f92672">.</span>orders_open()
+</span></span></code></pre></div><p>并不意味着有一个 Python Cache 和 Rust Cache。</p>
+<p>实际是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Python Cache wrapper
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>Rust-owned Cache
+</span></span></code></pre></div><p>官方明确强调只有一个 Rust-owned state source。(<a href="https://nautilustrader.io/docs/nightly/concepts/python/" title="Python | NautilusTrader">NautilusTrader</a>)</p>
+<hr>
+<h1 id="39-python-为什么不直接暴露所有-rust-internals">39. Python 为什么不直接暴露所有 Rust internals？</h1>
+<p>例如 v2 Python Strategy 已经不鼓励直接拿 raw MessageBus，而推荐：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>signals
+</span></span><span style="display:flex;"><span>custom data
+</span></span><span style="display:flex;"><span>typed public API
+</span></span></code></pre></div><p>这是刻意缩小 API surface。</p>
+<p>理由是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Rust internals 可以演进
+</span></span><span style="display:flex;"><span>         ↓
+</span></span><span style="display:flex;"><span>PyO3 facade 保持稳定 contract
+</span></span></code></pre></div><p>官方说明 generated <code>.pyi</code> stub 才是 Python public contract；不存在于 stub 的 runtime 属性不应该作为稳定 API 使用。(<a href="https://nautilustrader.io/docs/nightly/concepts/python/" title="Python | NautilusTrader">NautilusTrader</a>)</p>
+<p>这是以后读源码时很重要的一层：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Rust public API
+</span></span><span style="display:flex;"><span>≠
+</span></span><span style="display:flex;"><span>Python public API
+</span></span></code></pre></div><hr>
+<h1 id="40-为什么有这么多-rcrefcell-和-reentrancy-处理">40. 为什么有这么多 <code>Rc&lt;RefCell&lt;...&gt;&gt;</code> 和 reentrancy 处理？</h1>
+<p>这是深入源码后会遇到的难点。</p>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>risk_engine.borrow_mut().execute(cmd)
+</span></span></code></pre></div><p>执行过程中又同步 MessageBus：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>  ↓ publish
+</span></span><span style="display:flex;"><span>some handler
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>又回来访问 RiskEngine
+</span></span></code></pre></div><p>就可能产生：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>already borrowed: BorrowMutError
+</span></span></code></pre></div><p>所以源码会出现：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>queue_execute
+</span></span><span style="display:flex;"><span>deferred execution
+</span></span><span style="display:flex;"><span>release borrow before callback
+</span></span></code></pre></div><p>之类的设计。</p>
+<p>其根源就是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>同步事件系统
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Rc&lt;RefCell&gt;
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>允许 callback 再进入系统
+</span></span></code></pre></div><p>这也是这种架构的一个重要代价。</p>
+<hr>
+<h1 id="41-actor-registry-里甚至存在更高级的-unsafe-contract">41. Actor Registry 里甚至存在更高级的 unsafe contract</h1>
+<p>官方 architecture 当前直接提醒：</p>
+<ul>
+<li>
+<p>actor/component registry 使用 thread-local registry；</p>
+</li>
+<li>
+<p>某些 handle 基于 <code>Rc&lt;UnsafeCell&lt;dyn ...&gt;&gt;</code>；</p>
+</li>
+<li>
+<p><code>ActorRef</code> 应该在单个同步 scope 内获取、使用、释放；</p>
+</li>
+<li>
+<p>不应该存储或跨 <code>.await</code>；</p>
+</li>
+<li>
+<p>overlapping mutable access 会破坏安全 invariant。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+</li>
+</ul>
+<p>这非常说明设计哲学：</p>
+<blockquote>
+<p>核心 hot path 愿意承担局部复杂性和严格 invariant，以减少 runtime synchronization overhead。</p>
+</blockquote>
+<p>所以 Nautilus 的 Rust 源码并不是“100% 安全 Rust 无需思考 ownership”。</p>
+<p>恰恰相反：</p>
+<blockquote>
+<p>越接近 runtime core，越需要理解其线程和 reentrancy contract。</p>
+</blockquote>
+<hr>
+<h1 id="42-生命周期为什么设计得这么重">42. 生命周期为什么设计得这么重？</h1>
+<p>在普通回测框架：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>strategy<span style="color:#f92672">.</span>start()
+</span></span></code></pre></div><p>可能就够了。</p>
+<p>生产交易系统会出现：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>连接建立了吗？
+</span></span><span style="display:flex;"><span>instrument 加载了吗？
+</span></span><span style="display:flex;"><span>账户 ready 了吗？
+</span></span><span style="display:flex;"><span>reconciliation 完成了吗？
+</span></span><span style="display:flex;"><span>strategy running 吗？
+</span></span><span style="display:flex;"><span>stop 时未决 fill 怎么办？
+</span></span><span style="display:flex;"><span>断线后 component degraded 还是 faulted？
+</span></span></code></pre></div><p>所以 Nautilus 有正式 FSM：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>READY
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>STARTING
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>RUNNING
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>STOPPING
+</span></span><span style="display:flex;"><span>  ↓
+</span></span><span style="display:flex;"><span>STOPPED
+</span></span></code></pre></div><p>异常：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DEGRADED
+</span></span><span style="display:flex;"><span>FAULTED
+</span></span></code></pre></div><p>终态：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DISPOSED
+</span></span></code></pre></div><p>(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>这是 production trading framework 和 research library 的明显区别。</p>
+<hr>
+<h1 id="43-为什么-shutdown-不能简单-stop-一下就退出">43. 为什么 shutdown 不能简单 stop 一下就退出？</h1>
+<p>考虑：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy.on_stop()
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>cancel_all_orders()
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>cancel request sent
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>venue response comes 50ms later
+</span></span></code></pre></div><p>如果：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>stop strategy
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>立即 kill runtime
+</span></span></code></pre></div><p>则：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OrderCanceled
+</span></span></code></pre></div><p>永远处理不到。</p>
+<p>所以 LiveNode shutdown 会：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>stop trader
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>继续处理 residual events
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>disconnect
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>finalize
+</span></span></code></pre></div><p>官方 live lifecycle 明确包含 “stop trader and process residual events” 后再 finalize。(<a href="https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/concepts/live.md?utm_source=chatgpt.com" title="nautilus_trader/docs/concepts/live.md at develop · nautechsystems/nautilus_trader · GitHub">GitHub</a>)</p>
+<p>这是源码里看到“两阶段 stop”的原因。</p>
+<hr>
+<h1 id="44-crash-only--reconciliation-是成套设计">44. Crash-only + Reconciliation 是成套设计</h1>
+<p>Nautilus 的另一个重要原则：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>严重 invariant broken
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>panic
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>release abort
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>external supervisor restart
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>restore state
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>reconcile venue
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>resume
+</span></span></code></pre></div><p>而不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>catch Exception
+</span></span><span style="display:flex;"><span>log warning
+</span></span><span style="display:flex;"><span>继续交易
+</span></span></code></pre></div><p>为什么？</p>
+<p>交易系统最危险的不是：</p>
+<blockquote>
+<p>程序挂了。</p>
+</blockquote>
+<p>而是：</p>
+<blockquote>
+<p>程序还活着，但内部状态已经错了。</p>
+</blockquote>
+<p>因此官方明确：</p>
+<blockquote>
+<p>data integrity 优先于 availability。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+</blockquote>
+<p>这是理解整个框架“为什么这么严格”的根本。</p>
+<hr>
+<h1 id="45-repository-中各-crate-应该怎么分类">45. Repository 中各 crate 应该怎么分类</h1>
+<p>不要背平铺目录。按层记：</p>
+<h2 id="第一层基础--domain">第一层：基础 / Domain</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>core
+</span></span><span style="display:flex;"><span>model
+</span></span><span style="display:flex;"><span>common
+</span></span><span style="display:flex;"><span>serialization
+</span></span></code></pre></div><p>其中：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>core
+</span></span><span style="display:flex;"><span>→ low-level primitives
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>model
+</span></span><span style="display:flex;"><span>→ trading language
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>common
+</span></span><span style="display:flex;"><span>→ cache/msgbus/clock/actor/component/runtime utilities
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>serialization
+</span></span><span style="display:flex;"><span>→ schema / encoding
+</span></span></code></pre></div><hr>
+<h2 id="第二层trading-engines">第二层：Trading engines</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>data
+</span></span><span style="display:flex;"><span>execution
+</span></span><span style="display:flex;"><span>portfolio
+</span></span><span style="display:flex;"><span>risk
+</span></span><span style="display:flex;"><span>trading
+</span></span><span style="display:flex;"><span>indicators
+</span></span><span style="display:flex;"><span>analysis
+</span></span></code></pre></div><p>可以记成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>data       世界发生什么
+</span></span><span style="display:flex;"><span>strategy   我想做什么
+</span></span><span style="display:flex;"><span>risk       能不能做
+</span></span><span style="display:flex;"><span>execution  怎么送出去/发生了什么
+</span></span><span style="display:flex;"><span>portfolio  结果对资产意味着什么
+</span></span><span style="display:flex;"><span>analysis   最后表现如何
+</span></span></code></pre></div><hr>
+<h2 id="第三层infrastructure">第三层：Infrastructure</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>network
+</span></span><span style="display:flex;"><span>cryptography
+</span></span><span style="display:flex;"><span>infrastructure
+</span></span><span style="display:flex;"><span>persistence
+</span></span><span style="display:flex;"><span>event_store
+</span></span></code></pre></div><p>对应：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>transport
+</span></span><span style="display:flex;"><span>signing
+</span></span><span style="display:flex;"><span>Redis/Postgres
+</span></span><span style="display:flex;"><span>Parquet/DataFusion/catalog
+</span></span><span style="display:flex;"><span>state-affecting event history
+</span></span></code></pre></div><hr>
+<h2 id="第四层runtime">第四层：Runtime</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>system
+</span></span><span style="display:flex;"><span>backtest
+</span></span><span style="display:flex;"><span>live
+</span></span></code></pre></div><p>其中：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>system
+</span></span><span style="display:flex;"><span>→ shared kernel
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>backtest
+</span></span><span style="display:flex;"><span>→ simulated world
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>live
+</span></span><span style="display:flex;"><span>→ async real world
+</span></span></code></pre></div><hr>
+<h2 id="第五层adapters">第五层：Adapters</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>adapters/binance
+</span></span><span style="display:flex;"><span>adapters/bybit
+</span></span><span style="display:flex;"><span>adapters/okx
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><hr>
+<h2 id="第六层interface">第六层：Interface</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>pyo3
+</span></span><span style="display:flex;"><span>python/nautilus_trader
+</span></span><span style="display:flex;"><span>plugin
+</span></span><span style="display:flex;"><span>cli
+</span></span><span style="display:flex;"><span>testkit
+</span></span></code></pre></div><p>官方 architecture 当前也按基本相同方式分类这些 crates。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<hr>
+<h1 id="46-用-ddd-角度再理解一次">46. 用 DDD 角度再理解一次</h1>
+<p>如果从 DDD 看：</p>
+<h3 id="value-objects">Value Objects</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Price
+</span></span><span style="display:flex;"><span>Quantity
+</span></span><span style="display:flex;"><span>Money
+</span></span><span style="display:flex;"><span>InstrumentId
+</span></span><span style="display:flex;"><span>UnixNanos
+</span></span></code></pre></div><h3 id="entities--aggregates">Entities / Aggregates</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Order
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>Account
+</span></span><span style="display:flex;"><span>Instrument
+</span></span></code></pre></div><h3 id="domain-events">Domain Events</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OrderFilled
+</span></span><span style="display:flex;"><span>PositionOpened
+</span></span><span style="display:flex;"><span>AccountState
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><h3 id="application-services">Application Services</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataEngine
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span>Portfolio
+</span></span></code></pre></div><h3 id="infrastructure">Infrastructure</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Binance adapter
+</span></span><span style="display:flex;"><span>Redis
+</span></span><span style="display:flex;"><span>Postgres
+</span></span><span style="display:flex;"><span>Parquet catalog
+</span></span></code></pre></div><h3 id="applicationuser-behavior">Application/User behavior</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>Actor
+</span></span><span style="display:flex;"><span>ExecutionAlgorithm
+</span></span></code></pre></div><p>所以官方说它使用 DDD，并不是贴标签而已。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<hr>
+<h1 id="47-再从-cqrs--event-sourcing-看一次">47. 再从 CQRS / Event Sourcing 看一次</h1>
+<p>又可以画成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                  Commands
+</span></span><span style="display:flex;"><span>                     │
+</span></span><span style="display:flex;"><span>Strategy ────────────┼───────────┐
+</span></span><span style="display:flex;"><span>                     ▼           │
+</span></span><span style="display:flex;"><span>                  Engines        │
+</span></span><span style="display:flex;"><span>                     │           │
+</span></span><span style="display:flex;"><span>                   Events        │
+</span></span><span style="display:flex;"><span>                     ▼           │
+</span></span><span style="display:flex;"><span>        ┌────────────┴───────┐   │
+</span></span><span style="display:flex;"><span>        ▼                    ▼   │
+</span></span><span style="display:flex;"><span>      Cache               Portfolio
+</span></span><span style="display:flex;"><span>    Read model          Financial projection
+</span></span><span style="display:flex;"><span>        │                    │
+</span></span><span style="display:flex;"><span>        └─────────┬──────────┘
+</span></span><span style="display:flex;"><span>                  ▼
+</span></span><span style="display:flex;"><span>               Strategy
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Events/messages
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      └────────────&gt; Event Store
+</span></span></code></pre></div><p>这就是为什么它读起来会出现：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>command
+</span></span><span style="display:flex;"><span>event
+</span></span><span style="display:flex;"><span>projection
+</span></span><span style="display:flex;"><span>cache
+</span></span><span style="display:flex;"><span>replay
+</span></span><span style="display:flex;"><span>correlation
+</span></span><span style="display:flex;"><span>reconciliation
+</span></span></code></pre></div><p>等大量“后端分布式系统”术语。</p>
+<hr>
+<h1 id="48-backtest--sandbox--live-到底差在哪里">48. Backtest / Sandbox / Live 到底差在哪里</h1>
+<p>一个非常好的记忆表：</p>
+<table>
+	<thead>
+			<tr>
+					<th>层</th>
+					<th>Backtest</th>
+					<th>Sandbox</th>
+					<th>Live</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Strategy</td>
+					<td>相同</td>
+					<td>相同</td>
+					<td>相同</td>
+			</tr>
+			<tr>
+					<td>Trader</td>
+					<td>相同</td>
+					<td>相同</td>
+					<td>相同</td>
+			</tr>
+			<tr>
+					<td>Risk</td>
+					<td>相同</td>
+					<td>相同</td>
+					<td>相同</td>
+			</tr>
+			<tr>
+					<td>Execution core</td>
+					<td>相同</td>
+					<td>相同</td>
+					<td>相同</td>
+			</tr>
+			<tr>
+					<td>Portfolio</td>
+					<td>相同</td>
+					<td>相同</td>
+					<td>相同</td>
+			</tr>
+			<tr>
+					<td>Cache</td>
+					<td>相同</td>
+					<td>相同</td>
+					<td>相同</td>
+			</tr>
+			<tr>
+					<td>Kernel</td>
+					<td>相同</td>
+					<td>相同</td>
+					<td>相同</td>
+			</tr>
+			<tr>
+					<td>Clock</td>
+					<td>simulated</td>
+					<td>realtime</td>
+					<td>realtime</td>
+			</tr>
+			<tr>
+					<td>Market data</td>
+					<td>historical</td>
+					<td>live</td>
+					<td>live</td>
+			</tr>
+			<tr>
+					<td>Execution</td>
+					<td>simulated</td>
+					<td>simulated</td>
+					<td>real/paper venue</td>
+			</tr>
+			<tr>
+					<td>Venue boundary</td>
+					<td>SimulatedExchange</td>
+					<td>Sandbox adapter</td>
+					<td>Venue adapter</td>
+			</tr>
+	</tbody>
+</table>
+<p>官方环境定义就是：</p>
+<ul>
+<li>
+<p>Backtest = historical data + simulated execution；</p>
+</li>
+<li>
+<p>Sandbox = real-time data + simulated execution；</p>
+</li>
+<li>
+<p>Live = real-time data + live venue。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+</li>
+</ul>
+<hr>
+<h1 id="49-nautilus-最大的优点">49. Nautilus 最大的优点</h1>
+<h2 id="-research-to-live-parity-很强">① Research-to-live parity 很强</h2>
+<p>这是最核心优势。</p>
+<p>不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>pandas backtest.py
+</span></span><span style="display:flex;"><span>        ↓ rewrite
+</span></span><span style="display:flex;"><span>binance_live.py
+</span></span></code></pre></div><p>而是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>same Strategy
+</span></span><span style="display:flex;"><span>same Order
+</span></span><span style="display:flex;"><span>same Risk
+</span></span><span style="display:flex;"><span>same Execution state machine
+</span></span><span style="display:flex;"><span>same Portfolio
+</span></span><span style="display:flex;"><span>same Cache semantics
+</span></span></code></pre></div><p>只换 world boundary。</p>
+<hr>
+<h2 id="-domain-model-很完整">② Domain model 很完整</h2>
+<p>尤其适合：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>multi venue
+</span></span><span style="display:flex;"><span>multi asset
+</span></span><span style="display:flex;"><span>derivatives
+</span></span><span style="display:flex;"><span>market making
+</span></span><span style="display:flex;"><span>order book
+</span></span><span style="display:flex;"><span>execution algo
+</span></span><span style="display:flex;"><span>portfolio-aware strategies
+</span></span></code></pre></div><p>而不是只处理：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OHLCV dataframe
+</span></span></code></pre></div><hr>
+<h2 id="-对订单生命周期建模非常认真">③ 对订单生命周期建模非常认真</h2>
+<p>包括：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>submitted
+</span></span><span style="display:flex;"><span>accepted
+</span></span><span style="display:flex;"><span>rejected
+</span></span><span style="display:flex;"><span>partially filled
+</span></span><span style="display:flex;"><span>filled
+</span></span><span style="display:flex;"><span>canceled
+</span></span><span style="display:flex;"><span>expired
+</span></span></code></pre></div><p>以及：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>external orders
+</span></span><span style="display:flex;"><span>reconciliation
+</span></span><span style="display:flex;"><span>execution reports
+</span></span></code></pre></div><p>这对于生产系统价值远高于单纯回测速度。</p>
+<hr>
+<h2 id="-deterministic-core-很适合-debuggingreplay">④ Deterministic core 很适合 debugging/replay</h2>
+<p>固定：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>event ordering
+</span></span></code></pre></div><p>之后很多问题可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>replay
+</span></span><span style="display:flex;"><span>trace
+</span></span><span style="display:flex;"><span>reproduce
+</span></span></code></pre></div><hr>
+<h2 id="-rust-core--python-authoring-是不错的组合">⑤ Rust core + Python authoring 是不错的组合</h2>
+<p>高频系统工作：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>parsing
+</span></span><span style="display:flex;"><span>routing
+</span></span><span style="display:flex;"><span>cache
+</span></span><span style="display:flex;"><span>risk
+</span></span><span style="display:flex;"><span>execution
+</span></span><span style="display:flex;"><span>matching
+</span></span></code></pre></div><p>放 Rust。</p>
+<p>策略开发和 analysis 可以保留 Python。</p>
+<p>官方 v2 PyO3 正是定位为 Python user-components 跑在 Rust core 上。(<a href="https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/concepts/rust.md?utm_source=chatgpt.com" title="nautilus_trader/docs/concepts/rust.md at develop · nautechsystems/nautilus_trader · GitHub">GitHub</a>)</p>
+<hr>
+<h2 id="-ports--adapters-做得比较彻底">⑥ Ports &amp; Adapters 做得比较彻底</h2>
+<p>Adapter 不渗透 Strategy。</p>
+<p>这对多交易所交易非常重要。</p>
+<hr>
+<h2 id="-生产恢复能力比普通框架强很多">⑦ 生产恢复能力比普通框架强很多</h2>
+<p>有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>cache persistence
+</span></span><span style="display:flex;"><span>event store
+</span></span><span style="display:flex;"><span>reconciliation
+</span></span><span style="display:flex;"><span>external order recovery
+</span></span><span style="display:flex;"><span>crash-only philosophy
+</span></span></code></pre></div><p>这是 production-grade 框架和 backtest library 最大的分水岭之一。</p>
+<hr>
+<h1 id="50-nautilus-最大的缺点--代价">50. Nautilus 最大的缺点 / 代价</h1>
+<h2 id="-学习曲线非常陡">① 学习曲线非常陡</h2>
+<p>你需要同时懂：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Rust
+</span></span><span style="display:flex;"><span>Python/PyO3
+</span></span><span style="display:flex;"><span>DDD
+</span></span><span style="display:flex;"><span>event-driven
+</span></span><span style="display:flex;"><span>actor-like model
+</span></span><span style="display:flex;"><span>CQRS
+</span></span><span style="display:flex;"><span>event sourcing
+</span></span><span style="display:flex;"><span>exchange microstructure
+</span></span><span style="display:flex;"><span>async
+</span></span><span style="display:flex;"><span>message bus
+</span></span><span style="display:flex;"><span>execution state machine
+</span></span></code></pre></div><p>所以绝不能按目录硬啃。</p>
+<hr>
+<h2 id="-控制流不是显式函数调用树">② 控制流不是显式函数调用树</h2>
+<p>很多地方：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>send(<span style="color:#f92672">..</span>.)
+</span></span></code></pre></div><p>然后：</p>
+<blockquote>
+<p>谁处理？</p>
+</blockquote>
+<p>必须查：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>endpoint registration
+</span></span><span style="display:flex;"><span>topic
+</span></span><span style="display:flex;"><span>handler
+</span></span><span style="display:flex;"><span>MessagingSwitchboard
+</span></span></code></pre></div><p>源码跳转不如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>risk.execute()
+</span></span><span style="display:flex;"><span>exec.execute()
+</span></span></code></pre></div><p>直观。</p>
+<p>这是 event-driven architecture 的天然代价。</p>
+<hr>
+<h2 id="-rcrefcell--synchronous-callbacks-有-reentrancy-复杂度">③ <code>Rc&lt;RefCell&gt;</code> + synchronous callbacks 有 reentrancy 复杂度</h2>
+<p>好处是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>fast
+</span></span><span style="display:flex;"><span>lock-free core
+</span></span><span style="display:flex;"><span>simple ordering
+</span></span></code></pre></div><p>代价是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>borrow lifetime
+</span></span><span style="display:flex;"><span>reentrant callback
+</span></span><span style="display:flex;"><span>deferred execution
+</span></span><span style="display:flex;"><span>UnsafeCell contracts
+</span></span></code></pre></div><p>读 runtime core 会比较难。</p>
+<hr>
+<h2 id="-单线程核心限制-cpu-scaling">④ 单线程核心限制 CPU scaling</h2>
+<p>如果 Strategy 有非常重计算：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>100ms model inference
+</span></span></code></pre></div><p>会阻塞整个 core。</p>
+<p>不能简单：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>开 16 个 Strategy thread
+</span></span></code></pre></div><p>官方目前也明确建议一个进程一个 node；需要并行隔离则多进程。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<hr>
+<h2 id="-live-channel-的-backlog-风险">⑤ live channel 的 backlog 风险</h2>
+<p>unbounded channel 可以降低 producer blocking，但 sustained overload 会积压。</p>
+<p>因此生产需要关注：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>queue depth
+</span></span><span style="display:flex;"><span>event staleness
+</span></span><span style="display:flex;"><span>dispatch utilization
+</span></span></code></pre></div><p>而不是只看 CPU。</p>
+<hr>
+<h2 id="-event-driven-backtest-不一定适合所有研究">⑥ Event-driven backtest 不一定适合所有研究</h2>
+<p>如果只是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>10000 个股票
+</span></span><span style="display:flex;"><span>20 年 daily bars
+</span></span><span style="display:flex;"><span>100000 个参数组合
+</span></span></code></pre></div><p>那么 numpy/polars/vectorized backtester 可能明显更简单。</p>
+<p>Nautilus 的优势出现在：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>path dependence
+</span></span><span style="display:flex;"><span>orders
+</span></span><span style="display:flex;"><span>fills
+</span></span><span style="display:flex;"><span>microstructure
+</span></span><span style="display:flex;"><span>portfolio
+</span></span><span style="display:flex;"><span>execution
+</span></span><span style="display:flex;"><span>live parity
+</span></span></code></pre></div><p>这些东西重要时。</p>
+<hr>
+<h2 id="-adapter-normalization-永远不能完全消除-venue-差异">⑦ Adapter normalization 永远不能完全消除 venue 差异</h2>
+<p>统一：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Order
+</span></span><span style="display:flex;"><span>Instrument
+</span></span><span style="display:flex;"><span>ExecutionEvent
+</span></span></code></pre></div><p>很舒服。</p>
+<p>但交易所永远有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>特殊 trigger
+</span></span><span style="display:flex;"><span>特殊 TIF
+</span></span><span style="display:flex;"><span>特殊 position mode
+</span></span><span style="display:flex;"><span>特殊 margin mode
+</span></span><span style="display:flex;"><span>特殊 order flags
+</span></span><span style="display:flex;"><span>特殊 websocket semantics
+</span></span></code></pre></div><p>所以 adapter 越完整，内部复杂度越高。</p>
+<p>这属于 abstraction 的必然泄漏。</p>
+<hr>
+<h2 id="-当前-v2-仍在快速演进">⑧ 当前 v2 仍在快速演进</h2>
+<p>nightly 文档明确提醒 unreleased nightly API 可以随时变化；Rust API 也仍 active development。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+<p>因此你正式开始源码学习时，我强烈建议：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git checkout &lt;固定 commit&gt;
+</span></span></code></pre></div><p>然后你的所有笔记都标：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>基于 commit: xxxxxxx
+</span></span></code></pre></div><p>否则半年后路径和类型很容易变掉。</p>
+<hr>
+<h1 id="51-一个特别需要注意的当前仓库陷阱v1-与-v2">51. 一个特别需要注意的当前仓库陷阱：v1 与 v2</h1>
+<p>现在你 grep <code>Strategy</code> 很可能同时搜到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>nautilus_trader/trading/strategy.pyx
+</span></span></code></pre></div><p>和：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/trading/...
+</span></span></code></pre></div><p>这两套不是同一个实现。</p>
+<p>建议先形成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                Repository
+</span></span><span style="display:flex;"><span>                    │
+</span></span><span style="display:flex;"><span>        ┌───────────┴───────────┐
+</span></span><span style="display:flex;"><span>        │                       │
+</span></span><span style="display:flex;"><span>     legacy v1                 v2
+</span></span><span style="display:flex;"><span>        │                       │
+</span></span><span style="display:flex;"><span>nautilus_trader/*.pyx       crates/*
+</span></span><span style="display:flex;"><span>                                │
+</span></span><span style="display:flex;"><span>                          ┌─────┴──────┐
+</span></span><span style="display:flex;"><span>                          │            │
+</span></span><span style="display:flex;"><span>                        Rust         PyO3
+</span></span><span style="display:flex;"><span>                                      │
+</span></span><span style="display:flex;"><span>                             python/nautilus_trader
+</span></span></code></pre></div><p>如果你的目标是<strong>理解 Nautilus 未来架构</strong>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>优先 v2
+</span></span></code></pre></div><p>如果你的目标是：</p>
+<blockquote>
+<p>为什么某个现有 Python feature 跟 Rust v2 不一样？</p>
+</blockquote>
+<p>这时才回头比较 v1。</p>
+<p>官方当前 capability matrix 也明确指出，部分 v1 feature 目前仍比纯 v2 Rust 完整。(<a href="https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/concepts/rust.md?utm_source=chatgpt.com" title="nautilus_trader/docs/concepts/rust.md at develop · nautechsystems/nautilus_trader · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="52-我建议你的源码阅读顺序">52. 我建议你的源码阅读顺序</h1>
+<p>这一段最适合后面真正执行。</p>
+<h2 id="第一阶段只建立-domain-vocabulary">第一阶段：只建立 Domain Vocabulary</h2>
+<p>先看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/core/
+</span></span><span style="display:flex;"><span>crates/model/
+</span></span></code></pre></div><p>重点不是实现细节，而是知道：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Price
+</span></span><span style="display:flex;"><span>Quantity
+</span></span><span style="display:flex;"><span>InstrumentId
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>QuoteTick
+</span></span><span style="display:flex;"><span>TradeTick
+</span></span><span style="display:flex;"><span>Bar
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Instrument
+</span></span><span style="display:flex;"><span>Order
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>Account
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>OrderEvent
+</span></span><span style="display:flex;"><span>PositionEvent
+</span></span><span style="display:flex;"><span>AccountState
+</span></span></code></pre></div><h3 id="达标标准">达标标准</h3>
+<p>你能回答：</p>
+<blockquote>
+<p>一个 Binance raw fill 最终在 Nautilus 内部会变成什么对象？</p>
+</blockquote>
+<p>就够了。</p>
+<hr>
+<h1 id="53-第二阶段读-kernel建立-dependency-graph">53. 第二阶段：读 Kernel，建立 dependency graph</h1>
+<p>打开：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/system/src/kernel.rs
+</span></span></code></pre></div><p>只追：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>NautilusKernel
+</span></span><span style="display:flex;"><span>new/build
+</span></span><span style="display:flex;"><span>start
+</span></span><span style="display:flex;"><span>stop
+</span></span><span style="display:flex;"><span>reset
+</span></span><span style="display:flex;"><span>dispose
+</span></span></code></pre></div><p>以及它创建：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>Portfolio
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span>DataEngine
+</span></span><span style="display:flex;"><span>OrderEmulator
+</span></span><span style="display:flex;"><span>Trader
+</span></span><span style="display:flex;"><span>MessageBus
+</span></span><span style="display:flex;"><span>Clock
+</span></span></code></pre></div><h3 id="达标标准-1">达标标准</h3>
+<p>你可以不用看代码画出来：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>谁持有谁
+</span></span><span style="display:flex;"><span>谁依赖谁
+</span></span><span style="display:flex;"><span>谁负责生命周期
+</span></span></code></pre></div><hr>
+<h1 id="54-第三阶段读-runtime-primitives">54. 第三阶段：读 runtime primitives</h1>
+<p>依次：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/common/src/msgbus/
+</span></span><span style="display:flex;"><span>crates/common/src/cache/
+</span></span><span style="display:flex;"><span>crates/common/src/clock.rs
+</span></span><span style="display:flex;"><span>crates/common/src/component.rs
+</span></span><span style="display:flex;"><span>crates/common/src/actor/
+</span></span></code></pre></div><p>这一阶段重点理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>MessageBus
+</span></span><span style="display:flex;"><span>Clock
+</span></span><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>Actor
+</span></span><span style="display:flex;"><span>Component
+</span></span><span style="display:flex;"><span>FSM
+</span></span><span style="display:flex;"><span>registry
+</span></span></code></pre></div><p>不要陷进 serialization 和所有 utility。</p>
+<hr>
+<h1 id="55-第四阶段只追一条-quotetick">55. 第四阶段：只追一条 QuoteTick</h1>
+<p>从一个具体类型开始：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>QuoteTick
+</span></span></code></pre></div><p>路线：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Adapter
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>DataClient
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>DataEvent
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>DataEngine::process_data
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>handle_quote
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>MessageBus
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>DataActor/Strategy on_quote
+</span></span></code></pre></div><p>可以直接参考：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/data/src/engine/
+</span></span><span style="display:flex;"><span>crates/common/src/msgbus/
+</span></span><span style="display:flex;"><span>crates/common/src/actor/
+</span></span></code></pre></div><h3 id="这一阶段千万不要同时研究">这一阶段千万不要同时研究</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>bars
+</span></span><span style="display:flex;"><span>order books
+</span></span><span style="display:flex;"><span>custom data
+</span></span><span style="display:flex;"><span>option chain
+</span></span><span style="display:flex;"><span>synthetics
+</span></span></code></pre></div><p>先只搞懂 QuoteTick。</p>
+<hr>
+<h1 id="56-第五阶段只追一个-marketorder">56. 第五阶段：只追一个 MarketOrder</h1>
+<p>路线：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy::submit_order
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OrderInitialized
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>ExecutionClient
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Venue
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OrderAccepted
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OrderFilled
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>ExecutionEngine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Cache
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Portfolio
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Strategy callback
+</span></span></code></pre></div><p>主要读：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/trading/
+</span></span><span style="display:flex;"><span>crates/risk/
+</span></span><span style="display:flex;"><span>crates/execution/
+</span></span><span style="display:flex;"><span>crates/portfolio/
+</span></span></code></pre></div><p>这一条追通，Nautilus 大概已经理解 60%。</p>
+<hr>
+<h1 id="57-第六阶段strategytrader">57. 第六阶段：Strategy/Trader</h1>
+<p>然后再系统读：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/system/src/trader.rs
+</span></span><span style="display:flex;"><span>crates/common/src/actor/
+</span></span><span style="display:flex;"><span>crates/trading/
+</span></span></code></pre></div><p>理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataActor
+</span></span><span style="display:flex;"><span>StrategyCore
+</span></span><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>OrderFactory
+</span></span><span style="display:flex;"><span>OrderManager
+</span></span><span style="display:flex;"><span>component lifecycle
+</span></span><span style="display:flex;"><span>clock registration
+</span></span><span style="display:flex;"><span>subscriptions
+</span></span></code></pre></div><p>这时你再看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>nautilus_strategy<span style="color:#f92672">!</span>
+</span></span></code></pre></div><p>会容易很多。</p>
+<hr>
+<h1 id="58-第七阶段backtest">58. 第七阶段：Backtest</h1>
+<p>建议顺序：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BacktestEngine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>SimulatedExchange
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>ExecutionClient
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>MatchingEngine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>BacktestNode
+</span></span></code></pre></div><p>目标不是研究所有 fill model。</p>
+<p>而是回答：</p>
+<blockquote>
+<p>Historical data 怎样被转换成和 live data 相同的 internal flow？</p>
+</blockquote>
+<p>以及：</p>
+<blockquote>
+<p>Simulated fill 怎样重新进入正常 ExecutionEngine？</p>
+</blockquote>
+<hr>
+<h1 id="59-第八阶段live-runtime">59. 第八阶段：Live runtime</h1>
+<p>再读：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/live/
+</span></span></code></pre></div><p>重点：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>LiveNode
+</span></span><span style="display:flex;"><span>AsyncRunner
+</span></span><span style="display:flex;"><span>MPSC
+</span></span><span style="display:flex;"><span>client connect
+</span></span><span style="display:flex;"><span>startup
+</span></span><span style="display:flex;"><span>reconciliation
+</span></span><span style="display:flex;"><span>shutdown
+</span></span></code></pre></div><p>特别关注边界：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Tokio async
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>channel
+</span></span><span style="display:flex;"><span>     ↓
+</span></span><span style="display:flex;"><span>synchronous core
+</span></span></code></pre></div><hr>
+<h1 id="60-第九阶段选一个-adapter-深挖">60. 第九阶段：选一个 Adapter 深挖</h1>
+<p>我建议：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/adapters/binance/
+</span></span></code></pre></div><p>分别追：</p>
+<h3 id="data">Data</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WebSocket message
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>parser
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>QuoteTick
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>DataClient
+</span></span></code></pre></div><h3 id="execution">Execution</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>SubmitOrder
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>BinanceExecutionClient
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>REST/WS request
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Binance response
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OrderAccepted / Filled
+</span></span></code></pre></div><p>这一阶段你会真正理解：</p>
+<blockquote>
+<p>Ports &amp; Adapters 到底有什么意义。</p>
+</blockquote>
+<hr>
+<h1 id="61-第十阶段最后读-pyo3">61. 第十阶段：最后读 PyO3</h1>
+<p>最后才研究：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>crates/pyo3/
+</span></span><span style="display:flex;"><span>python/nautilus_trader/
+</span></span></code></pre></div><p>回答：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Python Strategy
+</span></span><span style="display:flex;"><span>如何注册进 Rust Trader？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Python on_quote()
+</span></span><span style="display:flex;"><span>如何被 Rust DataActor dispatch？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Rust QuoteTick
+</span></span><span style="display:flex;"><span>如何变 Python QuoteTick？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Python submit_order()
+</span></span><span style="display:flex;"><span>如何重新回到 Rust engine？
+</span></span></code></pre></div><p>这样 PyO3 不会成为干扰。</p>
+<hr>
+<h1 id="62-建议你调试源码时设置的断点链">62. 建议你调试源码时设置的断点链</h1>
+<p>如果你用 Rust debugger，可以把断点设计成两组。</p>
+<h3 id="quote-链">Quote 链</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Adapter DataClient receive
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>DataEngine::process_data
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>handle_quote
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Cache::add_quote
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>MessageBus publish
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>DataActor::on_quote
+</span></span></code></pre></div><h3 id="order-链">Order 链</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy submit_order
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>RiskEngine execute
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>ExecutionEngine execute
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>ExecutionClient submit
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>ExecutionEngine process event
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Cache order update
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Portfolio update
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Strategy on_order_*
+</span></span></code></pre></div><p>这会比从 <code>main()</code> 单步执行有效几个数量级。</p>
+<hr>
+<h1 id="63-推荐你每读一个模块都回答这-6-个问题">63. 推荐你每读一个模块都回答这 6 个问题</h1>
+<p>以后我也可以按这个模板跟你逐模块拆。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>1. 它拥有什么 state？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2. 谁创建它？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>3. 谁调用它？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>4. 它向谁发送 command/event？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>5. 它读写 Cache/Portfolio 的什么内容？
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>6. Backtest 和 Live 中它有没有变化？
+</span></span></code></pre></div><p>比如 RiskEngine：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>1 state
+</span></span><span style="display:flex;"><span>trading state / throttlers / config
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2 creator
+</span></span><span style="display:flex;"><span>NautilusKernel
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>3 caller
+</span></span><span style="display:flex;"><span>MessageBus / execution path
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>4 output
+</span></span><span style="display:flex;"><span>ExecutionEngine / OrderDenied etc.
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>5 reads
+</span></span><span style="display:flex;"><span>Cache + Portfolio
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>6 backtest/live
+</span></span><span style="display:flex;"><span>核心逻辑共用
+</span></span></code></pre></div><p>这样不会迷失。</p>
+<hr>
+<h1 id="64-如果进一步压缩成-4-条主线">64. 如果进一步压缩成 4 条主线</h1>
+<p>整个 Nautilus 其实只要一直抓住这四条：</p>
+<h2 id="数据线">数据线</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Venue
+</span></span><span style="display:flex;"><span>→ Adapter
+</span></span><span style="display:flex;"><span>→ DataEngine
+</span></span><span style="display:flex;"><span>→ Cache
+</span></span><span style="display:flex;"><span>→ Strategy
+</span></span></code></pre></div><h2 id="决策订单线">决策/订单线</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>→ Risk
+</span></span><span style="display:flex;"><span>→ Execution
+</span></span><span style="display:flex;"><span>→ Adapter
+</span></span><span style="display:flex;"><span>→ Venue
+</span></span></code></pre></div><h2 id="状态反馈线">状态反馈线</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Venue
+</span></span><span style="display:flex;"><span>→ ExecutionEvent
+</span></span><span style="display:flex;"><span>→ ExecutionEngine
+</span></span><span style="display:flex;"><span>→ Cache
+</span></span><span style="display:flex;"><span>→ Portfolio
+</span></span><span style="display:flex;"><span>→ Strategy
+</span></span></code></pre></div><h2 id="生命周期线">生命周期线</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Node
+</span></span><span style="display:flex;"><span>→ Kernel
+</span></span><span style="display:flex;"><span>→ Engines
+</span></span><span style="display:flex;"><span>→ Trader
+</span></span><span style="display:flex;"><span>→ Strategy
+</span></span></code></pre></div><p>你碰到任何源码，先问：</p>
+<blockquote>
+<p>它属于哪一条线？</p>
+</blockquote>
+<p>大部分文件马上就有位置了。</p>
+<hr>
+<h1 id="65-最终从架构上评价-nautilustrader">65. 最终从架构上评价 NautilusTrader</h1>
+<p>如果让我给它一个最准确的技术定位，我不会称它：</p>
+<blockquote>
+<p>Python 量化回测框架。</p>
+</blockquote>
+<p>而会称它：</p>
+<blockquote>
+<p><strong>一个以事件驱动、统一领域模型和确定性状态机为核心，用 Rust 实现的交易系统 runtime；backtesting 和 live trading 是这个 runtime 的两种 environment。</strong></p>
+</blockquote>
+<p>它真正试图解决的问题不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>如何最快计算 MA crossover？
+</span></span></code></pre></div><p>而是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>一个策略从历史模拟到真实交易，
+</span></span><span style="display:flex;"><span>如何尽量保持相同的：
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>时间语义
+</span></span><span style="display:flex;"><span>数据语义
+</span></span><span style="display:flex;"><span>订单语义
+</span></span><span style="display:flex;"><span>风险语义
+</span></span><span style="display:flex;"><span>状态语义
+</span></span><span style="display:flex;"><span>执行语义
+</span></span><span style="display:flex;"><span>生命周期语义
+</span></span></code></pre></div><p>这也正是为什么它显得比 Backtrader、vectorbt 一类框架复杂得多。</p>
+<p>复杂度不是完全偶然的。</p>
+<p>大量复杂度来自它选择解决了后者根本没有解决的问题：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>真实订单状态机
+</span></span><span style="display:flex;"><span>多 venue
+</span></span><span style="display:flex;"><span>异步网络
+</span></span><span style="display:flex;"><span>reconciliation
+</span></span><span style="display:flex;"><span>恢复
+</span></span><span style="display:flex;"><span>event sourcing
+</span></span><span style="display:flex;"><span>execution uncertainty
+</span></span><span style="display:flex;"><span>portfolio accounting
+</span></span><span style="display:flex;"><span>adapter semantics
+</span></span><span style="display:flex;"><span>production lifecycle
+</span></span></code></pre></div><hr>
+<h2 id="你后面学习时我建议把这张图放在旁边">你后面学习时，我建议把这张图放在旁边</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                       USER COMPONENTS
+</span></span><span style="display:flex;"><span>                  ┌──────────────────────┐
+</span></span><span style="display:flex;"><span>                  │ Actor / Strategy     │
+</span></span><span style="display:flex;"><span>                  │ ExecutionAlgorithm   │
+</span></span><span style="display:flex;"><span>                  └──────────┬───────────┘
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                           Trader
+</span></span><span style="display:flex;"><span>                             │
+</span></span><span style="display:flex;"><span>                        MessageBus
+</span></span><span style="display:flex;"><span>            ┌────────────────┼────────────────┐
+</span></span><span style="display:flex;"><span>            │                │                │
+</span></span><span style="display:flex;"><span>       DataEngine        RiskEngine      ExecutionEngine
+</span></span><span style="display:flex;"><span>            │                │                │
+</span></span><span style="display:flex;"><span>            └───────┬────────┴───────┬────────┘
+</span></span><span style="display:flex;"><span>                    │                │
+</span></span><span style="display:flex;"><span>                  Cache          Portfolio
+</span></span><span style="display:flex;"><span>                    │                │
+</span></span><span style="display:flex;"><span>                    └──────┬─────────┘
+</span></span><span style="display:flex;"><span>                           │
+</span></span><span style="display:flex;"><span>                    NautilusKernel
+</span></span><span style="display:flex;"><span>                           │
+</span></span><span style="display:flex;"><span>              ┌────────────┴─────────────┐
+</span></span><span style="display:flex;"><span>              │                          │
+</span></span><span style="display:flex;"><span>       Backtest Runtime              Live Runtime
+</span></span><span style="display:flex;"><span>              │                          │
+</span></span><span style="display:flex;"><span>      SimulatedExchange             AsyncRunner
+</span></span><span style="display:flex;"><span>              │                          │
+</span></span><span style="display:flex;"><span>       MatchingEngine             MPSC / Tokio
+</span></span><span style="display:flex;"><span>              │                          │
+</span></span><span style="display:flex;"><span>              └───────────┬──────────────┘
+</span></span><span style="display:flex;"><span>                          │
+</span></span><span style="display:flex;"><span>                    Client Ports
+</span></span><span style="display:flex;"><span>                          │
+</span></span><span style="display:flex;"><span>              ┌───────────┴────────────┐
+</span></span><span style="display:flex;"><span>              │                        │
+</span></span><span style="display:flex;"><span>        DataClient              ExecutionClient
+</span></span><span style="display:flex;"><span>              │                        │
+</span></span><span style="display:flex;"><span>              └───────────┬────────────┘
+</span></span><span style="display:flex;"><span>                          │
+</span></span><span style="display:flex;"><span>                       Adapters
+</span></span><span style="display:flex;"><span>                          │
+</span></span><span style="display:flex;"><span>                  External venues
+</span></span></code></pre></div><p><strong>真正应该形成的依赖方向是：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Venue-specific world
+</span></span><span style="display:flex;"><span>        ↓ normalize
+</span></span><span style="display:flex;"><span>      Model
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>      Engines
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span> State + Events
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>     Strategy
+</span></span></code></pre></div><p>而不是让：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>了解 Binance WebSocket JSON
+</span></span></code></pre></div><p>这就是 NautilusTrader 架构的灵魂。</p>
+<p>我建议下一步直接进入 <strong><code>crates/system/src/kernel.rs</code> 源码精读</strong>。最有价值的做法不是继续泛讲模块，而是从 <code>NautilusKernel::new/build/start</code> 开始，按实际代码逐段画出对象创建顺序、<code>Rc&lt;RefCell&gt;</code> 所有权图、MessageBus endpoint 注册，以及最终 Quote/Order 两条调用链；这样可以从这篇“框架地图”进入真正的源码级理解。(<a href="https://nautilustrader.io/docs/nightly/concepts/architecture/" title="Architecture | NautilusTrader">NautilusTrader</a>)</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>金融量化 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        
+  
+  <section class="card">
+    <div class="section-header">
+      <h1>金融量化</h1>
+      <span class="meta">共 11 篇笔记</span>
+    </div>
+
+    
+      <ul class="note-list">
+        <li class="note-item">
+            <div>
+              <span class="badge">量化项目评测</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/%E9%87%8F%E5%8C%96%E6%8A%95%E8%B5%84-%E7%83%AD%E5%BA%A6%E9%A1%B9%E7%9B%AE/">量化投资 热度项目</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">量化项目评测/trading engine</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/wondertrader/">wondertrader</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">量化项目评测/trading engine</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/vn.py/">vn.py</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">量化项目评测/trading engine</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/qlib/">QLib</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">量化项目评测/trading engine</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/nautilustrader/">NautilusTrader</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">量化项目评测/trading engine</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/lean/">LEAN</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">策略集合</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/github-%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/">github 策略集合</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">每周市场分析</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC03%E5%91%A8-2026.08.23/">8 月 第03周 [2026.08.23]</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">每周市场分析</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC02%E5%91%A8-2026.08.15/">8 月 第02周 [2026.08.15]</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">每周市场分析</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC01%E5%91%A8-2026.08.08/">8 月 第01周 [2026.08.08]</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        <li class="note-item">
+            <div>
+              <span class="badge">架构设计</span>
+              <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">架构设计</a>
+            </div>
+            <span class="meta">2026-11-29</span>
+          </li>
+        
+      </ul>
+    
+  </section>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

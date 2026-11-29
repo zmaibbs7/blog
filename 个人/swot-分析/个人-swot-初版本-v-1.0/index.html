@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>个人 SWOT 初版本 v 1.0 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>个人 SWOT 初版本 v 1.0</h1>
+    <div class="content"><p>相对完整的个人 SWOT 。</p>
+<p>先给一句总判断：你不是“能力不够型”，而更像是 <strong>能力上限较高，但长期结果高度取决于风险约束和自我管理系统是否稳定</strong> 的类型。你最大的优势是学习、迁移、解决陌生问题和失败后重启；你最大的风险不是懒惰，而是 <strong>顺风期的贪心 + 自由环境下的约束不足</strong>。</p>
+<h2 id="一你的个人-swot">一、你的个人 SWOT</h2>
+<table>
+	<thead>
+			<tr>
+					<th>SWOT</th>
+					<th>核心内容</th>
+					<th style="text-align: right">重要度</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>S1 学习与迁移能力</strong></td>
+					<td>能快速进入新技术、新行业，从量化、教育、可视化到机器人都能完成迁移</td>
+					<td style="text-align: right">★★★★★</td>
+			</tr>
+			<tr>
+					<td><strong>S2 复杂问题 / 0→1 能力</strong></td>
+					<td>别人没做过、没方案的问题，你反而容易发挥</td>
+					<td style="text-align: right">★★★★★</td>
+			</tr>
+			<tr>
+					<td><strong>S3 体系化、全局思维</strong></td>
+					<td>喜欢先理解整个系统，再抓关键矛盾和核心路径</td>
+					<td style="text-align: right">★★★★☆</td>
+			</tr>
+			<tr>
+					<td><strong>S4 心理恢复力</strong></td>
+					<td>失败后较少长期内耗，能够重新开始</td>
+					<td style="text-align: right">★★★★★</td>
+			</tr>
+			<tr>
+					<td><strong>S5 有压力环境下执行力强</strong></td>
+					<td>工作、责任、竞争、证明自己的场景会显著激活你</td>
+					<td style="text-align: right">★★★★☆</td>
+			</tr>
+			<tr>
+					<td><strong>S6 模仿优秀范式能力</strong></td>
+					<td>不执着自己发明，更愿意找高手、最佳实践后快速吸收</td>
+					<td style="text-align: right">★★★★☆</td>
+			</tr>
+			<tr>
+					<td><strong>S7 已开始形成风险意识</strong></td>
+					<td>过去高杠杆爆仓后的经验，已经转化为明确风控认知</td>
+					<td style="text-align: right">★★★★☆</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="weaknesses">Weaknesses</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Weakness</th>
+					<th>本质</th>
+					<th style="text-align: right">重要度</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>W1 贪心 / 顺风期风险失控</strong></td>
+					<td>连续成功后容易产生“已经掌握规律”的感觉，降低风险警惕</td>
+					<td style="text-align: right">★★★★★</td>
+			</tr>
+			<tr>
+					<td><strong>W2 自主纪律性偏弱</strong></td>
+					<td>缺乏外部 deadline、责任和反馈时，执行效率明显下降</td>
+					<td style="text-align: right">★★★★★</td>
+			</tr>
+			<tr>
+					<td><strong>W3 延迟满足能力不稳定</strong></td>
+					<td>短视频、小说、性刺激等即时奖励容易竞争掉长期任务</td>
+					<td style="text-align: right">★★★★☆</td>
+			</tr>
+			<tr>
+					<td><strong>W4 耐心和细节不足</strong></td>
+					<td>推进速度快，但容易跳过验证、细节和最后10%的精细化</td>
+					<td style="text-align: right">★★★★☆</td>
+			</tr>
+			<tr>
+					<td><strong>W5 容易目标过大、过远</strong></td>
+					<td>擅长终局思维，但容易把未来阶段的问题提前搬到今天</td>
+					<td style="text-align: right">★★★☆☆</td>
+			</tr>
+			<tr>
+					<td><strong>W6 1→100能力弱于0→1</strong></td>
+					<td>新项目、新领域容易兴奋；重复优化、长期维护相对困难</td>
+					<td style="text-align: right">★★★★☆</td>
+			</tr>
+			<tr>
+					<td><strong>W7 过度依赖自己的认知判断</strong></td>
+					<td>即便知道风险存在，在强烈机会面前仍可能寻找理由扩大风险</td>
+					<td style="text-align: right">★★★★☆</td>
+			</tr>
+	</tbody>
+</table>
+<p>这里我特别强调 <strong>W7</strong>。</p>
+<p>你刚才说：</p>
+<blockquote>
+<p>如果一个机会80%概率赚钱，可以把风险投资那50%全部投入进去，只要程序做好风控。</p>
+</blockquote>
+<p>这说明你的风险观念已经进步很多，但过去的心理结构并没有完全消失。</p>
+<p>因为：</p>
+<blockquote>
+<p><strong>“我非常看好” + “80%概率”本身就是主观判断。</strong></p>
+</blockquote>
+<p>真正危险的时候，恰恰通常是你觉得概率已经非常高的时候。</p>
+<p>所以程序风控很好，但还要有一层：</p>
+<blockquote>
+<p><strong>程序不能由当时兴奋状态下的你随意修改。</strong></p>
+</blockquote>
+<p>这是非常关键的。</p>
+<hr>
+<h1 id="二opportunities你未来10年的真正机会">二、Opportunities：你未来10年的真正机会</h1>
+<h3 id="o1编程--投资形成复合壁垒">O1：编程 × 投资形成复合壁垒</h3>
+<p>这是我认为与你匹配度最高的主线。</p>
+<p>不是：</p>
+<blockquote>
+<p>程序员 + 业余炒股。</p>
+</blockquote>
+<p>而是逐渐形成：</p>
+<blockquote>
+<p><strong>技术能力 + 数据能力 + 交易系统 + 投资研究 + 风险管理</strong></p>
+</blockquote>
+<p>这种交叉能力。</p>
+<p>你的个人经历让你天然比单纯程序员更懂市场，也比普通投资者更容易把交易理念系统化、自动化。</p>
+<hr>
+<h3 id="o2ai正在放大你的学习型优势">O2：AI正在放大你的学习型优势</h3>
+<p>你的优势恰恰是：</p>
+<blockquote>
+<p>搜索、学习、模仿、整合、快速进入新领域。</p>
+</blockquote>
+<p>AI 会把这种能力继续放大。</p>
+<p>过去一个陌生技术你可能需要两个月进入，现在可能两周。</p>
+<p>对于你这种 generalist/problem solver 来说，AI不是简单“替代编程”，更可能是：</p>
+<blockquote>
+<p><strong>把你的跨领域能力进一步杠杆化。</strong></p>
+</blockquote>
+<hr>
+<h3 id="o3你处在从人力资本向金融资本转换的窗口期">O3：你处在从“人力资本”向“金融资本”转换的窗口期</h3>
+<p>35岁到45岁，很可能是你财富结构最重要的一次迁移期。</p>
+<p>目前财富增长核心仍然应该是：</p>
+<blockquote>
+<p><strong>工资 / 技术收入 → 储蓄 → 投资本金 → 复利</strong></p>
+</blockquote>
+<p>而不是：</p>
+<blockquote>
+<p>小本金 → 高杠杆 → 快速财富自由。</p>
+</blockquote>
+<p>这是你过去路径与未来路径最重要的区别。</p>
+<hr>
+<h3 id="o4内容输出可能同时解决你的学习和执行问题">O4：内容输出可能同时解决你的学习和执行问题</h3>
+<p>你说未来可能做：</p>
+<blockquote>
+<p>工作、投资、量化相关频道。</p>
+</blockquote>
+<p>我认为非常适合你。</p>
+<p>因为它同时解决几个问题：</p>
+<p><strong>输入 → 研究 → 输出 → 外部评价 → deadline。</strong></p>
+<p>这正好把你不擅长的：</p>
+<blockquote>
+<p>“自己在家看书。”</p>
+</blockquote>
+<p>变成你擅长的：</p>
+<blockquote>
+<p>“我要解决一个问题，然后交付一个结果。”</p>
+</blockquote>
+<p>所以内容创作甚至不需要先以赚钱为目标。</p>
+<p>它首先可以成为你的：</p>
+<blockquote>
+<p><strong>自我约束系统。</strong></p>
+</blockquote>
+<hr>
+<h3 id="o5你的资产负债表给了你试错空间">O5：你的资产负债表给了你试错空间</h3>
+<p>有房有车、无负债、一定现金、仍然具备较高收入能力，本身就是很重要的战略资产。</p>
+<p>意味着你不需要孤注一掷。</p>
+<p>甚至可以说：</p>
+<blockquote>
+<p><strong>你现在最大的优势之一，就是已经没有必要再赌。</strong></p>
+</blockquote>
+<hr>
+<h1 id="三threats真正可能让你失速的东西">三、Threats：真正可能让你失速的东西</h1>
+<p>我认为威胁排序非常清楚。</p>
+<h2 id="t1投资领域再次发生成功自信集中毁灭的循环">T1：投资领域再次发生“成功—自信—集中—毁灭”的循环</h2>
+<p>这是第一威胁，明显高于其他问题。</p>
+<p>过去的路径是：</p>
+<blockquote>
+<p>盈利<br>
+↓<br>
+连续盈利<br>
+↓<br>
+信心越来越强<br>
+↓<br>
+认为风险已经很低<br>
+↓<br>
+集中 / 杠杆 / 放松风控<br>
+↓<br>
+极端事件<br>
+↓<br>
+巨额亏损</p>
+</blockquote>
+<p>真正需要防的不是黑天鹅。</p>
+<p>而是：</p>
+<blockquote>
+<p><strong>黑天鹅发生时，你是否处于一个能够被它杀死的位置。</strong></p>
+</blockquote>
+<p>所以你以后投资系统最高级别的目标不应该是：</p>
+<blockquote>
+<p>最大化收益率。</p>
+</blockquote>
+<p>而应该是：</p>
+<blockquote>
+<p><strong>永远不给市场一次性结束游戏的机会。</strong></p>
+</blockquote>
+<hr>
+<h2 id="t2职业年龄风险">T2：职业年龄风险</h2>
+<p>这个担忧是合理的。</p>
+<p>到了40岁以后，如果还是纯粹依赖：</p>
+<blockquote>
+<p>“找一家企业，给我高薪写代码。”</p>
+</blockquote>
+<p>选择空间通常会下降。</p>
+<p>所以你未来五年的工作目标不能只是：</p>
+<blockquote>
+<p>工资越高越好。</p>
+</blockquote>
+<p>还应该逐渐建立：</p>
+<ul>
+<li>
+<p>技术品牌</p>
+</li>
+<li>
+<p>管理能力</p>
+</li>
+<li>
+<p>行业 know-how</p>
+</li>
+<li>
+<p>独立产品能力</p>
+</li>
+<li>
+<p>投资本金</p>
+</li>
+<li>
+<p>可迁移收入来源</p>
+</li>
+</ul>
+<p>也就是降低：</p>
+<blockquote>
+<p><strong>单一雇佣关系风险。</strong></p>
+</blockquote>
+<hr>
+<h2 id="t3高刺激行为侵蚀注意力和家庭关系">T3：高刺激行为侵蚀注意力和家庭关系</h2>
+<p>你自己也已经把它列入风险。</p>
+<p>这里真正危险的不一定是偶尔一次行为本身，而是形成：</p>
+<blockquote>
+<p>无聊 / 压力 → 刺激 → 强奖励 → 重复</p>
+</blockquote>
+<p>这种回路。</p>
+<p>它和你的投资风险实际上有一个共同底层：</p>
+<blockquote>
+<p><strong>对强刺激和即时奖励比较敏感。</strong></p>
+</blockquote>
+<p>股票暴利、杠杆、高刺激娱乐，看起来是完全不同的东西，但对奖励系统来说可能具有类似性质：</p>
+<blockquote>
+<p>强烈期待 → 高唤醒 → 即时反馈。</p>
+</blockquote>
+<p>所以这不是两个孤立问题。</p>
+<hr>
+<h2 id="t4过度自由">T4：过度自由</h2>
+<p>这点很多人不会当作威胁，但对你很重要。</p>
+<p>如果你45岁真的不上班：</p>
+<blockquote>
+<p>没有老板<br>
+没有 deadline<br>
+没有项目<br>
+没有人评价你</p>
+</blockquote>
+<p>你未必自动变成：</p>
+<blockquote>
+<p>每天研究量化、运动、读书、修行。</p>
+</blockquote>
+<p>按照你过去提供的信息，更可能发生的是：</p>
+<blockquote>
+<p>时间变多，但结构消失，效率下降。</p>
+</blockquote>
+<p>所以“财富自由”对你来说必须同时设计：</p>
+<blockquote>
+<p><strong>结构自由，而不是无结构自由。</strong></p>
+</blockquote>
+<hr>
+<h1 id="四最核心的人格结构">四、最核心的人格结构</h1>
+<p>如果把几十条信息继续压缩，我认为你大概有三个非常重要的轴。</p>
+<h3 id="第一轴探索性很强稳定性一般">第一轴：探索性很强，稳定性一般</h3>
+<p>你天然喜欢：</p>
+<blockquote>
+<p>新问题、新领域、新机会、复杂问题。</p>
+</blockquote>
+<p>不喜欢：</p>
+<blockquote>
+<p>重复、缓慢、反馈很弱的事情。</p>
+</blockquote>
+<p>所以你的发展策略不应该强迫自己变成一个极端纪律型的人。</p>
+<p>更现实的是：</p>
+<blockquote>
+<p><strong>给自己创造项目、deadline和外部反馈。</strong></p>
+</blockquote>
+<hr>
+<h3 id="第二轴失败对你伤害小成功反而可能更危险">第二轴：失败对你伤害小，成功反而可能更危险</h3>
+<p>这可能是你最值得记住的一句话。</p>
+<p><strong>你的危险期不是低谷，而是高潮。</strong></p>
+<p>失败时你会：</p>
+<blockquote>
+<p>反思、收缩、恢复。</p>
+</blockquote>
+<p>成功时反而可能：</p>
+<blockquote>
+<p>自信膨胀 → 风控下降 → 目标扩大。</p>
+</blockquote>
+<p>因此你以后真正需要的不是：</p>
+<blockquote>
+<p>“失败以后怎么办？”</p>
+</blockquote>
+<p>而是建立一个：</p>
+<blockquote>
+<p><strong>连续成功后的自动降风险机制。</strong></p>
+</blockquote>
+<hr>
+<h3 id="第三轴你的优势和弱点几乎来自同一套系统">第三轴：你的优势和弱点几乎来自同一套系统</h3>
+<p>你不需要“消灭自己的性格”。</p>
+<p>因为：</p>
+<blockquote>
+<p>快 → 容易不细致<br>
+敢赌 → 敢行动<br>
+不内耗 → 恢复快<br>
+想得远 → 有战略感<br>
+喜欢刺激 → 喜欢探索<br>
+不喜欢重复 → 0→1能力强</p>
+</blockquote>
+<p>真正需要做的是：</p>
+<blockquote>
+<p><strong>保留优势，但给优势加护栏。</strong></p>
+</blockquote>
+<hr>
+<h1 id="五so--wo--st--wt-策略">五、SO / WO / ST / WT 策略</h1>
+<h2 id="so用优势抓机会">SO：用优势抓机会</h2>
+<p>你的主路线应该是：</p>
+<blockquote>
+<p><strong>编程技术 → AI增强 → 量化/投资系统 → 资本积累。</strong></p>
+</blockquote>
+<p>利用你的学习和0→1能力，把技术和投资真正融合。</p>
+<p>不是不停换新方向，而是：</p>
+<blockquote>
+<p><strong>以后换技术可以，尽量不要再换主航道。</strong></p>
+</blockquote>
+<p>技术可以从 C++ 换 Python、AI、机器人。</p>
+<p>投资可以从股票扩展期权、债券、ETF。</p>
+<p>但主航道保持：</p>
+<blockquote>
+<p><strong>技术 × 金融 × 资本积累。</strong></p>
+</blockquote>
+<hr>
+<h1 id="wo用机会补弱点">WO：用机会补弱点</h1>
+<p>你的学习最好采用：</p>
+<blockquote>
+<p><strong>Project Based Learning</strong></p>
+</blockquote>
+<p>而不是：</p>
+<blockquote>
+<p>“今年读30本书。”</p>
+</blockquote>
+<p>例如不要制定：</p>
+<blockquote>
+<p>学期权。</p>
+</blockquote>
+<p>而应该制定：</p>
+<blockquote>
+<p>做一个期权回测引擎。</p>
+</blockquote>
+<p>不要制定：</p>
+<blockquote>
+<p>学宏观经济。</p>
+</blockquote>
+<p>而是：</p>
+<blockquote>
+<p>每周发布一次宏观市场复盘。</p>
+</blockquote>
+<p>不要制定：</p>
+<blockquote>
+<p>学AI。</p>
+</blockquote>
+<p>而是：</p>
+<blockquote>
+<p>用AI完成量化研究助手。</p>
+</blockquote>
+<p>这会极大改善你的执行问题。</p>
+<hr>
+<h1 id="st利用优势抵抗威胁">ST：利用优势抵抗威胁</h1>
+<p>你有一个很大的保护因素：</p>
+<blockquote>
+<p>你可以复盘，而且愿意改变。</p>
+</blockquote>
+<p>所以投资风控建议直接制度化。</p>
+<p>例如未来不依赖“我今天理性不理性”，而是写成规则：</p>
+<blockquote>
+<p>大盘核心仓永不为高风险交易让路。<br>
+单策略最大资本暴露固定。<br>
+最大组合回撤达到阈值自动降仓。<br>
+连续高盈利后不加杠杆。<br>
+任何风控参数修改都有冷静期。<br>
+不允许人工临场关闭止损。</p>
+</blockquote>
+<p>你尤其适合：</p>
+<blockquote>
+<p><strong>把纪律写进代码，而不是写进意志力。</strong></p>
+</blockquote>
+<hr>
+<h1 id="wt避免弱点与威胁同时发生">WT：避免弱点与威胁同时发生</h1>
+<p>你真正需要防的是几种组合：</p>
+<h3 id="贪心--杠杆">贪心 × 杠杆</h3>
+<p>这是最高危组合。</p>
+<h3 id="无聊--高刺激">无聊 × 高刺激</h3>
+<p>容易形成注意力和行为成瘾。</p>
+<h3 id="财富自由--无结构生活">财富自由 × 无结构生活</h3>
+<p>可能让长期学习和产出下降。</p>
+<h3 id="宏大目标--缺乏细节">宏大目标 × 缺乏细节</h3>
+<p>创业时尤其危险。</p>
+<p>所以未来一个很重要的原则是：</p>
+<blockquote>
+<p><strong>重大风险问题依赖制度，小习惯问题依赖环境，不要都依赖意志力。</strong></p>
+</blockquote>
+<hr>
+<h1 id="六如果只给你三条未来十年的建议">六、如果只给你三条未来十年的建议</h1>
+<h3 id="第一条永远优先防止归零">第一条：永远优先防止“归零”</h3>
+<p>你有赚钱能力。</p>
+<p>所以你的财富问题不是：</p>
+<blockquote>
+<p>“怎么才能抓住一次10倍机会？”</p>
+</blockquote>
+<p>而是：</p>
+<blockquote>
+<p><strong>怎么保证自己永远留在牌桌上。</strong></p>
+</blockquote>
+<p>对于你而言，长期 10%～15% + 不发生毁灭性亏损，很可能远比偶尔100%收益重要。</p>
+<hr>
+<h3 id="第二条不要试图把自己训练成极端自律的人">第二条：不要试图把自己训练成极端自律的人</h3>
+<p>你完全可以改善纪律。</p>
+<p>但更应该利用自己的特性：</p>
+<blockquote>
+<p><strong>通过环境获得纪律。</strong></p>
+</blockquote>
+<p>办公室、合作伙伴、公开输出、项目计划、真实产品、用户、截止时间，都可能比“每天靠意志力逼自己”有效得多。</p>
+<hr>
+<h3 id="第三条未来五年集中主航道">第三条：未来五年集中主航道</h3>
+<p>你35岁以后最大的风险之一不是没机会，而是：</p>
+<blockquote>
+<p><strong>机会太多。</strong></p>
+</blockquote>
+<p>所以我会建议你从现在到40岁，核心就围绕：</p>
+<blockquote>
+<p><strong>技术职业能力 + 投资本金积累 + 投资体系建设</strong></p>
+</blockquote>
+<p>健康和家庭则作为底座。</p>
+<p>内容创作是辅助器。</p>
+<p>公司是后阶段结果。</p>
+<p>慈善和更大的社会价值则更适合在经济基础成熟以后逐渐展开。</p>
+<hr>
+<h2 id="最后我给你的个人-swot-一个非常浓缩的版本">最后，我给你的个人 SWOT 一个非常浓缩的版本</h2>
+<p><strong>Strength：</strong></p>
+<blockquote>
+<p>学得快、敢行动、能解决陌生复杂问题、心理恢复能力强。</p>
+</blockquote>
+<p><strong>Weakness：</strong></p>
+<blockquote>
+<p>自我约束不足、耐心和细节偏弱、对即时刺激敏感，顺风时容易贪心。</p>
+</blockquote>
+<p><strong>Opportunity：</strong></p>
+<blockquote>
+<p>35～45岁把“技术 + 投资”结合起来，将高价值人力资本逐渐转化为金融资本和事业资产。</p>
+</blockquote>
+<p><strong>Threat：</strong></p>
+<blockquote>
+<p>最大威胁不是外部竞争，而是连续成功以后再次放松风险约束，造成不可逆的大亏损；其次是职业单一化和高刺激行为侵蚀长期目标。</p>
+</blockquote>
+<p>如果一定要把整份 SWOT 最终压缩成一句你的个人战略，我会写：</p>
+<blockquote>
+<p><strong>发挥探索能力，但用制度约束贪心；依靠项目驱动成长，用十年时间把技术能力逐步转化为稳定的资本与事业。</strong></p>
+</blockquote>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

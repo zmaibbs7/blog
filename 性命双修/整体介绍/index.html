@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>整体介绍 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>整体介绍</h1>
+    <div class="content"><h1 id="性命双修身心一体化修习体系">性命双修：身心一体化修习体系</h1>
+<blockquote>
+<p><strong>定位：以葛印卡内观为“修性”核心，以站桩、八部金刚、基础力量、活动度与身体控制训练为“修命”核心，通过长期规律的饮食、睡眠和生活方式，建立一个强健、灵活、稳定、敏锐且可控的身体，以及清醒、平静、不容易被贪嗔痴牵引的心。</strong></p>
+<p>本体系是一个现代综合修习框架，并非某一道家、佛家、瑜伽或武术宗派的传统原传功法。各训练方法保持自身原则，不强行混练。</p>
+</blockquote>
+<hr>
+<h1 id="一体系最终目标">一、体系最终目标</h1>
+<p>本体系不以以下目标为核心：</p>
+<ul>
+<li>
+<p>追求神秘气感；</p>
+</li>
+<li>
+<p>追求特殊境界；</p>
+</li>
+<li>
+<p>追求极端柔韧；</p>
+</li>
+<li>
+<p>追求大重量；</p>
+</li>
+<li>
+<p>追求高难度瑜伽动作；</p>
+</li>
+<li>
+<p>追求所谓“功力”高低；</p>
+</li>
+<li>
+<p>追求证明自己比别人修得好。</p>
+</li>
+</ul>
+<p>真正追求的是六个字：</p>
+<blockquote>
+<p><strong>强、柔、稳、灵、静、觉。</strong></p>
+</blockquote>
+<p>具体来说：</p>
+<table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>最终目标</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>强</td>
+					<td>筋骨强健，有基本力量与耐力</td>
+			</tr>
+			<tr>
+					<td>柔</td>
+					<td>关节活动充分，身体不僵硬</td>
+			</tr>
+			<tr>
+					<td>稳</td>
+					<td>重心稳定，关节稳定，姿势结构良好</td>
+			</tr>
+			<tr>
+					<td>灵</td>
+					<td>身体协调，能够自由完成复杂动作</td>
+			</tr>
+			<tr>
+					<td>静</td>
+					<td>情绪稳定，杂念减少，能够安住</td>
+			</tr>
+			<tr>
+					<td>觉</td>
+					<td>对身体、情绪、念头保持清楚觉知</td>
+			</tr>
+	</tbody>
+</table>
+<p>最终理想状态不是“身体很强”，也不仅仅是“心很静”，而是：</p>
+<blockquote>
+<p><strong>心能够清楚地觉察身体，身体能够准确地响应意识。</strong></p>
+<p>身随意动，意起而能觉；该发力时发力，该放松时放松；念头生起时能够看见，而不是立即被念头拖走。</p>
+</blockquote>
+<hr>
+<h1 id="二为什么叫性命双修">二、为什么叫“性命双修”</h1>
+<p>这里借用传统“性命双修”的概念，但采用更加现代和实用的解释。</p>
+<h2 id="1-性修心">1. 性：修心</h2>
+<p>“性”主要指人的心性、意识和反应模式。</p>
+<p>主要训练：</p>
+<ul>
+<li>
+<p>觉察；</p>
+</li>
+<li>
+<p>专注；</p>
+</li>
+<li>
+<p>平等心；</p>
+</li>
+<li>
+<p>情绪稳定；</p>
+</li>
+<li>
+<p>减少贪嗔痴；</p>
+</li>
+<li>
+<p>看见欲望而不是立即满足欲望；</p>
+</li>
+<li>
+<p>看见念头而不是把念头当成“我”。</p>
+</li>
+</ul>
+<p>本体系以：</p>
+<blockquote>
+<p><strong>葛印卡体系的 Vipassana 内观</strong></p>
+</blockquote>
+<p>作为修性的核心训练。</p>
+<hr>
+<h2 id="2-命修身">2. 命：修身</h2>
+<p>“命”主要指身体这一生命载体。</p>
+<p>包括：</p>
+<ul>
+<li>
+<p>筋；</p>
+</li>
+<li>
+<p>骨；</p>
+</li>
+<li>
+<p>肌肉；</p>
+</li>
+<li>
+<p>关节；</p>
+</li>
+<li>
+<p>呼吸；</p>
+</li>
+<li>
+<p>平衡；</p>
+</li>
+<li>
+<p>柔韧；</p>
+</li>
+<li>
+<p>力量；</p>
+</li>
+<li>
+<p>协调；</p>
+</li>
+<li>
+<p>身体控制；</p>
+</li>
+<li>
+<p>身体内部感知。</p>
+</li>
+</ul>
+<p>主要使用：</p>
+<blockquote>
+<p>八部金刚</p>
+<ul>
+<li>
+<p>站桩</p>
+</li>
+<li>
+<p>基础力量训练</p>
+</li>
+<li>
+<p>Mobility 活动度训练</p>
+</li>
+<li>
+<p>瑜伽体式 / 身体控制训练</p>
+</li>
+</ul>
+</blockquote>
+<p>进行培养。</p>
+<hr>
+<h1 id="三整个体系的结构">三、整个体系的结构</h1>
+<p>可以理解成六层。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                    ┌──────────────┐
+</span></span><span style="display:flex;"><span>                    │   内观修心   │
+</span></span><span style="display:flex;"><span>                    │  觉知·平等心 │
+</span></span><span style="display:flex;"><span>                    └──────┬───────┘
+</span></span><span style="display:flex;"><span>                           │
+</span></span><span style="display:flex;"><span>                    ┌──────▼───────┐
+</span></span><span style="display:flex;"><span>                    │   站桩整合   │
+</span></span><span style="display:flex;"><span>                    │结构·重心·松沉│
+</span></span><span style="display:flex;"><span>                    └──────┬───────┘
+</span></span><span style="display:flex;"><span>                           │
+</span></span><span style="display:flex;"><span>           ┌───────────────┼───────────────┐
+</span></span><span style="display:flex;"><span>           │                               │
+</span></span><span style="display:flex;"><span>    ┌──────▼──────┐                 ┌──────▼──────┐
+</span></span><span style="display:flex;"><span>    │ 八部金刚     │                 │ 基础力量     │
+</span></span><span style="display:flex;"><span>    │筋骨·活动度   │                 │肌肉·骨骼     │
+</span></span><span style="display:flex;"><span>    └──────┬──────┘                 └──────┬──────┘
+</span></span><span style="display:flex;"><span>           │                               │
+</span></span><span style="display:flex;"><span>           └───────────────┬───────────────┘
+</span></span><span style="display:flex;"><span>                           │
+</span></span><span style="display:flex;"><span>                    ┌──────▼───────┐
+</span></span><span style="display:flex;"><span>                    │ 身体控制训练 │
+</span></span><span style="display:flex;"><span>                    │平衡·协调·技巧│
+</span></span><span style="display:flex;"><span>                    └──────┬───────┘
+</span></span><span style="display:flex;"><span>                           │
+</span></span><span style="display:flex;"><span>                    ┌──────▼───────┐
+</span></span><span style="display:flex;"><span>                    │ 饮食与作息   │
+</span></span><span style="display:flex;"><span>                    │恢复·营养·节律│
+</span></span><span style="display:flex;"><span>                    └──────────────┘
+</span></span></code></pre></div><p>六个模块不是互相替代，而是解决不同的问题。</p>
+<hr>
+<h1 id="四六大训练模块">四、六大训练模块</h1>
+<h2 id="第一模块葛印卡内观修性之核心">第一模块：葛印卡内观——修性之核心</h2>
+<h3 id="主要训练什么">主要训练什么</h3>
+<p>内观主要训练的不是身体力量，而是：</p>
+<ul>
+<li>
+<p>身体感受觉察；</p>
+</li>
+<li>
+<p>注意力稳定；</p>
+</li>
+<li>
+<p>对舒服感受不起贪取；</p>
+</li>
+<li>
+<p>对不舒服感受不起排斥；</p>
+</li>
+<li>
+<p>观察无常；</p>
+</li>
+<li>
+<p>减少自动化心理反应。</p>
+</li>
+</ul>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>刺激
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>身体感觉
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>喜欢 / 不喜欢
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>贪 / 嗔
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>念头
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>行为
+</span></span></code></pre></div><p>普通人往往直接从刺激进入行为。</p>
+<p>长期内观的目标则是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>刺激
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>身体感觉
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>觉察
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>不立即反应
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>自然生灭
+</span></span></code></pre></div><p>这也是整个体系中最重要的“心法”。</p>
+<h3 id="建议训练量">建议训练量</h3>
+<p>初级：</p>
+<blockquote>
+<p>每天 30～60 分钟。</p>
+</blockquote>
+<p>稳定以后：</p>
+<blockquote>
+<p>每天约 1 小时。</p>
+</blockquote>
+<p>如果已经接受过葛印卡十日课程，应尽可能按照该体系本身的方法练习。</p>
+<h3 id="一个重要原则">一个重要原则</h3>
+<p><strong>内观的时候就只是内观。</strong></p>
+<p>不要同时：</p>
+<ul>
+<li>
+<p>意守丹田；</p>
+</li>
+<li>
+<p>引导气运行；</p>
+</li>
+<li>
+<p>控制呼吸；</p>
+</li>
+<li>
+<p>想象经络；</p>
+</li>
+<li>
+<p>追求热、麻、震动；</p>
+</li>
+<li>
+<p>把身体感觉解释成某种特殊境界。</p>
+</li>
+</ul>
+<p>观察就是观察。</p>
+<hr>
+<h1 id="五第二模块八部金刚开筋活节整形">五、第二模块：八部金刚——开筋、活节、整形</h1>
+<p>八部金刚主要承担身体基础整理功能。</p>
+<p>主要价值包括：</p>
+<ul>
+<li>
+<p>活动脊柱；</p>
+</li>
+<li>
+<p>打开肩胯；</p>
+</li>
+<li>
+<p>改善身体僵硬；</p>
+</li>
+<li>
+<p>活动关节；</p>
+</li>
+<li>
+<p>拉伸筋膜链；</p>
+</li>
+<li>
+<p>提高身体协调；</p>
+</li>
+<li>
+<p>为站桩、力量和身体控制训练做准备。</p>
+</li>
+</ul>
+<p>可以把它理解为：</p>
+<blockquote>
+<p><strong>传统身体 Mobility 训练。</strong></p>
+</blockquote>
+<p>但它不能完全替代力量训练。</p>
+<h3 id="建议">建议</h3>
+<p>每周：</p>
+<blockquote>
+<p>4～7 次。</p>
+</blockquote>
+<p>一次：</p>
+<blockquote>
+<p>15～30 分钟。</p>
+</blockquote>
+<p>动作宁可：</p>
+<blockquote>
+<p>慢、稳、准确</p>
+</blockquote>
+<p>也不要：</p>
+<blockquote>
+<p>快、多、猛。</p>
+</blockquote>
+<hr>
+<h1 id="六第三模块站桩身体整体化">六、第三模块：站桩——身体整体化</h1>
+<p>站桩非常重要。</p>
+<p>它处在“静态身体”和“动态身体”之间，是整个体系的重要桥梁。</p>
+<p>训练的是：</p>
+<ul>
+<li>
+<p>重心；</p>
+</li>
+<li>
+<p>骨架；</p>
+</li>
+<li>
+<p>足底感知；</p>
+</li>
+<li>
+<p>胯部控制；</p>
+</li>
+<li>
+<p>脊柱排列；</p>
+</li>
+<li>
+<p>肩胛位置；</p>
+</li>
+<li>
+<p>全身张力分配；</p>
+</li>
+<li>
+<p>放松；</p>
+</li>
+<li>
+<p>本体感觉；</p>
+</li>
+<li>
+<p>身体整体性。</p>
+</li>
+</ul>
+<p>站桩真正重要的不是：</p>
+<blockquote>
+<p>“站多久”。</p>
+</blockquote>
+<p>而是逐渐学会：</p>
+<blockquote>
+<p><strong>用最合理的结构承担身体重量。</strong></p>
+</blockquote>
+<p>从：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>局部肌肉死撑
+</span></span></code></pre></div><p>逐渐变成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>脚 → 腿 → 胯 → 躯干 → 肩 → 手
+</span></span></code></pre></div><p>形成整体连接。</p>
+<h3 id="初级">初级</h3>
+<p>每天：</p>
+<blockquote>
+<p>10～20 分钟。</p>
+</blockquote>
+<h3 id="中级以后">中级以后</h3>
+<p>可以逐渐达到：</p>
+<blockquote>
+<p>20～40 分钟。</p>
+</blockquote>
+<p>没有必要为了时间而硬站一小时。</p>
+<hr>
+<h1 id="七第四模块基础力量真正强化筋骨">七、第四模块：基础力量——真正强化筋骨</h1>
+<p>这是传统养生练习容易缺少的一环。</p>
+<p>只练：</p>
+<ul>
+<li>
+<p>内观；</p>
+</li>
+<li>
+<p>站桩；</p>
+</li>
+<li>
+<p>拉伸；</p>
+</li>
+</ul>
+<p>身体可能比较放松，却未必真正强健。</p>
+<p>因此应该加入：</p>
+<blockquote>
+<p><strong>渐进式抗阻训练。</strong></p>
+</blockquote>
+<p>核心动作模式包括：</p>
+<table>
+	<thead>
+			<tr>
+					<th>模式</th>
+					<th>动作举例</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>蹲</td>
+					<td>深蹲、分腿蹲</td>
+			</tr>
+			<tr>
+					<td>髋伸</td>
+					<td>硬拉模式、臀桥</td>
+			</tr>
+			<tr>
+					<td>推</td>
+					<td>俯卧撑、推举</td>
+			</tr>
+			<tr>
+					<td>拉</td>
+					<td>划船、引体向上</td>
+			</tr>
+			<tr>
+					<td>核心</td>
+					<td>平板、死虫、悬垂举腿</td>
+			</tr>
+			<tr>
+					<td>携带</td>
+					<td>农夫行走</td>
+			</tr>
+			<tr>
+					<td>悬垂</td>
+					<td>单杠悬挂</td>
+			</tr>
+	</tbody>
+</table>
+<p>目标不是健美。</p>
+<p>也不是追求极限重量。</p>
+<p>目标是：</p>
+<blockquote>
+<p><strong>建立足够强的肌肉、肌腱和骨骼，让身体拥有完成复杂动作的物质基础。</strong></p>
+</blockquote>
+<p>建议：</p>
+<blockquote>
+<p>每周 2～3 次。</p>
+</blockquote>
+<p>每次：</p>
+<blockquote>
+<p>30～60 分钟。</p>
+</blockquote>
+<hr>
+<h1 id="八第五模块mobility真正的柔韧不是劈叉">八、第五模块：Mobility——真正的柔韧不是劈叉</h1>
+<p>柔韧不等于被动拉伸。</p>
+<p>真正理想的是：</p>
+<blockquote>
+<p><strong>在一个较大的关节活动范围内，仍然拥有主动控制能力。</strong></p>
+</blockquote>
+<p>例如：</p>
+<p>一个人被别人压腿可以压得很低，</p>
+<p>不代表他拥有真正身体控制。</p>
+<p>如果能够：</p>
+<blockquote>
+<p>自己主动抬腿并稳定控制，</p>
+</blockquote>
+<p>才说明神经系统真正掌握了这个活动范围。</p>
+<p>重点训练：</p>
+<ul>
+<li>
+<p>踝；</p>
+</li>
+<li>
+<p>髋；</p>
+</li>
+<li>
+<p>胸椎；</p>
+</li>
+<li>
+<p>肩；</p>
+</li>
+<li>
+<p>腕。</p>
+</li>
+</ul>
+<p>建议：</p>
+<blockquote>
+<p>每天 10～20 分钟。</p>
+</blockquote>
+<p>可以和八部金刚部分重合。</p>
+<hr>
+<h1 id="九第六模块身体控制训练整个修身体系的高级阶段">九、第六模块：身体控制训练——整个修身体系的高级阶段</h1>
+<p>这是最终非常重要的一块。</p>
+<p>可以使用：</p>
+<ul>
+<li>
+<p>瑜伽 Asana；</p>
+</li>
+<li>
+<p>Animal Flow；</p>
+</li>
+<li>
+<p>体操基础；</p>
+</li>
+<li>
+<p>武术基本功；</p>
+</li>
+<li>
+<p>平衡训练；</p>
+</li>
+<li>
+<p>倒立基础；</p>
+</li>
+<li>
+<p>地面移动训练。</p>
+</li>
+</ul>
+<p>目的不是成为瑜伽运动员。</p>
+<p>而是借动作测试：</p>
+<blockquote>
+<p><strong>我到底能不能控制自己的身体？</strong></p>
+</blockquote>
+<p>例如：</p>
+<h3 id="基础能力">基础能力</h3>
+<ul>
+<li>
+<p>深蹲到底；</p>
+</li>
+<li>
+<p>单腿稳定站立；</p>
+</li>
+<li>
+<p>标准俯卧撑；</p>
+</li>
+<li>
+<p>单杠悬垂；</p>
+</li>
+<li>
+<p>船式；</p>
+</li>
+<li>
+<p>熊爬；</p>
+</li>
+<li>
+<p>下犬式。</p>
+</li>
+</ul>
+<h3 id="中级能力">中级能力</h3>
+<ul>
+<li>
+<p>乌鸦式；</p>
+</li>
+<li>
+<p>单腿深蹲进阶；</p>
+</li>
+<li>
+<p>L-Sit 进阶；</p>
+</li>
+<li>
+<p>头倒立；</p>
+</li>
+<li>
+<p>桥式；</p>
+</li>
+<li>
+<p>更复杂的地面移动。</p>
+</li>
+</ul>
+<h3 id="高级能力">高级能力</h3>
+<ul>
+<li>
+<p>自由手倒立；</p>
+</li>
+<li>
+<p>Press Handstand 进阶；</p>
+</li>
+<li>
+<p>高度控制的后弯；</p>
+</li>
+<li>
+<p>单腿平衡体式；</p>
+</li>
+<li>
+<p>高级体操式控制。</p>
+</li>
+</ul>
+<p>高难度动作只是结果，不是目的。</p>
+<p>真正的指标是：</p>
+<blockquote>
+<p><strong>动作是否稳定、从容、可控。</strong></p>
+</blockquote>
+<p>而不是：</p>
+<blockquote>
+<p>“勉强做出来了没有”。</p>
+</blockquote>
+<hr>
+<h1 id="十整个体系真正训练的是四种身体能力">十、整个体系真正训练的是四种身体能力</h1>
+<p>可以把修身浓缩为：</p>
+<h2 id="1-awareness我能不能感觉到身体">1. Awareness——我能不能感觉到身体？</h2>
+<p>由：</p>
+<blockquote>
+<p>内观 + 站桩</p>
+</blockquote>
+<p>负责。</p>
+<hr>
+<h2 id="2-mobility身体能不能到达这个位置">2. Mobility——身体能不能到达这个位置？</h2>
+<p>由：</p>
+<blockquote>
+<p>八部金刚 + Mobility + 瑜伽</p>
+</blockquote>
+<p>负责。</p>
+<hr>
+<h2 id="3-strength身体有没有力量维持这个位置">3. Strength——身体有没有力量维持这个位置？</h2>
+<p>由：</p>
+<blockquote>
+<p>基础力量训练</p>
+</blockquote>
+<p>负责。</p>
+<hr>
+<h2 id="4-control我能不能自由控制这个位置">4. Control——我能不能自由控制这个位置？</h2>
+<p>由：</p>
+<blockquote>
+<p>瑜伽 + 体操基础 + Animal Flow + 武术基本功</p>
+</blockquote>
+<p>负责。</p>
+<p>因此可以得到：</p>
+<blockquote>
+<p><strong>身体掌控 = 感知 × 活动度 × 力量 × 协调。</strong></p>
+</blockquote>
+<p>缺少任何一个，身体控制都不会真正完整。</p>
+<hr>
+<h1 id="十一初级训练阶段06个月">十一、初级训练阶段：0～6个月</h1>
+<p>第一阶段最重要的不是学更多东西。</p>
+<p>而是：</p>
+<blockquote>
+<p><strong>建立规律。</strong></p>
+</blockquote>
+<p>建议训练结构：</p>
+<h2 id="每日基础">每日基础</h2>
+<h3 id="早晨">早晨</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>起床
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>葛印卡内观 30～60分钟
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>八部金刚 15～25分钟
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>站桩 10～20分钟
+</span></span></code></pre></div><p>如果总时间有限：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>内观 30分钟
+</span></span><span style="display:flex;"><span>八部金刚 15分钟
+</span></span><span style="display:flex;"><span>站桩 10分钟
+</span></span></code></pre></div><p>也完全可以。</p>
+<p>坚持比训练量重要。</p>
+<hr>
+<h2 id="每周加入2次力量训练">每周加入2次力量训练</h2>
+<p>例如：</p>
+<h3 id="a日">A日</h3>
+<ul>
+<li>
+<p>深蹲；</p>
+</li>
+<li>
+<p>俯卧撑；</p>
+</li>
+<li>
+<p>划船；</p>
+</li>
+<li>
+<p>平板支撑。</p>
+</li>
+</ul>
+<h3 id="b日">B日</h3>
+<ul>
+<li>
+<p>臀桥 / 硬拉模式；</p>
+</li>
+<li>
+<p>分腿蹲；</p>
+</li>
+<li>
+<p>垂直拉；</p>
+</li>
+<li>
+<p>核心训练。</p>
+</li>
+</ul>
+<p>每个动作：</p>
+<blockquote>
+<p>2～4组。</p>
+</blockquote>
+<p>不要训练到完全力竭。</p>
+<p>保留一定余力。</p>
+<hr>
+<h2 id="第一阶段目标">第一阶段目标</h2>
+<p>6个月以后希望达到：</p>
+<ul>
+<li>
+<p>可以稳定内观；</p>
+</li>
+<li>
+<p>站桩20分钟不过度痛苦；</p>
+</li>
+<li>
+<p>深蹲活动范围明显改善；</p>
+</li>
+<li>
+<p>肩胯更加灵活；</p>
+</li>
+<li>
+<p>能做标准俯卧撑；</p>
+</li>
+<li>
+<p>核心力量明显提升；</p>
+</li>
+<li>
+<p>单腿站立稳定；</p>
+</li>
+<li>
+<p>身体觉察明显提高。</p>
+</li>
+</ul>
+<hr>
+<h1 id="十二中级阶段618个月">十二、中级阶段：6～18个月</h1>
+<p>这个阶段开始真正进入：</p>
+<blockquote>
+<p><strong>身体控制。</strong></p>
+</blockquote>
+<p>保持：</p>
+<ul>
+<li>
+<p>内观；</p>
+</li>
+<li>
+<p>八部金刚；</p>
+</li>
+<li>
+<p>站桩；</p>
+</li>
+<li>
+<p>力量训练。</p>
+</li>
+</ul>
+<p>然后增加：</p>
+<blockquote>
+<p>每周 2～3 次身体技能训练。</p>
+</blockquote>
+<p>例如：</p>
+<h3 id="技能一乌鸦式">技能一：乌鸦式</h3>
+<p>训练：</p>
+<ul>
+<li>
+<p>手腕；</p>
+</li>
+<li>
+<p>肩胛；</p>
+</li>
+<li>
+<p>核心；</p>
+</li>
+<li>
+<p>重心转移。</p>
+</li>
+</ul>
+<h3 id="技能二倒立基础">技能二：倒立基础</h3>
+<p>训练：</p>
+<ul>
+<li>
+<p>肩部稳定；</p>
+</li>
+<li>
+<p>核心；</p>
+</li>
+<li>
+<p>空间感；</p>
+</li>
+<li>
+<p>平衡。</p>
+</li>
+</ul>
+<h3 id="技能三深度蹲--单腿控制">技能三：深度蹲 / 单腿控制</h3>
+<p>训练：</p>
+<ul>
+<li>
+<p>踝；</p>
+</li>
+<li>
+<p>膝；</p>
+</li>
+<li>
+<p>髋；</p>
+</li>
+<li>
+<p>重心。</p>
+</li>
+</ul>
+<h3 id="技能四animal-flow">技能四：Animal Flow</h3>
+<p>训练：</p>
+<ul>
+<li>
+<p>四肢协调；</p>
+</li>
+<li>
+<p>脊柱；</p>
+</li>
+<li>
+<p>肩胯联动；</p>
+</li>
+<li>
+<p>动态控制。</p>
+</li>
+</ul>
+<hr>
+<h1 id="十三高级阶段18个月3年以上">十三、高级阶段：18个月～3年以上</h1>
+<p>进入这一阶段后，不需要不断增加功法。</p>
+<p>恰恰相反：</p>
+<blockquote>
+<p><strong>方法越来越少，质量越来越高。</strong></p>
+</blockquote>
+<p>可能形成这样的结构：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>内观
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>站桩
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>力量
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>身体技能
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>日常觉知
+</span></span></code></pre></div><p>这个阶段的目标是：</p>
+<h3 id="身体">身体</h3>
+<ul>
+<li>
+<p>柔而不软；</p>
+</li>
+<li>
+<p>强而不僵；</p>
+</li>
+<li>
+<p>稳而不死；</p>
+</li>
+<li>
+<p>灵而不乱。</p>
+</li>
+</ul>
+<h3 id="心">心</h3>
+<ul>
+<li>
+<p>清醒；</p>
+</li>
+<li>
+<p>稳定；</p>
+</li>
+<li>
+<p>不容易冲动；</p>
+</li>
+<li>
+<p>情绪来时能够觉察；</p>
+</li>
+<li>
+<p>欲望来时能够观察；</p>
+</li>
+<li>
+<p>不执着修炼成果。</p>
+</li>
+</ul>
+<p>最终逐渐形成：</p>
+<blockquote>
+<p><strong>身心统一。</strong></p>
+</blockquote>
+<hr>
+<h1 id="十四大概需要多久">十四、大概需要多久？</h1>
+<p>这个体系不是12周速成计划。</p>
+<p>它应该按“年”计算。</p>
+<p>大致可以理解为：</p>
+<table>
+	<thead>
+			<tr>
+					<th>时间</th>
+					<th>可能变化</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1个月</td>
+					<td>精神状态、身体舒展感开始变化</td>
+			</tr>
+			<tr>
+					<td>3个月</td>
+					<td>柔韧、平衡、基础力量有所提高</td>
+			</tr>
+			<tr>
+					<td>6个月</td>
+					<td>明显感觉身体更加轻灵、稳定</td>
+			</tr>
+			<tr>
+					<td>1年</td>
+					<td>身体控制能力开始明显区别于普通人</td>
+			</tr>
+			<tr>
+					<td>2年</td>
+					<td>可以掌握一定中高级身体技巧</td>
+			</tr>
+			<tr>
+					<td>3～5年</td>
+					<td>身体觉察、力量、柔韧、协调开始真正整合</td>
+			</tr>
+			<tr>
+					<td>5年以上</td>
+					<td>进入长期精炼阶段</td>
+			</tr>
+	</tbody>
+</table>
+<p>但是：</p>
+<blockquote>
+<p><strong>时间不是目标。</strong></p>
+</blockquote>
+<p>有的人一年变化非常明显。</p>
+<p>有的人三年仍然只是在重复动作。</p>
+<p>真正决定进步速度的是：</p>
+<blockquote>
+<p>训练质量 × 规律程度 × 恢复 × 是否受伤。</p>
+</blockquote>
+<hr>
+<h1 id="十五推荐的一周训练结构">十五、推荐的一周训练结构</h1>
+<p>一个较完整但不过度的版本：</p>
+<table>
+	<thead>
+			<tr>
+					<th>星期</th>
+					<th>训练</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>周一</td>
+					<td>内观 + 八部金刚 + 站桩 + 力量</td>
+			</tr>
+			<tr>
+					<td>周二</td>
+					<td>内观 + 八部金刚 + 站桩 + Mobility</td>
+			</tr>
+			<tr>
+					<td>周三</td>
+					<td>内观 + 八部金刚 + 站桩 + 身体控制</td>
+			</tr>
+			<tr>
+					<td>周四</td>
+					<td>内观 + 轻八部金刚 + 站桩 / 恢复</td>
+			</tr>
+			<tr>
+					<td>周五</td>
+					<td>内观 + 八部金刚 + 力量</td>
+			</tr>
+			<tr>
+					<td>周六</td>
+					<td>内观 + 身体控制 / Yoga / Animal Flow</td>
+			</tr>
+			<tr>
+					<td>周日</td>
+					<td>内观 + 轻运动 + 恢复</td>
+			</tr>
+	</tbody>
+</table>
+<p>不必每天全部练。</p>
+<p>核心是：</p>
+<blockquote>
+<p><strong>内观高频，身体训练交替。</strong></p>
+</blockquote>
+<hr>
+<h1 id="十六一个比较理想的晨练结构">十六、一个比较理想的晨练结构</h1>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>05:30 起床
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>05:30～06:30
+</span></span><span style="display:flex;"><span>葛印卡内观
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>06:30～06:50
+</span></span><span style="display:flex;"><span>八部金刚
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>06:50～07:10
+</span></span><span style="display:flex;"><span>站桩
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>07:10以后
+</span></span><span style="display:flex;"><span>洗漱、早餐、开始工作
+</span></span></code></pre></div><p>力量和身体控制训练不一定塞进早晨。</p>
+<p>可以另外安排：</p>
+<blockquote>
+<p>每周2～3天下午或晚上30～60分钟。</p>
+</blockquote>
+<p>否则每天早晨训练两三个小时，很容易变成新的负担。</p>
+<hr>
+<h1 id="十七饮食原则">十七、饮食原则</h1>
+<p>本体系不要求素食，也不要求大量吃肉。</p>
+<p>基本原则只有：</p>
+<blockquote>
+<p><strong>营养充分、不过量、不过度刺激。</strong></p>
+</blockquote>
+<p>重点保证：</p>
+<h3 id="1-蛋白质">1. 蛋白质</h3>
+<p>来源可以包括：</p>
+<ul>
+<li>
+<p>鸡蛋；</p>
+</li>
+<li>
+<p>牛奶 / 酸奶；</p>
+</li>
+<li>
+<p>豆浆；</p>
+</li>
+<li>
+<p>豆腐；</p>
+</li>
+<li>
+<p>豆类；</p>
+</li>
+<li>
+<p>鱼；</p>
+</li>
+<li>
+<p>虾；</p>
+</li>
+<li>
+<p>肉类。</p>
+</li>
+</ul>
+<p>如果同时进行力量训练，长期蛋白质不足会直接限制恢复。</p>
+<hr>
+<h2 id="2-蔬菜水果">2. 蔬菜水果</h2>
+<p>保证：</p>
+<ul>
+<li>
+<p>深色蔬菜；</p>
+</li>
+<li>
+<p>菌菇；</p>
+</li>
+<li>
+<p>十字花科蔬菜；</p>
+</li>
+<li>
+<p>水果。</p>
+</li>
+</ul>
+<p>不需要追求昂贵“超级食物”。</p>
+<hr>
+<h2 id="3-主食">3. 主食</h2>
+<p>不要因为修行而极端低碳。</p>
+<p>适量：</p>
+<ul>
+<li>
+<p>米饭；</p>
+</li>
+<li>
+<p>粗粮；</p>
+</li>
+<li>
+<p>土豆；</p>
+</li>
+<li>
+<p>玉米；</p>
+</li>
+<li>
+<p>燕麦；</p>
+</li>
+</ul>
+<p>都可以作为身体训练的能量来源。</p>
+<hr>
+<h2 id="4-脂肪">4. 脂肪</h2>
+<p>适量：</p>
+<ul>
+<li>
+<p>坚果；</p>
+</li>
+<li>
+<p>芝麻；</p>
+</li>
+<li>
+<p>鸡蛋；</p>
+</li>
+<li>
+<p>鱼类；</p>
+</li>
+<li>
+<p>正常烹饪油脂。</p>
+</li>
+</ul>
+<hr>
+<h1 id="十八关于少食和过午不食">十八、关于“少食”和“过午不食”</h1>
+<p>如果只是：</p>
+<blockquote>
+<p>内观 + 轻量站桩</p>
+</blockquote>
+<p>较清淡饮食通常问题不大。</p>
+<p>但是如果逐渐加入：</p>
+<ul>
+<li>
+<p>力量；</p>
+</li>
+<li>
+<p>体操；</p>
+</li>
+<li>
+<p>倒立；</p>
+</li>
+<li>
+<p>Animal Flow；</p>
+</li>
+<li>
+<p>大量身体控制训练；</p>
+</li>
+</ul>
+<p>就必须观察：</p>
+<ul>
+<li>
+<p>恢复；</p>
+</li>
+<li>
+<p>体重；</p>
+</li>
+<li>
+<p>精力；</p>
+</li>
+<li>
+<p>睡眠；</p>
+</li>
+<li>
+<p>力量表现。</p>
+</li>
+</ul>
+<p>不要为了遵守某种饮食理念而长期处于明显营养不足。</p>
+<p>修行的目的不是：</p>
+<blockquote>
+<p>把身体削弱。</p>
+</blockquote>
+<p>而是：</p>
+<blockquote>
+<p>减少贪欲，同时保持生命机能强健。</p>
+</blockquote>
+<hr>
+<h1 id="十九睡眠与作息">十九、睡眠与作息</h1>
+<p>睡眠的重要程度不低于训练。</p>
+<p>推荐：</p>
+<blockquote>
+<p>尽量保持固定起床和睡觉时间。</p>
+</blockquote>
+<p>如果每天5:30起床，</p>
+<p>通常就需要相应提前入睡。</p>
+<p>不要出现：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>晚上12点睡
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>早晨5:30起
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>坚持晨练
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>长期睡眠不足
+</span></span></code></pre></div><p>然后把疲惫理解成：</p>
+<blockquote>
+<p>“修行过程”。</p>
+</blockquote>
+<p>睡眠不足就是睡眠不足。</p>
+<p>身体恢复能力会直接决定：</p>
+<ul>
+<li>
+<p>激素状态；</p>
+</li>
+<li>
+<p>情绪；</p>
+</li>
+<li>
+<p>力量；</p>
+</li>
+<li>
+<p>肌腱恢复；</p>
+</li>
+<li>
+<p>注意力；</p>
+</li>
+<li>
+<p>内观质量。</p>
+</li>
+</ul>
+<hr>
+<h1 id="二十性生活娱乐与欲望">二十、性生活、娱乐与欲望</h1>
+<p>本体系不是苦行体系。</p>
+<p>核心不是：</p>
+<blockquote>
+<p>“不能享受”。</p>
+</blockquote>
+<p>而是逐渐训练：</p>
+<blockquote>
+<p><strong>我可以享受，但不被享受控制。</strong></p>
+</blockquote>
+<p>真正的问题不是：</p>
+<p>吃东西、娱乐、性、手机本身。</p>
+<p>而是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>刺激
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>渴求
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>不断追求更强刺激
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>失去自主性
+</span></span></code></pre></div><p>因此修性真正训练的是：</p>
+<blockquote>
+<p>念起而觉，觉而不随。</p>
+</blockquote>
+<p>而不是：</p>
+<blockquote>
+<p>念头绝对不能出现。</p>
+</blockquote>
+<hr>
+<h1 id="二十一这个体系最大的优点">二十一、这个体系最大的优点</h1>
+<h2 id="1-身心同时训练">1. 身心同时训练</h2>
+<p>很多体系只练身体。</p>
+<p>也有很多体系只练心。</p>
+<p>这一体系尽量避免两种极端。</p>
+<hr>
+<h2 id="2-内观能够限制修炼执着">2. 内观能够限制“修炼执着”</h2>
+<p>身体训练很容易产生：</p>
+<blockquote>
+<p>我要更强。<br>
+我要气感。<br>
+我要高级动作。<br>
+我要超过别人。</p>
+</blockquote>
+<p>内观会不断提醒：</p>
+<blockquote>
+<p>这些念头本身也是无常的。</p>
+</blockquote>
+<p>因此身体变强的同时，可以尽量避免“我执”也一起变强。</p>
+<hr>
+<h2 id="3-站桩与内观高度互补">3. 站桩与内观高度互补</h2>
+<p>内观培养：</p>
+<blockquote>
+<p>内部觉知。</p>
+</blockquote>
+<p>站桩培养：</p>
+<blockquote>
+<p>静态身体结构觉知。</p>
+</blockquote>
+<p>两者结合，可以显著强化身体感知。</p>
+<hr>
+<h2 id="4-现代力量训练补足传统养生短板">4. 现代力量训练补足传统养生短板</h2>
+<p>很多传统养生功法：</p>
+<p>柔、松、静很好，</p>
+<p>但是：</p>
+<blockquote>
+<p>机械负荷不足。</p>
+</blockquote>
+<p>加入渐进力量训练以后，可以补充：</p>
+<ul>
+<li>
+<p>肌肉；</p>
+</li>
+<li>
+<p>肌腱；</p>
+</li>
+<li>
+<p>骨骼；</p>
+</li>
+<li>
+<p>基础力量。</p>
+</li>
+</ul>
+<hr>
+<h2 id="5-身体技能让所有能力真正整合">5. 身体技能让所有能力真正整合</h2>
+<p>会站、会拉伸、会举重量，</p>
+<p>都不代表真正会控制身体。</p>
+<p>身体技能训练把：</p>
+<blockquote>
+<p>力量 + 柔韧 + 平衡 + 协调 + 觉察</p>
+</blockquote>
+<p>放进一个真实动作里。</p>
+<hr>
+<h1 id="二十二这个体系的缺点">二十二、这个体系的缺点</h1>
+<p>任何体系都有代价。</p>
+<h2 id="1-内容比较多">1. 内容比较多</h2>
+<p>内观、站桩、八部金刚、力量、Mobility、身体技能全部训练，需要时间。</p>
+<p>所以一定不要一开始全上。</p>
+<hr>
+<h2 id="2-容易变成收集功法">2. 容易变成“收集功法”</h2>
+<p>今天学易筋经，</p>
+<p>明天学太极，</p>
+<p>后天瑜伽，</p>
+<p>再学呼吸法，</p>
+<p>最后：</p>
+<blockquote>
+<p>什么都懂一点，什么都没练深。</p>
+</blockquote>
+<p>因此原则是：</p>
+<blockquote>
+<p><strong>少而精。</strong></p>
+</blockquote>
+<hr>
+<h2 id="3-不同体系容易互相干扰">3. 不同体系容易互相干扰</h2>
+<p>尤其：</p>
+<blockquote>
+<p>内观和主动练气必须明确分开。</p>
+</blockquote>
+<p>葛印卡内观强调观察自然现象。</p>
+<p>很多练气体系则要求主动控制。</p>
+<p>不要在同一次练习中混合。</p>
+<hr>
+<h2 id="4-高级身体动作存在受伤风险">4. 高级身体动作存在受伤风险</h2>
+<p>倒立、后弯、单腿深蹲、高级瑜伽动作都应该循序渐进。</p>
+<p>尤其注意：</p>
+<ul>
+<li>
+<p>手腕；</p>
+</li>
+<li>
+<p>肩；</p>
+</li>
+<li>
+<p>腰；</p>
+</li>
+<li>
+<p>膝；</p>
+</li>
+<li>
+<p>颈椎。</p>
+</li>
+</ul>
+<p>高级动作最好有合格老师指导。</p>
+<hr>
+<h1 id="二十三判断自己有没有真正进步">二十三、判断自己有没有真正进步</h1>
+<p>不要主要看：</p>
+<ul>
+<li>
+<p>能不能站一小时；</p>
+</li>
+<li>
+<p>有没有气感；</p>
+</li>
+<li>
+<p>能不能劈叉；</p>
+</li>
+<li>
+<p>能不能倒立。</p>
+</li>
+</ul>
+<p>真正应该观察以下指标。</p>
+<h2 id="身体-1">身体</h2>
+<p>是不是：</p>
+<ul>
+<li>
+<p>更少疼痛；</p>
+</li>
+<li>
+<p>走路更轻快；</p>
+</li>
+<li>
+<p>深蹲更自然；</p>
+</li>
+<li>
+<p>身体更稳定；</p>
+</li>
+<li>
+<p>关节活动更自由；</p>
+</li>
+<li>
+<p>动作更加协调；</p>
+</li>
+<li>
+<p>能更快学会新动作；</p>
+</li>
+<li>
+<p>需要发力时可以发力；</p>
+</li>
+<li>
+<p>不需要发力时能够放松。</p>
+</li>
+</ul>
+<h2 id="心-1">心</h2>
+<p>是不是：</p>
+<ul>
+<li>
+<p>情绪恢复更快；</p>
+</li>
+<li>
+<p>冲动减少；</p>
+</li>
+<li>
+<p>生气时更早察觉；</p>
+</li>
+<li>
+<p>欲望起来时不一定要行动；</p>
+</li>
+<li>
+<p>被批评时反应空间增加；</p>
+</li>
+<li>
+<p>注意力更加稳定；</p>
+</li>
+<li>
+<p>内在杂乱减少。</p>
+</li>
+</ul>
+<p>真正的进步应该：</p>
+<blockquote>
+<p><strong>同时体现在生活里。</strong></p>
+</blockquote>
+<hr>
+<h1 id="二十四最终境界不是修炼得很厉害">二十四、最终境界：不是“修炼得很厉害”</h1>
+<p>整个体系最终不是为了让一个人变成：</p>
+<blockquote>
+<p>很会修炼的人。</p>
+</blockquote>
+<p>而是让修炼逐渐消失在生活里。</p>
+<p>走路：</p>
+<p>身体稳定。</p>
+<p>坐着：</p>
+<p>脊柱自然。</p>
+<p>搬东西：</p>
+<p>知道如何发力。</p>
+<p>跌倒：</p>
+<p>身体能够快速反应。</p>
+<p>情绪起来：</p>
+<p>能够觉察。</p>
+<p>欲望起来：</p>
+<p>能够观察。</p>
+<p>工作：</p>
+<p>能够专注。</p>
+<p>休息：</p>
+<p>真正能够放松。</p>
+<p>这时候：</p>
+<blockquote>
+<p>站桩不只是站桩。<br>
+内观不只是打坐。<br>
+瑜伽不只是瑜伽。<br>
+力量训练也不只是练肌肉。</p>
+</blockquote>
+<p>所有方法最终都指向同一件事：</p>
+<h1 id="身心自主">身心自主</h1>
+<p>身体：</p>
+<blockquote>
+<p>强而不僵，柔而不弱，稳而不滞，灵而不乱。</p>
+</blockquote>
+<p>心：</p>
+<blockquote>
+<p>明而不执，静而不昏，觉而不随。</p>
+</blockquote>
+<p>因此本体系最终追求的不是某一种“功”，而是一种生命状态：</p>
+<blockquote>
+<p><strong>以清醒的心驾驭强健、柔韧、敏锐而自由的身体；<br>
+以稳定的身体承载清净、觉知而不执着的心。</strong></p>
+</blockquote>
+<p>这就是本体系所谓的：</p>
+<h1 id="性命双修">性命双修。</h1>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

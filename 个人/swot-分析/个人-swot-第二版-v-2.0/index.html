@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>个人 SWOT 第二版 v 2.0 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>个人 SWOT 第二版 v 2.0</h1>
+    <div class="content"><h1 id="个人-swot-第二版-v-20">个人 SWOT 第二版 v 2.0</h1>
+<blockquote>
+<p>更新时间：2026 年 8 月 20 日<br>
+分析依据：《个人经历整理》、个人 SWOT 初版本，以及后续补充的家庭、职业、健康和投资信息。</p>
+</blockquote>
+<h2 id="一总体判断">一、总体判断</h2>
+<p>你不是“能力不足型”，而是一个具有较强学习迁移能力、复杂问题解决能力和职业竞争力，但长期结果高度依赖外部结构、健康边界和风险制度的人。</p>
+<p>你过去十年的核心矛盾不是能不能取得阶段性成功，而是：</p>
+<blockquote>
+<p>能否在不透支健康、不扩大尾部风险的前提下，把阶段性成功转化为长期复利。</p>
+</blockquote>
+<p>未来三年的个人战略可以概括为：</p>
+<blockquote>
+<p><strong>以备孕和健康为硬约束，通过可持续的高薪技术工作恢复每年 25～30 万元的储蓄能力；量化投资作为小规模、可验证的第二增长曲线，不承担家庭支出责任；创业暂时退出近期计划。</strong></p>
+</blockquote>
+<hr>
+<h2 id="二分析边界">二、分析边界</h2>
+<p>本版将结论分为三个层次：</p>
+<ol>
+<li><strong>已经验证的事实</strong>：有明确经历、结果或他人反馈支持；</li>
+<li><strong>较可信的判断</strong>：存在多项证据，但仍可能受到情境影响；</li>
+<li><strong>待验证的假设</strong>：目前只能通过小规模实验确认，不作为重大决策前提。</li>
+</ol>
+<p>需要特别区分：</p>
+<ul>
+<li>有投资经验，不等于已经具备稳定投资优势；</li>
+<li>理解风险控制，不等于任何状态下都能执行风险控制；</li>
+<li>工作中执行力强，不等于完全自由时也能稳定执行；</li>
+<li>能在高压下工作，不等于这种工作方式可以长期持续；</li>
+<li>希望拥有公司，不等于适合独自经营一家 30～50 人的公司。</li>
+</ul>
+<hr>
+<h2 id="三更新后的-swot">三、更新后的 SWOT</h2>
+<h3 id="strengths优势">Strengths：优势</h3>
+<table>
+	<thead>
+			<tr>
+					<th>编号</th>
+					<th>优势</th>
+					<th>依据</th>
+					<th style="text-align: right">置信度</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>S1</td>
+					<td>学习和跨领域迁移能力较强</td>
+					<td>先后进入量化编程、少儿编程、视觉可视化和机器人等领域</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>S2</td>
+					<td>擅长解决陌生、复杂和缺少现成方案的问题</td>
+					<td>工作中经常承担此前无人完成或他人较难完成的项目</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>S3</td>
+					<td>具有系统思维和抓关键问题的能力</td>
+					<td>习惯先理解整体结构，再进入细节并推进落地</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>S4</td>
+					<td>职业能力经过真实市场验证</td>
+					<td>离职前年薪 40 多万元，公司曾提出约 50 万元的薪资水平</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>S5</td>
+					<td>在责任、期限和反馈明确的环境中执行力强</td>
+					<td>工作状态下能够快速学习、推进项目并承担团队责任</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>S6</td>
+					<td>具备教学、表达和一定的团队带领能力</td>
+					<td>有少儿编程教学主管及 Leader 经历</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+			<tr>
+					<td>S7</td>
+					<td>心理恢复和重新开始的能力较强</td>
+					<td>面对爆仓、职业转换和习惯中断时较少长期后悔或自责</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+			<tr>
+					<td>S8</td>
+					<td>家庭资产负债结构较稳健</td>
+					<td>有房有车、无贷款，夫妻共同资产约 60～70 万元</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>S9</td>
+					<td>家庭支出较低，过去有较好的储蓄能力</td>
+					<td>家庭年支出约 10 万元，过去每年可储蓄约 25～30 万元</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>S10</td>
+					<td>投资行为已经出现积极变化</td>
+					<td>最近三年未使用杠杆，约 30 万元投资没有严重亏损</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+			<tr>
+					<td>S11</td>
+					<td>家庭支持度较高</td>
+					<td>配偶总体支持备孕、工作、投资和远期创业，父母可提供育儿补贴</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>S12</td>
+					<td>阶段性成长和获得外部认可的能力较强</td>
+					<td>在多个领域取得一定成果，离职时多次获得老板加薪挽留</td>
+					<td style="text-align: right">高</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="weaknesses弱点">Weaknesses：弱点</h3>
+<table>
+	<thead>
+			<tr>
+					<th>编号</th>
+					<th>弱点</th>
+					<th>具体表现</th>
+					<th style="text-align: right">置信度</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>W1</td>
+					<td>顺风期容易扩大风险</td>
+					<td>过去约三次出现“小本金盈利—风险扩大—最终爆仓”的循环</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>W2</td>
+					<td>风控规则仍依赖本人最终自律</td>
+					<td>程序规则理论上可以由自己修改，目前缺少真正的外部约束</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>W3</td>
+					<td>完全自由状态下持续交付能力尚未验证</td>
+					<td>过去三年的自由时间里没有独立完成明确的个人项目</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>W4</td>
+					<td>工作执行力可能依赖过度投入</td>
+					<td>过去能够高强度工作，但同时出现久坐、浑身疼痛和强烈健康担忧</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>W5</td>
+					<td>耐心、细节和范围控制不足</td>
+					<td>曾被评价速度过快、不够细致、想得太远、希望一次做得过于完整</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>W6</td>
+					<td>投资优势尚未得到验证</td>
+					<td>最近三年累计盈利约 3 万元，风险有所收敛，但尚无稳定超额收益证据</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>W7</td>
+					<td>长期行为容易受到即时刺激干扰</td>
+					<td>短视频、小说或其他刺激行为频率不一定高，但可能造成较长时间的注意力转移和内耗</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+			<tr>
+					<td>W8</td>
+					<td>公司愿景与个人偏好存在错位</td>
+					<td>希望远期拥有 30～50 人公司，但不喜欢销售、招聘、绩效和人员冲突</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>W9</td>
+					<td>价值排序与日常投入存在偏差</td>
+					<td>重大选择中重视健康和家庭，但日常精力更容易流向投资</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+			<tr>
+					<td>W10</td>
+					<td>职业复利容易被主动换轨打断</td>
+					<td>当学习速度下降或感觉空间有限时倾向于离职，跨领域广度较强，但单一主航道的连续积累不足</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="opportunities外部机会">Opportunities：外部机会</h3>
+<table>
+	<thead>
+			<tr>
+					<th>编号</th>
+					<th>机会</th>
+					<th>意义</th>
+					<th style="text-align: right">置信度</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>O1</td>
+					<td>较低家庭支出带来的选择空间</td>
+					<td>允许在不孤注一掷的情况下恢复职业、备孕和验证量化系统</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>O2</td>
+					<td>配偶与父母的家庭支持</td>
+					<td>能够降低备孕、育儿和职业转换阶段的部分压力</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>O3</td>
+					<td>编程与投资经验可以形成交叉能力</td>
+					<td>可以将研究、回测、交易执行和风险管理程序化</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+			<tr>
+					<td>O4</td>
+					<td>AI 工具提高个人开发和研究效率</td>
+					<td>可能放大搜索、模仿、整合和快速学习的优势</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>O5</td>
+					<td>重新进入技术岗位恢复现金流</td>
+					<td>职业收入仍是未来几年积累本金最可靠的来源</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+			<tr>
+					<td>O6</td>
+					<td>项目化输出可以替代纯意志力学习</td>
+					<td>真实交付、公开记录或合作关系可能成为有效的外部结构</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="threats外部威胁">Threats：外部威胁</h3>
+<table>
+	<thead>
+			<tr>
+					<th>编号</th>
+					<th>威胁</th>
+					<th>可能后果</th>
+					<th style="text-align: right">置信度</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>T1</td>
+					<td>备孕、找工作、健康恢复和量化研究同时争夺资源</td>
+					<td>主线不清时容易每件事都推进，但每件事都缺少稳定进展</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>T2</td>
+					<td>重新进入高强度、久坐的工作环境</td>
+					<td>可能重复上一份工作的健康问题并再次被迫中断职业</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>T3</td>
+					<td>家庭收入主要依赖个人职业收入</td>
+					<td>失业或健康中断会直接影响家庭现金流</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>T4</td>
+					<td>市场极端行情和策略失效</td>
+					<td>如果资金隔离或风险规则失效，可能重新造成重大损失</td>
+					<td style="text-align: right">高</td>
+			</tr>
+			<tr>
+					<td>T5</td>
+					<td>过高的十年财富目标形成风险诱导</td>
+					<td>为了实现投资年收益 100 万元，可能主动提高收益目标和风险暴露</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+			<tr>
+					<td>T6</td>
+					<td>长期创业目标与经营职责不匹配</td>
+					<td>未来如果仅受成就感驱动创业，可能低估销售、管理和组织工作的成本</td>
+					<td style="text-align: right">中高</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="四与初版本相比的主要修正">四、与初版本相比的主要修正</h2>
+<h3 id="1-不再直接认定1100-能力弱">1. 不再直接认定“1→100 能力弱”</h3>
+<p>现有经历能够证明完全自由状态下的个人项目持续性不足，但不能证明职业中的长期迭代能力弱。</p>
+<p>更准确的结论是：</p>
+<blockquote>
+<p>对缺少真实用户、责任、反馈和截止时间的长期任务，持续动力可能较弱。</p>
+</blockquote>
+<p>是否具备稳定的 1→100 能力，应通过一个持续 12 周以上的个人项目验证。</p>
+<h3 id="2-将风险意识从确定优势改为待验证能力">2. 将“风险意识”从确定优势改为待验证能力</h3>
+<p>最近三年不使用杠杆、没有严重亏损，是积极证据。但真正需要验证的是：</p>
+<ul>
+<li>连续亏损时是否继续执行系统；</li>
+<li>连续盈利时是否不扩大风险；</li>
+<li>出现强烈主观判断时是否不临时修改程序；</li>
+<li>系统发生异常时是否能够及时停止，而不是人工扩大干预。</li>
+</ul>
+<p>因此，目前可以确认的是风险认知和行为有所改善，不能确认风控已经完全稳定。</p>
+<h3 id="3-不再把内容创作和创业视为确定主线">3. 不再把内容创作和创业视为确定主线</h3>
+<p>内容输出可能适合作为外部约束工具，但尚未通过持续发布验证。</p>
+<p>创办 30～50 人公司属于远期价值愿景，而不是未来三年的工作目标。考虑到不喜欢销售、招聘和人员管理，未来更可能适合：</p>
+<ul>
+<li>担任技术合伙人，由其他合伙人负责经营；</li>
+<li>建立小而精的技术或研究团队；</li>
+<li>投资或支持价值观一致的公司；</li>
+<li>通过公益项目、基金或专业服务回馈社会。</li>
+</ul>
+<h3 id="4-将健康从一般目标提升为职业硬约束">4. 将健康从一般目标提升为职业硬约束</h3>
+<p>过去的工作成绩伴随着长期久坐、超负荷工作和明显身体不适。因此，“能加班”不再作为单纯优势，而被视为一种不可长期复制的工作方式。</p>
+<p>以后选择工作时，应先排除明显损害健康的岗位，再在剩余岗位中比较薪资与成长性。</p>
+<h3 id="5-将领域深度较浅改为职业复利容易被换轨打断">5. 将“领域深度较浅”改为“职业复利容易被换轨打断”</h3>
+<p>过去在量化编程、少儿编程教育和视觉可视化编程等岗位中，通常能够较快取得阶段性成果，并在离职时获得老板加薪挽留。这是能力和外部认可的积极证据。</p>
+<p>但这些经历也呈现出一个重复模式：当边际学习速度下降、阶段目标完成或主观上感觉发展空间有限时，容易选择进入新的领域。</p>
+<p>这不能直接证明“1→100 能力弱”或“专业深度一定不足”。更准确的风险是：</p>
+<blockquote>
+<p><strong>在专业积累开始产生长期复利之前主动换轨，使职业广度不断增加，但单一主航道上的连续积累不足。</strong></p>
+</blockquote>
+<p>未来可以换公司、换项目和换技术栈，但每次变化应尽量保留核心能力积累，避免反复从接近零的位置开始。</p>
+<hr>
+<h2 id="五未来三年的优先顺序">五、未来三年的优先顺序</h2>
+<h3 id="第一优先级备孕家庭和健康">第一优先级：备孕、家庭和健康</h3>
+<p>备孕具有明确的时间敏感性，也是本人在重大冲突中的最高优先事项。</p>
+<p>这一阶段的原则是：</p>
+<ul>
+<li>不因投资机会挪用家庭安全资金；</li>
+<li>不因追求高薪重新进入不可持续的工作环境；</li>
+<li>对过去久坐和身体疼痛问题进行必要的医学检查与生活调整；</li>
+<li>将运动、睡眠和工作姿势作为职业可持续性的组成部分。</li>
+</ul>
+<h3 id="第二优先级恢复可持续的职业收入">第二优先级：恢复可持续的职业收入</h3>
+<p>计划在 2026 年底或 2027 年初开始找工作。</p>
+<p>当前基本要求包括：</p>
+<ul>
+<li>年薪最低 35 万元；</li>
+<li>双休；</li>
+<li>通勤时间在 1 小时以内；</li>
+<li>不接受工作强度大但工资低的岗位。</li>
+</ul>
+<p>上述条件还应进一步具体化：</p>
+<ul>
+<li>35 万元指税前固定现金还是包含奖金、期权的总包；</li>
+<li>通勤 1 小时指单程还是往返；</li>
+<li>工作日最晚可以接受几点下班；</li>
+<li>是否接受出差、值班、长期在线和隐性加班；</li>
+<li>愿意用多少收入换取明显更健康的工作节奏。</li>
+</ul>
+<p>更合理的择业原则是：</p>
+<blockquote>
+<p><strong>先排除会重复损害健康的岗位，再在剩余岗位中选择薪资和成长性最高的机会。</strong></p>
+</blockquote>
+<p>同时，下一阶段应建立相对稳定的职业主航道。可以将主航道暂定为：</p>
+<blockquote>
+<p><strong>复杂软件系统 × AI 工具 × 金融或量化研究。</strong></p>
+</blockquote>
+<p>未来仍然可以更换公司、项目和具体技术，但新选择应尽量叠加已有能力，而不是仅因新鲜感下降就完全换轨。</p>
+<h3 id="第三优先级验证量化系统">第三优先级：验证量化系统</h3>
+<p>量化投资在未来三年属于第二增长曲线，但不能承担家庭支出责任。</p>
+<p>当前目标不是依靠量化获得高收入，而是证明：</p>
+<ol>
+<li>策略在计入全部成本后具有正期望；</li>
+<li>回撤在预定范围内；</li>
+<li>不同市场环境下没有明显失效；</li>
+<li>本人能够在亏损和盈利阶段都遵守规则；</li>
+<li>系统异常不会危及家庭核心资产。</li>
+</ol>
+<h3 id="暂不作为主线创业和内容变现">暂不作为主线：创业和内容变现</h3>
+<p>创业是后期目标，未来三年不应同时占用大量资源。</p>
+<p>内容输出可以作为量化研究的辅助交付机制进行小规模实验，但暂时不设收入目标。</p>
+<hr>
+<h2 id="六家庭资金与投资资金结构">六、家庭资金与投资资金结构</h2>
+<p>家庭当前情况：</p>
+<ul>
+<li>夫妻共同资产约 60～70 万元；</li>
+<li>家庭年总支出约 10 万元；</li>
+<li>家庭主要收入来自本人；</li>
+<li>配偶收入主要作为其个人零花钱；</li>
+<li>过去每年大约可储蓄 25～30 万元；</li>
+<li>备孕、生产和育儿阶段可以得到父母额外补贴。</li>
+</ul>
+<p>从风险管理角度，资金至少应在逻辑和账户权限上分为三层。</p>
+<h3 id="1-家庭安全资金">1. 家庭安全资金</h3>
+<p>用途包括：</p>
+<ul>
+<li>日常支出；</li>
+<li>求职和收入中断；</li>
+<li>医疗与健康；</li>
+<li>备孕、生产和育儿中的计划外支出。</li>
+</ul>
+<p>这部分资金不进入量化程序，也不因市场机会而挪用。</p>
+<h3 id="2-核心长期投资资金">2. 核心长期投资资金</h3>
+<p>用于指数、股息、债券或其他长期资产配置。</p>
+<p>核心原则是：</p>
+<blockquote>
+<p>不因为主观上非常看好某个高风险机会，就将核心资产转入风险账户。</p>
+</blockquote>
+<h3 id="3-量化验证资金">3. 量化验证资金</h3>
+<p>只使用即使出现极端损失，也不会影响家庭计划和职业选择的资金。</p>
+<p>初期应以小规模实盘验证为主。在完成足够长的记录之前，不因短期盈利扩大资金规模。</p>
+<p>父母补贴可以降低家庭压力，但不应因此将备孕和育儿预算视为零，也不应转化为额外风险投资额度。</p>
+<hr>
+<h2 id="七投资目标的可行性校正">七、投资目标的可行性校正</h2>
+<p>按照以下假设进行粗略测算：</p>
+<ul>
+<li>当前本金 65 万元；</li>
+<li>每年新增储蓄 25～30 万元；</li>
+<li>长期年化收益率 10%；</li>
+<li>时间 10 年。</li>
+</ul>
+<p>十年后资产大约为：</p>
+<ul>
+<li>每年新增 25 万元：约 567 万元；</li>
+<li>每年新增 30 万元：约 647 万元。</li>
+</ul>
+<p>如果不计算任何投资收益，十年后约为 315～365 万元。</p>
+<p>若希望十年后达到 1000 万元，并假设年化收益率为 10%，每年需要新增约 52 万元，明显高于过去的储蓄能力。</p>
+<p>因此，“45 岁时投资年收益达到 100 万元”不能同时默认以下三个条件：</p>
+<ol>
+<li>本金主要依靠目前的储蓄速度积累；</li>
+<li>长期年化收益率约为 10%；</li>
+<li>不承担明显更高的风险。</li>
+</ol>
+<p>至少需要改变其中一项：</p>
+<ul>
+<li>延长时间；</li>
+<li>显著提高职业或事业收入；</li>
+<li>降低年收益 100 万元的目标；</li>
+<li>承担更高投资风险。</li>
+</ul>
+<p>最后一种方案最容易重新触发过去的风险模式，因此不应成为主要路径。</p>
+<p>更合理的十年目标是：</p>
+<blockquote>
+<p><strong>建立约 500～700 万元级别的家庭净资产和经过完整验证的投资体系；投资收入成为重要补充，但是否停止工作取决于本金规模、家庭支出和系统稳定性，而不是某一年恰好获得高收益。</strong></p>
+</blockquote>
+<hr>
+<h2 id="八量化投资风控框架">八、量化投资风控框架</h2>
+<h3 id="1-统一风险口径">1. 统一风险口径</h3>
+<p>当前表述中，“单个货币风险 0.5%”与“10 万元最大亏损 5%”并不一致：</p>
+<ul>
+<li>10 万元的 0.5% 是 500 元；</li>
+<li>10 万元的 5% 是 5000 元。</li>
+</ul>
+<p>应分别定义：</p>
+<ul>
+<li>单笔交易最大初始风险；</li>
+<li>单品种累计风险；</li>
+<li>高相关品种合并风险；</li>
+<li>单策略最大回撤；</li>
+<li>量化账户最大回撤；</li>
+<li>核心投资账户最大回撤；</li>
+<li>家庭可投资资产最大回撤。</li>
+</ul>
+<h3 id="2-盈亏比不能单独证明策略有效">2. 盈亏比不能单独证明策略有效</h3>
+<p>“至少 1:2 的盈亏比”还需要结合：</p>
+<ul>
+<li>胜率；</li>
+<li>交易频率；</li>
+<li>手续费和滑点；</li>
+<li>连续亏损次数；</li>
+<li>品种和策略相关性；</li>
+<li>极端跳空与流动性风险；</li>
+<li>策略容量和市场状态变化。</li>
+</ul>
+<p>最终应关注扣除全部成本后的长期期望，以及在最坏情景下能否继续生存。</p>
+<h3 id="3-程序约束必须增加修改成本">3. 程序约束必须增加修改成本</h3>
+<p>因为程序由本人编写，所以不存在绝对不可修改的规则。真正可行的目标是让兴奋状态下的修改变慢、可见、可追溯，并且无法危及家庭资产。</p>
+<p>建议包括：</p>
+<ul>
+<li>持仓期间禁止修改风控参数；</li>
+<li>参数修改必须经过 48～72 小时冷静期；</li>
+<li>每次修改保留版本、理由和回测对比；</li>
+<li>风控参数与策略参数分开管理；</li>
+<li>程序只能访问量化账户，不能调用核心资产；</li>
+<li>达到最大回撤后自动停止；</li>
+<li>恢复交易前必须完成书面复盘；</li>
+<li>扩大资金必须满足预设的实盘周期、回撤和规则遵守条件；</li>
+<li>定期向配偶或可信任的人披露量化账户规模与最大风险。</li>
+</ul>
+<h3 id="4-真正需要验证的是本人和系统的共同稳定性">4. 真正需要验证的是本人和系统的共同稳定性</h3>
+<p>未来量化系统的验证问题包括：</p>
+<ul>
+<li>连续亏损时，能否不随意停止有效策略；</li>
+<li>连续盈利时，能否不加杠杆、不扩大风险；</li>
+<li>主观上认为机会极高时，能否仍然服从组合风险限制；</li>
+<li>程序出现数据、网络或执行异常时，能否安全停止；</li>
+<li>策略失效时，能否根据预先规则退出，而不是用信念坚持。</li>
+</ul>
+<hr>
+<h2 id="九建议完成的第一个个人项目">九、建议完成的第一个个人项目</h2>
+<p>目前没有在完全自由状态下独立完成个人项目的记录。因此，应通过一个边界清晰的项目验证自主交付能力。</p>
+<p>建议项目为：</p>
+<blockquote>
+<p><strong>量化交易与风险管理系统 v1.0</strong></p>
+</blockquote>
+<p>项目周期可以设置为 12 周，最终交付物至少包括：</p>
+<ol>
+<li>一份投资政策与资金隔离说明；</li>
+<li>一个可以复现的回测程序；</li>
+<li>一个明确的策略假设；</li>
+<li>样本内、样本外和压力测试结果；</li>
+<li>手续费、滑点和异常行情模拟；</li>
+<li>一套统一的风险指标；</li>
+<li>一份程序规则修改流程；</li>
+<li>一个小规模模拟盘或实盘记录方案；</li>
+<li>每周一次固定进度记录；</li>
+<li>第 12 周按时发布的项目总结。</li>
+</ol>
+<p>这个项目的第一目的不是赚钱，而是验证：</p>
+<blockquote>
+<p>在没有公司和上级要求的情况下，能否依靠明确边界、截止时间和公开记录完成一次持续交付。</p>
+</blockquote>
+<hr>
+<h2 id="十健康与工作方式">十、健康与工作方式</h2>
+<p>过去的健康问题不能只归因为“上班”，需要进一步区分：</p>
+<ul>
+<li>久坐；</li>
+<li>工位和姿势；</li>
+<li>缺少运动；</li>
+<li>睡眠不足；</li>
+<li>工作日过长；</li>
+<li>持续心理压力；</li>
+<li>其他需要医学评估的身体问题。</li>
+</ul>
+<p>在重新找工作前，建议完成必要的医学检查，并为下一份工作建立最低健康标准，例如：</p>
+<ul>
+<li>可以稳定获得双休；</li>
+<li>工作日不存在长期、常态化深夜加班；</li>
+<li>通勤不会持续侵占睡眠和运动时间；</li>
+<li>每天可以定时起身和活动；</li>
+<li>保留固定的运动、睡眠和家庭时间；</li>
+<li>身体再次出现持续异常时能够及时处理，而不是依靠忍耐维持工作。</li>
+</ul>
+<p>高薪的意义是提高家庭安全和资本积累速度，而不是交换再次严重损害健康的工作方式。</p>
+<hr>
+<h2 id="十一刺激行为与注意力管理">十一、刺激行为与注意力管理</h2>
+<p>目前没有足够证据将短视频、小说、色情内容等行为定义为成瘾，因为频率并不高。</p>
+<p>但一次触发可能造成前后约两周的注意力转移或内耗，因此属于：</p>
+<blockquote>
+<p><strong>低频，但影响周期较长的注意力风险。</strong></p>
+</blockquote>
+<p>需要记录的不是单纯发生次数，而是：</p>
+<ul>
+<li>触发前的压力、孤独、无聊或情绪状态；</li>
+<li>对睡眠、工作、家庭和量化研究的实际影响；</li>
+<li>内耗来自行为本身，还是来自行为后的自我评价；</li>
+<li>什么环境和替代活动能够缩短影响周期。</li>
+</ul>
+<p>这一问题宜通过观察触发条件和调整环境处理，而不是依靠道德批评或强烈自责。</p>
+<hr>
+<h2 id="十二未来三年的阶段计划">十二、未来三年的阶段计划</h2>
+<h3 id="阶段一现在至开始求职">阶段一：现在至开始求职</h3>
+<p>主线：备孕、健康、求职准备。</p>
+<p>辅助任务：</p>
+<ul>
+<li>明确下一份工作的健康红线；</li>
+<li>更新技术能力、简历和项目材料；</li>
+<li>完成量化交易与风险管理系统 v1.0；</li>
+<li>只进行小规模验证，不追求投资收入；</li>
+<li>建立家庭安全资金与投资资金的隔离。</li>
+</ul>
+<h3 id="阶段二求职和重新工作后的前六个月">阶段二：求职和重新工作后的前六个月</h3>
+<p>主线：恢复稳定职业收入并观察身体适应情况。</p>
+<p>原则：</p>
+<ul>
+<li>不同时扩大工作、量化和内容创作三条战线；</li>
+<li>量化系统以维护和记录为主；</li>
+<li>不因重新获得收入而立即增加风险资金；</li>
+<li>每月复盘睡眠、疼痛、家庭时间和实际工作时长。</li>
+</ul>
+<h3 id="阶段三稳定工作六个月以后">阶段三：稳定工作六个月以后</h3>
+<p>根据以下结果决定量化投入是否升级：</p>
+<ul>
+<li>职业收入和储蓄是否恢复；</li>
+<li>健康是否稳定；</li>
+<li>家庭阶段是否允许增加研究时间；</li>
+<li>量化系统是否具备完整记录；</li>
+<li>是否出现规则违规；</li>
+<li>回撤是否符合预先设计。</li>
+</ul>
+<p>只有上述条件同时满足，才逐步增加量化资金或研究时间。</p>
+<hr>
+<h2 id="十三建议跟踪的年度指标">十三、建议跟踪的年度指标</h2>
+<h3 id="家庭与健康">家庭与健康</h3>
+<ul>
+<li>备孕和家庭阶段进展；</li>
+<li>家庭年支出；</li>
+<li>家庭安全资金覆盖年数；</li>
+<li>睡眠、疼痛和运动情况；</li>
+<li>每周实际工作与通勤时间。</li>
+</ul>
+<h3 id="职业">职业</h3>
+<ul>
+<li>税前年薪与固定现金收入；</li>
+<li>每年实际储蓄；</li>
+<li>技术能力和行业经验积累；</li>
+<li>新工作是否延续并加强既有职业主航道；</li>
+<li>是否因为新鲜感下降而过早产生换轨冲动；</li>
+<li>工作强度是否突破健康红线；</li>
+<li>是否形成可公开或可复用的职业成果。</li>
+</ul>
+<h3 id="投资">投资</h3>
+<ul>
+<li>年度收益率；</li>
+<li>相对合适基准的表现；</li>
+<li>最大回撤；</li>
+<li>波动率及风险调整后收益；</li>
+<li>实际手续费与滑点；</li>
+<li>最大连续亏损；</li>
+<li>风控规则违规次数；</li>
+<li>规则修改次数和原因；</li>
+<li>核心资产与量化账户是否始终隔离。</li>
+</ul>
+<h3 id="自主执行">自主执行</h3>
+<ul>
+<li>是否按期完成个人项目；</li>
+<li>每季度完成的明确交付物数量；</li>
+<li>是否依靠固定期限、合作或公开记录形成外部约束；</li>
+<li>项目中断后恢复所需的时间。</li>
+</ul>
+<hr>
+<h2 id="十四最终战略总结">十四、最终战略总结</h2>
+<p>你的核心优势不是预测市场，也不是长期靠意志力保持高度自律，而是：</p>
+<blockquote>
+<p><strong>快速理解复杂系统、学习陌生领域，并在真实责任和反馈中解决问题。</strong></p>
+</blockquote>
+<p>你最需要防范的也不是一般意义上的懒惰，而是：</p>
+<blockquote>
+<p><strong>成功后的风险扩张、自由环境中的结构缺失、用健康换取短期高产出，以及在长期复利形成前过早换轨。</strong></p>
+</blockquote>
+<p>因此，未来十年最适合你的路线不是再次寻找一次快速翻倍的机会，而是：</p>
+<blockquote>
+<p><strong>以家庭和健康为底座，以可持续的技术收入积累本金，以小规模、可审计的方式验证量化能力，再根据真实记录逐步扩大投资与事业选择。</strong></p>
+</blockquote>
+<p>最终原则可以压缩为一句话：</p>
+<blockquote>
+<p><strong>发挥探索和解决问题的能力，但用制度约束风险；可以更换环境和项目，但尽量不更换能力主航道；依靠项目和责任获得执行力，用职业现金流与长期复利替代孤注一掷。</strong></p>
+</blockquote>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

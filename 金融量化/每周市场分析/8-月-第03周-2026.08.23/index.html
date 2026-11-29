@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>8 月 第03周 [2026.08.23] | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>8 月 第03周 [2026.08.23]</h1>
+    <div class="content"><h3 id="核心结论">核心结论</h3>
+<p>本周市场主线从“数据降温、9 月暂缓加息”切换为：<strong>长端美债与财政信用风险上升，同时油价因伊朗局势再度走高。</strong></p>
+<p>美国经济数据并未全面转弱——8 月服务业 PMI 大超预期、初请失业金人数低于预期；但长债收益率一度升至 2007 年以来高位，财政部加码回购长债也只带来短暂缓解。市场因此出现了一个典型组合：<strong>美股回调、美元走弱、黄金和比特币大涨、原油大涨</strong>。这更像是“债务/货币购买力担忧交易”，而不是传统的宽松交易。 <a href="https://www.reuters.com/business/us-treasury-buyback-briefly-eases-bond-rout-debt-worries-persist-2026-08-20/">Reuters</a></p>
+<h1 id="a-本周大事件">A. 本周大事件</h1>
+<table>
+	<thead>
+			<tr>
+					<th>日期</th>
+					<th>事件 / 数据</th>
+					<th style="text-align: right">市场预期</th>
+					<th style="text-align: right">实际结果</th>
+					<th>主要影响</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>8月17日</td>
+					<td>中国 7 月工业、消费与投资数据</td>
+					<td style="text-align: right">工业增加值 <strong>+4.8%</strong>；社零 <strong>+1.5%</strong>；1—7 月固投约 <strong>-6.0%</strong></td>
+					<td style="text-align: right">工业增加值 <strong>+4.5%</strong>；社零 <strong>+0.6%</strong>；固投 <strong>-6.7%</strong></td>
+					<td>三项均弱于预期。出口和 AI 相关制造仍有支撑，但内需、地产链与民间投资继续走弱，强化政策加码预期。 <a href="https://www.reuters.com/world/china/chinas-industrial-output-slows-july-retail-sales-miss-forecasts-2026-08-17/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月18日</td>
+					<td>美国 7 月住房开工</td>
+					<td style="text-align: right">—</td>
+					<td style="text-align: right">总开工 <strong>-12.4%</strong> 至年化 <strong>123.9 万套</strong>；独栋开工 <strong>-9.9%</strong></td>
+					<td>高按揭利率继续压制地产；与 AI 驱动的制造业扩张形成明显分化。 <a href="https://www.reuters.com/world/us/us-single-family-housing-starts-slide-july-2026-08-18/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月19日</td>
+					<td>美国财政部加码回购长债</td>
+					<td style="text-align: right">—</td>
+					<td style="text-align: right">10—30 年期单次回购额由 <strong>20 亿美元</strong> 提升至至少 <strong>40 亿美元</strong></td>
+					<td>市场短暂将其解读为“类扭转操作”，30 年期收益率一度回落；但回购规模相对 <strong>32.2 万亿美元</strong> 国债市场有限，未改变财政赤字与供给压力。 <a href="https://www.reuters.com/world/us-treasury-double-sizes-some-debt-buyback-operations-least-4-billion-2026-08-19/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月20日</td>
+					<td>美国初请失业金人数</td>
+					<td style="text-align: right"><strong>21.0 万</strong></td>
+					<td style="text-align: right"><strong>20.6 万</strong>，前值 21.2 万</td>
+					<td>略好于预期，显示美国并非“就业快速坍塌”；这与此前疲弱非农相互矛盾，使联储不具备明确转鸽的依据。 <a href="https://www.reuters.com/world/us/us-weekly-jobless-claims-dip-latest-week-2026-08-20/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月20日</td>
+					<td>沃尔玛业绩与消费信号</td>
+					<td style="text-align: right">同店销售增长 <strong>+3.8%</strong></td>
+					<td style="text-align: right"><strong>+2.6%</strong>；三季度 EPS 指引 <strong>62—64 美分</strong>，低于预期 68 美分</td>
+					<td>沃尔玛股价跌约 <strong>9%</strong>。汽油价格与消费者支出压力开始传导到零售龙头，压低可选消费和风险偏好。 <a href="https://www.reuters.com/business/walmart-reports-rare-comparable-sales-miss-consumers-pare-back-spending-2026-08-20/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>8月21日</td>
+					<td>美国 8 月 S&amp;P Global PMI 初值</td>
+					<td style="text-align: right">制造业 <strong>53.9</strong>；服务业 <strong>54.0</strong></td>
+					<td style="text-align: right">制造业 <strong>53.2</strong>；服务业 <strong>56.8</strong>；综合 <strong>56.0</strong></td>
+					<td>服务业远超预期，综合 PMI 创 2022 年 4 月以来最高，说明美国需求并未失速；这限制了市场对快速宽松的想象。 <a href="https://www.reuters.com/business/us-service-sector-fuels-acceleration-business-activity-sp-global-says-2026-08-21/">Reuters</a></td>
+			</tr>
+			<tr>
+					<td>全周</td>
+					<td>伊朗局势、霍尔木兹风险与油价</td>
+					<td style="text-align: right">—</td>
+					<td style="text-align: right">外交僵局延续，油价升至约四周高位</td>
+					<td>油价上涨重新推高通胀尾部风险，并直接冲击航空、运输、化工与消费者实际购买力。 <a href="https://www.reuters.com/world/china/global-markets-global-markets-2026-08-21/">Reuters</a></td>
+			</tr>
+	</tbody>
+</table>
+<h1 id="2-本周走势汇总">2. 本周走势汇总</h1>
+<h4 id="主要股票指数">主要股票指数</h4>
+<table>
+	<thead>
+			<tr>
+					<th>指数</th>
+					<th style="text-align: right">本周涨跌</th>
+					<th style="text-align: right">8月21日收盘</th>
+					<th>周内特征</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>标普 500</td>
+					<td style="text-align: right"><strong>-1.43%</strong></td>
+					<td style="text-align: right"><strong>7,674.37</strong></td>
+					<td>长端收益率上升压低估值，周五反弹但未扭转周跌。</td>
+			</tr>
+			<tr>
+					<td>纳斯达克综合指数</td>
+					<td style="text-align: right"><strong>-2.05%</strong></td>
+					<td style="text-align: right"><strong>26,180.45</strong></td>
+					<td>对利率最敏感，科技与半导体领跌。</td>
+			</tr>
+			<tr>
+					<td>道琼斯</td>
+					<td style="text-align: right"><strong>-0.85%</strong></td>
+					<td style="text-align: right"><strong>53,277.01</strong></td>
+					<td>相对抗跌，周五上涨约 1%。</td>
+			</tr>
+			<tr>
+					<td>恒生指数</td>
+					<td style="text-align: right"><strong>约 +3.55%</strong></td>
+					<td style="text-align: right"><strong>26,009.46</strong></td>
+					<td>港股跑赢 A 股，受科技与政策预期支撑。</td>
+			</tr>
+			<tr>
+					<td>上证指数</td>
+					<td style="text-align: right"><strong>约 -0.56%</strong></td>
+					<td style="text-align: right"><strong>3,905.20</strong></td>
+					<td>内需数据偏弱，市场等待更明确的财政支持。</td>
+			</tr>
+			<tr>
+					<td>沪深 300</td>
+					<td style="text-align: right"><strong>约 -1.01%</strong></td>
+					<td style="text-align: right"><strong>4,618.90</strong></td>
+					<td>大盘价值与顺周期板块受内需和全球利率压力影响。</td>
+			</tr>
+	</tbody>
+</table>
+<p>美股周度数据及收盘价以 8 月 21 日收盘为准；A/H 股涨跌按 8 月 14 日至 8 月 21 日收盘计算。 <a href="https://apnews.com/article/09c079b43680c3e4564346892b5dc824">AP</a> <a href="https://www.reuters.com/markets/quote/.HSI/">Reuters</a> <a href="https://www.reuters.com/markets/quote/.SSEC/">Reuters</a> <a href="https://finance.yahoo.com/quote/000300.SS/">CSI 300</a></p>
+<h4 id="汇率利率商品及加密资产">汇率、利率、商品及加密资产</h4>
+<table>
+	<thead>
+			<tr>
+					<th>品种</th>
+					<th style="text-align: right">周末水平 / 本周表现</th>
+					<th>本周解读</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>美元指数</td>
+					<td style="text-align: right"><strong>98.80</strong>，周跌约 <strong>0.83%</strong></td>
+					<td>财政部回购长债未能平息债务担忧，美元反而走弱。</td>
+			</tr>
+			<tr>
+					<td>10 年期美债收益率</td>
+					<td style="text-align: right">约 <strong>4.71%</strong></td>
+					<td>回购消息后一度回落至约 4.66%，随后反弹；市场仍要求更高期限溢价。</td>
+			</tr>
+			<tr>
+					<td>30 年期美债收益率</td>
+					<td style="text-align: right"><strong>5.276%</strong></td>
+					<td>周内一度升至约 <strong>5.31%</strong>，为 2007 年以来高位附近。</td>
+			</tr>
+			<tr>
+					<td>WTI 原油</td>
+					<td style="text-align: right"><strong>87.06 美元/桶</strong>，周涨 <strong>5.7%</strong></td>
+					<td>伊朗局势推动能源风险溢价回归。</td>
+			</tr>
+			<tr>
+					<td>布伦特原油</td>
+					<td style="text-align: right"><strong>94.39 美元/桶</strong>，周涨 <strong>6.6%</strong></td>
+					<td>逼近 95 美元，已构成全球通胀再加速风险。</td>
+			</tr>
+			<tr>
+					<td>COMEX 黄金</td>
+					<td style="text-align: right"><strong>4,624.10 美元/盎司</strong>，周涨 <strong>5.56%</strong></td>
+					<td>受美元走弱、财政信用与货币购买力担忧推动。</td>
+			</tr>
+			<tr>
+					<td>比特币</td>
+					<td style="text-align: right"><strong>约 77,375 美元</strong>，周涨约 <strong>23%</strong></td>
+					<td>“去美元化 / 货币贬值”交易最强表达之一，涨幅明显脱离普通风险资产。</td>
+			</tr>
+			<tr>
+					<td>以太坊</td>
+					<td style="text-align: right">跟随明显上行</td>
+					<td>受益于加密风险偏好与政策预期改善，但波动率仍显著高于 BTC。</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td style="text-align: right"></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<p><a href="https://www.reuters.com/business/dollar-wobbles-investors-balk-us-treasurys-rescue-efforts-2026-08-21/">Reuters</a> <a href="https://www.reuters.com/business/us-yields-head-lower-after-treasury-offers-liquidity-support-2026-08-19/">Reuters</a> <a href="https://www.reuters.com/business/us-treasury-double-sizes-some-debt-buyback-operations-least-4-billion-2026-08-19/">Reuters</a> <a href="https://www.thenationalnews.com/business/energy/2026/08/21/oil-heads-for-weekly-gain-while-gold-and-bitcoin-jump-on-us-treasury-buyback-plans/">The National</a> <a href="https://www.wsj.com/finance/commodities-futures/gold-slips-amid-changing-monetary-policy-expectations-bced8141">WSJ</a> <a href="https://www.ft.com/content/7e0c8dc0-e957-420a-bba3-d33666d919b8">FT</a></p>
+<h1 id="3-对本周主线的判断">3. 对本周主线的判断</h1>
+<ul>
+<li>
+<p>本周最重要的变化是：市场开始不只定价“美联储是否加息”，而是在定价<strong>美国长债供给、财政赤字和美元信用风险</strong>。财政部主动加码回购，反而说明长端利率压力已进入政策层面的关注范围。</p>
+</li>
+<li>
+<p>沃什 9 月不加息的概率仍较高，但逻辑不是经济已明显衰退。服务业 PMI 和初请数据都显示美国仍有韧性；真正的问题是“增长仍在、油价上行、通胀尚未完全消失、长债又不稳定”。</p>
+</li>
+<li>
+<p>中国方面，工业、消费、投资同步弱于预期，使“出口与科技制造较强、内需和地产链较弱”的结构进一步固化。A 股如要走出持续行情，仍需看到财政执行、居民收入预期或地产信用修复中至少一项改善。</p>
+</li>
+<li>
+<p>AI 主线没有被证伪，但本周纳指明显弱于道指和标普，表明市场对高估值 AI 资产的容忍度下降。下周英伟达业绩与沃什在杰克逊霍尔的表态，将共同决定 AI 盈利叙事能否重新压过利率压力。 <a href="https://www.reuters.com/business/wall-st-week-ahead-nvidia-earnings-jackson-hole-test-pillars-stock-rally-2026-08-21/">Reuters</a></p>
+</li>
+<li>
+<p>当前最值得跟踪的组合不是单一油价，而是：<strong>油价上行 + 30 年美债收益率上行 + 美元走弱</strong>。若三者持续同时发生，意味着市场对通胀、财政与美元购买力的担忧正在相互强化；这会比单纯的经济数据走弱，对全球权益估值更不利。</p>
+</li>
+</ul>
+<h2 id="3-重点个股板块">3. 重点个股板块</h2>
+<ul>
+<li>全球指数
+<ul>
+<li>黄金、原油、美债、usdjpy、eurusd</li>
+<li>美元指数</li>
+<li>美股</li>
+<li>韩国指数</li>
+<li>日经指数</li>
+<li>德国指数</li>
+<li>新加坡、英国、东南亚指数</li>
+<li>中国
+<ul>
+<li>港股
+<ul>
+<li>恒生科技</li>
+<li>恒生指数</li>
+</ul>
+</li>
+<li>A 股
+<ul>
+<li>创业板</li>
+<li>沪深 300</li>
+<li>科创板</li>
+<li>A50</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>A 股板块
+<ul>
+<li>半导体</li>
+<li>机器人</li>
+<li>软件</li>
+<li>白酒</li>
+<li>创新药</li>
+</ul>
+</li>
+<li>总结
+<ul>
+<li>美元指数： 跌破 250 日年线，美元 3 日内无法快速收复，暂时进入美元弱势区间。美元弱势，非美强势。</li>
+<li>==美债：重点观察，是否会破新高，对美股产生压制==。本周创新高，对美股产生明显压制。</li>
+<li>原油：日 k三角收敛形态中。短期看能否图片前高，目前出现上涨确认形态。</li>
+<li>美股：【依旧等待机会】从上涨节奏看，过快，风险依旧很大。下一次回调幅度大于 20%，再看机会。</li>
+<li>韩国、日经：上涨到前期阻力位。下周看震荡或者下跌整理。 上周预测正确下跌，本周看震荡和下跌是否跌破位。</li>
+<li>港股：==4H 回踩前期压力位，下周主要看涨。== 恒指明显上涨，等待恒科补涨。</li>
+<li>沪深 300、创业板：日 K 到前期压力位，突破压力较大。 上周美股带跌，本周看震荡，尝试往上突破。当然目前被美股带着，震荡为主。</li>
+<li>科创 50：==大跌，下面支撑位感觉是个不错的止盈止损位置。== 等待机会</li>
+<li>科创板：等待突破前日 K 高点，从结构上看可以认为反转了。 尝试突破前高最高价格，明显压力，突破失败。并且明显，突破缩量，下跌放量，动能不足。</li>
+<li>上证指数：周 K 、日 K 结构均破位。日 K60 均线、日 K120 均线尝试突破 2 次。还没突破。积蓄力量，再次尝试中。 如果 3 次日 K 突破 120 日 K 失败。需要非常小心！
+<ul>
+<li>半导体、机器人:  目前以反弹看待。突破量价缩量。</li>
+<li>创新药：强势突破，结构成型。量价齐上。形态最优。<code>前途无量！</code></li>
+<li>软件：前阻力位，第一次突破失败。</li>
+<li>电池、军工、航空装备： 短期基于大于风险。==缩量上涨！风险大！==</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="3下周重点关注">3.下周重点关注</h2>
+<h1 id="b-市场复盘">B. 市场复盘</h1>
+<ul>
+<li>个股池
+<ul>
+<li>腾讯控股</li>
+<li>阿里巴巴</li>
+<li>小米集团</li>
+<li>恒生科技</li>
+<li>510880 红利ETF华泰柏瑞</li>
+<li>智谱 glm</li>
+<li>中航沈飞</li>
+<li>华能国际</li>
+<li>国电南瑞</li>
+<li>中煤能源</li>
+<li>泡泡玛特</li>
+<li>特变电工</li>
+<li>中航光电</li>
+<li>豆粕</li>
+<li>吉利汽车</li>
+<li>思源电气</li>
+<li>长鑫科技</li>
+<li>瑞芯微</li>
+<li>澜起科技</li>
+<li>工业金属</li>
+<li>美的集团</li>
+</ul>
+</li>
+</ul>
+<h1 id="c-总结">C. 总结</h1>
+<p>加快复盘策略验证系统。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

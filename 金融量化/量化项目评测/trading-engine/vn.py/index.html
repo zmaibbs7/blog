@@ -1,0 +1,2725 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>vn.py | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>vn.py</h1>
+    <div class="content"><p>把 <strong>vn.py 4.x 的核心框架完整串起来</strong>：</p>
+<blockquote>
+<p><strong>概念 → 模块职责 → 调用关系 → 为什么这样设计 → 优缺点 → 源码应该怎么看</strong></p>
+</blockquote>
+<p>我基于当前 <code>vnpy/vnpy</code> master 源码分析。当前核心版本标记为 <strong>4.4.0</strong>，仓库要求 Python ≥ 3.10，并已经把 <code>alpha</code> 纳入核心仓库。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/__init__.py" title="vnpy/vnpy/__init__.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="一先给-vnpy-一个准确定位">一、先给 vn.py 一个准确定位</h1>
+<p>很多初学者会把 vn.py 理解成：</p>
+<blockquote>
+<p>“一个写 CTA 策略的框架。”</p>
+</blockquote>
+<p>这个理解太窄。</p>
+<p>更准确地说：</p>
+<blockquote>
+<p><strong>vn.py 是一个事件驱动、插件化、面向多交易接口的量化交易系统基础设施框架。</strong></p>
+</blockquote>
+<p>它本身主要解决五个问题：</p>
+<ol>
+<li>
+<p><strong>不同交易柜台 API 怎么统一</strong></p>
+</li>
+<li>
+<p><strong>行情、委托、成交、持仓等信息怎么在系统内部流动</strong></p>
+</li>
+<li>
+<p><strong>不同业务模块如何互不耦合地协作</strong></p>
+</li>
+<li>
+<p><strong>策略、风控、算法交易、回测等应用如何插件化</strong></p>
+</li>
+<li>
+<p><strong>实盘、历史数据、数据库、GUI、RPC、研究环境怎么共用统一的数据模型</strong></p>
+</li>
+</ol>
+<p>所以你以后读 vn.py 源码时，脑子里不要只有“策略”。</p>
+<p>真正核心的是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>外部世界
+</span></span><span style="display:flex;"><span>交易所 / 券商 / 期货公司 / 数据源
+</span></span><span style="display:flex;"><span>             │
+</span></span><span style="display:flex;"><span>             ▼
+</span></span><span style="display:flex;"><span>         Gateway
+</span></span><span style="display:flex;"><span>     协议转换 + 标准化
+</span></span><span style="display:flex;"><span>             │
+</span></span><span style="display:flex;"><span>             ▼
+</span></span><span style="display:flex;"><span>        EventEngine
+</span></span><span style="display:flex;"><span>         事件总线
+</span></span><span style="display:flex;"><span>             │
+</span></span><span style="display:flex;"><span>    ┌────────┼──────────┐
+</span></span><span style="display:flex;"><span>    ▼        ▼          ▼
+</span></span><span style="display:flex;"><span>OmsEngine   App Engine   UI
+</span></span><span style="display:flex;"><span>状态中心     业务逻辑     展示
+</span></span><span style="display:flex;"><span>    │        │
+</span></span><span style="display:flex;"><span>    └────┬───┘
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>     MainEngine
+</span></span><span style="display:flex;"><span>     统一操作入口
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>       Gateway
+</span></span><span style="display:flex;"><span>         │
+</span></span><span style="display:flex;"><span>         ▼
+</span></span><span style="display:flex;"><span>      交易服务器
+</span></span></code></pre></div><p>这张图基本就是整个 vn.py。</p>
+<hr>
+<h1 id="二vnpy-44-当前源码结构">二、vn.py 4.4 当前源码结构</h1>
+<p>核心仓库 <code>vnpy/</code> 当前主要是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/
+</span></span><span style="display:flex;"><span>├── event/          # 事件引擎
+</span></span><span style="display:flex;"><span>├── trader/         # 整个交易平台核心
+</span></span><span style="display:flex;"><span>├── chart/          # K线图表
+</span></span><span style="display:flex;"><span>├── rpc/            # RPC通讯
+</span></span><span style="display:flex;"><span>└── alpha/          # 4.x新增量化研究/ML体系
+</span></span></code></pre></div><p><code>trader/</code> 则是最重要的目录：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/
+</span></span><span style="display:flex;"><span>├── app.py
+</span></span><span style="display:flex;"><span>├── constant.py
+</span></span><span style="display:flex;"><span>├── converter.py
+</span></span><span style="display:flex;"><span>├── database.py
+</span></span><span style="display:flex;"><span>├── datafeed.py
+</span></span><span style="display:flex;"><span>├── engine.py
+</span></span><span style="display:flex;"><span>├── event.py
+</span></span><span style="display:flex;"><span>├── gateway.py
+</span></span><span style="display:flex;"><span>├── logger.py
+</span></span><span style="display:flex;"><span>├── object.py
+</span></span><span style="display:flex;"><span>├── optimize.py
+</span></span><span style="display:flex;"><span>├── setting.py
+</span></span><span style="display:flex;"><span>├── utility.py
+</span></span><span style="display:flex;"><span>├── wechat.py
+</span></span><span style="display:flex;"><span>├── locale/
+</span></span><span style="display:flex;"><span>└── ui/
+</span></span></code></pre></div><p>这也是你的主要源码学习范围。(<a href="https://github.com/vnpy/vnpy/tree/master/vnpy" title="vnpy/vnpy at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="三理解-vnpy-最重要的一句话">三、理解 vn.py 最重要的一句话</h1>
+<p>整个 vn.py 可以浓缩成：</p>
+<blockquote>
+<p><strong>“主动操作走 MainEngine → Gateway；被动通知走 Gateway → EventEngine → 各 Engine/App/UI。”</strong></p>
+</blockquote>
+<p>记住：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>命令 Command：
+</span></span><span style="display:flex;"><span>Strategy/App
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>MainEngine
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Gateway
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>交易服务器
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>事件 Event：
+</span></span><span style="display:flex;"><span>交易服务器
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Gateway
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>EventEngine
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>OMS / Strategy / UI / Risk...
+</span></span></code></pre></div><p>也就是说，vn.py 并不是“所有东西都通过 EventEngine”。</p>
+<p>这是一个很重要的理解。</p>
+<p>它实际上结合了：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Command 调用
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Event 事件
+</span></span></code></pre></div><hr>
+<h1 id="四第一根支柱eventengine">四、第一根支柱：EventEngine</h1>
+<p>源码：</p>
+<p><code>vnpy/event/engine.py</code></p>
+<p><a href="https://github.com/vnpy/vnpy/blob/master/vnpy/event/engine.py?utm_source=chatgpt.com">EventEngine 源码</a></p>
+<hr>
+<h2 id="41-event-是什么">4.1 Event 是什么</h2>
+<p>代码本质非常简单：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Event</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(self, type: str, data<span style="color:#f92672">=</span><span style="color:#66d9ef">None</span>):
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>type <span style="color:#f92672">=</span> type
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>data <span style="color:#f92672">=</span> data
+</span></span></code></pre></div><p>所以一个事件其实只有两个东西：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Event
+</span></span><span style="display:flex;"><span>├── type      事件类型
+</span></span><span style="display:flex;"><span>└── data      事件数据
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>Event(
+</span></span><span style="display:flex;"><span>    type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;eTick.&#34;</span>,
+</span></span><span style="display:flex;"><span>    data<span style="color:#f92672">=</span>tick
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>EventEngine 根本不关心 <code>data</code> 是 Tick、Order 还是 Position。</p>
+<p>它只负责：</p>
+<blockquote>
+<p>“这个 type 谁订阅了？把 Event 交给谁。”</p>
+</blockquote>
+<p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/event/engine.py" title="vnpy/vnpy/event/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="五eventengine-本质发布-订阅">五、EventEngine 本质：发布-订阅</h1>
+<p>内部最核心的数据结构：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Queue
+</span></span><span style="display:flex;"><span>handlers
+</span></span><span style="display:flex;"><span>general_handlers
+</span></span></code></pre></div><p>代码大致对应：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>_queue <span style="color:#f92672">=</span> Queue()
+</span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>_handlers <span style="color:#f92672">=</span> defaultdict(list)
+</span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>_general_handlers <span style="color:#f92672">=</span> []
+</span></span></code></pre></div><p>处理过程：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>生产者
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  │ put(Event)
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>Queue
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>EventEngine线程
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ├── handlers[event.type]
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  └── general_handlers
+</span></span></code></pre></div><p>也就是说：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>event_engine<span style="color:#f92672">.</span>register(
+</span></span><span style="display:flex;"><span>    EVENT_TICK,
+</span></span><span style="display:flex;"><span>    process_tick_event
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>等价于：</p>
+<blockquote>
+<p>“以后所有 EVENT_TICK 都通知我。”</p>
+</blockquote>
+<p>EventEngine 使用一个事件处理线程从队列获取 Event，然后<strong>按顺序同步调用注册的 handler</strong>；另外还有一个 timer 线程定期产生 <code>EVENT_TIMER</code>。默认 timer interval 为 1 秒。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/event/engine.py" title="vnpy/vnpy/event/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="六为什么要设计-eventengine">六、为什么要设计 EventEngine</h1>
+<p>假设没有事件系统。</p>
+<p>Gateway 收到 Tick 后可能写成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>cta_engine<span style="color:#f92672">.</span>on_tick(tick)
+</span></span><span style="display:flex;"><span>risk_engine<span style="color:#f92672">.</span>on_tick(tick)
+</span></span><span style="display:flex;"><span>ui<span style="color:#f92672">.</span>on_tick(tick)
+</span></span><span style="display:flex;"><span>recorder<span style="color:#f92672">.</span>on_tick(tick)
+</span></span><span style="display:flex;"><span>algo_engine<span style="color:#f92672">.</span>on_tick(tick)
+</span></span></code></pre></div><p>那么 Gateway 必须认识所有业务模块。</p>
+<p>最后：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Gateway
+</span></span><span style="display:flex;"><span>├── CTA
+</span></span><span style="display:flex;"><span>├── UI
+</span></span><span style="display:flex;"><span>├── Risk
+</span></span><span style="display:flex;"><span>├── Algo
+</span></span><span style="display:flex;"><span>├── Recorder
+</span></span><span style="display:flex;"><span>├── Portfolio
+</span></span><span style="display:flex;"><span>└── ...
+</span></span></code></pre></div><p>耦合直接爆炸。</p>
+<p>使用 EventEngine 后：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Gateway
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ▼
+</span></span><span style="display:flex;"><span>EventEngine
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span> ┌─┼────────────┐
+</span></span><span style="display:flex;"><span> ▼ ▼            ▼
+</span></span><span style="display:flex;"><span>CTA Risk      UI...
+</span></span></code></pre></div><p>Gateway 根本不知道谁监听。</p>
+<hr>
+<h1 id="七eventengine-的优点">七、EventEngine 的优点</h1>
+<h3 id="1-模块解耦">1. 模块解耦</h3>
+<p>Publisher 不需要认识 Subscriber。</p>
+<hr>
+<h3 id="2-扩展非常容易">2. 扩展非常容易</h3>
+<p>例如新增：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>DataRecorder
+</span></span><span style="display:flex;"><span>PortfolioManager
+</span></span><span style="display:flex;"><span>RPC
+</span></span></code></pre></div><p>只要：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>event_engine<span style="color:#f92672">.</span>register(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>不用改 Gateway。</p>
+<hr>
+<h3 id="3-很适合交易系统">3. 很适合交易系统</h3>
+<p>交易系统天然就是事件流：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Tick
+</span></span><span style="display:flex;"><span>Order
+</span></span><span style="display:flex;"><span>Trade
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>Account
+</span></span><span style="display:flex;"><span>Contract
+</span></span><span style="display:flex;"><span>Timer
+</span></span><span style="display:flex;"><span>Log
+</span></span></code></pre></div><hr>
+<h1 id="八eventengine-的真正缺点">八、EventEngine 的真正缺点</h1>
+<p>这里是读源码时很值得关注的地方。</p>
+<h2 id="81-单事件线程">8.1 单事件线程</h2>
+<p>handler：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>handler1(event)
+</span></span><span style="display:flex;"><span>handler2(event)
+</span></span><span style="display:flex;"><span>handler3(event)
+</span></span></code></pre></div><p>是在<strong>同一个 EventEngine 工作线程里依次执行的</strong>。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/event/engine.py" title="vnpy/vnpy/event/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>一个慢 handler
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>整个事件队列被堵
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>后面的 Tick / Order / Trade 都延迟
+</span></span></code></pre></div><p>例如千万不要在：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>process_tick_event()
+</span></span></code></pre></div><p>里面直接：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>requests<span style="color:#f92672">.</span>get(<span style="color:#f92672">...</span>)
+</span></span><span style="display:flex;"><span>数据库超慢查询
+</span></span><span style="display:flex;"><span>复杂机器学习训练
+</span></span><span style="display:flex;"><span>sleep(<span style="color:#ae81ff">10</span>)
+</span></span></code></pre></div><hr>
+<h2 id="82-eventengine--高性能消息队列">8.2 EventEngine ≠ 高性能消息队列</h2>
+<p>它只是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>queue<span style="color:#f92672">.</span>Queue
+</span></span><span style="display:flex;"><span><span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>threading<span style="color:#f92672">.</span>Thread
+</span></span><span style="display:flex;"><span><span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>dict[list[handler]]
+</span></span></code></pre></div><p>没有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Kafka partition
+</span></span><span style="display:flex;"><span>backpressure
+</span></span><span style="display:flex;"><span>优先级
+</span></span><span style="display:flex;"><span>durable log
+</span></span><span style="display:flex;"><span>持久化
+</span></span><span style="display:flex;"><span>consumer group
+</span></span></code></pre></div><p>这是设计取舍。</p>
+<p>vn.py 优先的是：</p>
+<blockquote>
+<p>简单、可靠、方便二次开发。</p>
+</blockquote>
+<p>而不是 ultra-low-latency。</p>
+<hr>
+<h1 id="九第二根支柱统一数据模型-objectpy">九、第二根支柱：统一数据模型 object.py</h1>
+<p>源码：</p>
+<p><a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/object.py?utm_source=chatgpt.com">object.py</a></p>
+<p>这一文件非常重要。</p>
+<p>你可以把它理解成：</p>
+<blockquote>
+<p><strong>vn.py 的内部通用语言。</strong></p>
+</blockquote>
+<p>所有 Gateway 必须把外部交易系统的数据翻译成这里的对象。</p>
+<hr>
+<h1 id="十两类对象必须分清">十、两类对象必须分清</h1>
+<p>vn.py 的 object.py 主要可以分成两大类。</p>
+<h2 id="第一类data">第一类：Data</h2>
+<p>代表：</p>
+<blockquote>
+<p><strong>“已经发生/已经存在的状态。”</strong></p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TickData
+</span></span><span style="display:flex;"><span>BarData
+</span></span><span style="display:flex;"><span>OrderData
+</span></span><span style="display:flex;"><span>TradeData
+</span></span><span style="display:flex;"><span>PositionData
+</span></span><span style="display:flex;"><span>AccountData
+</span></span><span style="display:flex;"><span>ContractData
+</span></span><span style="display:flex;"><span>QuoteData
+</span></span><span style="display:flex;"><span>LogData
+</span></span></code></pre></div><p>都继承：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>BaseData
+</span></span></code></pre></div><p>而 BaseData 最基本的字段是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>gateway_name
+</span></span></code></pre></div><p>意思是：</p>
+<blockquote>
+<p>这份数据从哪个 Gateway 来？</p>
+</blockquote>
+<p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/object.py" title="vnpy/vnpy/trader/object.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="十一第二类request">十一、第二类：Request</h1>
+<p>代表：</p>
+<blockquote>
+<p><strong>“我要系统执行某件事情。”</strong></p>
+</blockquote>
+<p>比如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>SubscribeRequest
+</span></span><span style="display:flex;"><span>OrderRequest
+</span></span><span style="display:flex;"><span>CancelRequest
+</span></span><span style="display:flex;"><span>HistoryRequest
+</span></span><span style="display:flex;"><span>QuoteRequest
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>OrderRequest(
+</span></span><span style="display:flex;"><span>    symbol<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;rb2610&#34;</span>,
+</span></span><span style="display:flex;"><span>    exchange<span style="color:#f92672">=</span>Exchange<span style="color:#f92672">.</span>SHFE,
+</span></span><span style="display:flex;"><span>    direction<span style="color:#f92672">=</span>Direction<span style="color:#f92672">.</span>LONG,
+</span></span><span style="display:flex;"><span>    type<span style="color:#f92672">=</span>OrderType<span style="color:#f92672">.</span>LIMIT,
+</span></span><span style="display:flex;"><span>    volume<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>    price<span style="color:#f92672">=</span><span style="color:#ae81ff">3200</span>,
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>表达的不是订单状态。</p>
+<p>而是：</p>
+<blockquote>
+<p>“我想下这样一个订单。”</p>
+</blockquote>
+<p>之后 Gateway 将 Request 转换成实际柜台 API 请求。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/object.py" title="vnpy/vnpy/trader/object.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Request = Command / 意图
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Data = State / Result
+</span></span></code></pre></div><p>这一点非常关键。</p>
+<hr>
+<h1 id="十二为什么-data-和-request-分开">十二、为什么 Data 和 Request 分开</h1>
+<p>如果共用一个 Order 对象：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>这是下单请求？
+</span></span><span style="display:flex;"><span>还是柜台返回订单？
+</span></span><span style="display:flex;"><span>还是当前订单状态？
+</span></span></code></pre></div><p>语义混乱。</p>
+<p>vn.py 则明确区分：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OrderRequest
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span> Gateway
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>交易服务器
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span> OrderData
+</span></span></code></pre></div><p>这实际上接近于：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CQRS 的思想
+</span></span><span style="display:flex;"><span>Command 和 State 分离
+</span></span></code></pre></div><p>但没有采用完整 CQRS 架构。</p>
+<hr>
+<h1 id="十三vt-标识系统">十三、VT 标识系统</h1>
+<p>这是 vn.py 非常重要的设计。</p>
+<p>比如一个合约：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>symbol <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;rb2610&#34;</span>
+</span></span><span style="display:flex;"><span>exchange <span style="color:#f92672">=</span> SHFE
+</span></span></code></pre></div><p>生成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vt_symbol
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>rb2610.SHFE
+</span></span></code></pre></div><p>Order：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>gateway_name = CTP
+</span></span><span style="display:flex;"><span>orderid = 12345
+</span></span></code></pre></div><p>生成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vt_orderid
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>CTP.12345
+</span></span></code></pre></div><p>Trade：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP.67890
+</span></span></code></pre></div><p>Position：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>gateway + vt_symbol + direction
+</span></span></code></pre></div><p>源码中这些字段基本都在 <code>__post_init__()</code> 自动生成。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/object.py" title="vnpy/vnpy/trader/object.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="十四为什么需要-vt_symbol">十四、为什么需要 vt_symbol</h1>
+<p>假设只用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>600000
+</span></span></code></pre></div><p>不同市场可能冲突。</p>
+<p>加入交易所：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>600000.SSE
+</span></span></code></pre></div><p>就成为全系统统一 ID。</p>
+<p>同理：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP.12345
+</span></span><span style="display:flex;"><span>IB.12345
+</span></span></code></pre></div><p>不会冲突。</p>
+<p>所以你以后看到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>vt_symbol
+</span></span><span style="display:flex;"><span>vt_orderid
+</span></span><span style="display:flex;"><span>vt_tradeid
+</span></span><span style="display:flex;"><span>vt_accountid
+</span></span><span style="display:flex;"><span>vt_positionid
+</span></span></code></pre></div><p>可以统一理解成：</p>
+<blockquote>
+<p><strong>系统内部全局命名空间。</strong></p>
+</blockquote>
+<hr>
+<h1 id="十五constantpy系统词典">十五、constant.py：系统词典</h1>
+<p>源码：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/constant.py
+</span></span></code></pre></div><p>这里定义大量 Enum：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Direction
+</span></span><span style="display:flex;"><span>Offset
+</span></span><span style="display:flex;"><span>Status
+</span></span><span style="display:flex;"><span>Product
+</span></span><span style="display:flex;"><span>OrderType
+</span></span><span style="display:flex;"><span>OptionType
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>Currency
+</span></span><span style="display:flex;"><span>Interval
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>Direction<span style="color:#f92672">.</span>LONG
+</span></span><span style="display:flex;"><span>Direction<span style="color:#f92672">.</span>SHORT
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Offset<span style="color:#f92672">.</span>OPEN
+</span></span><span style="display:flex;"><span>Offset<span style="color:#f92672">.</span>CLOSE
+</span></span><span style="display:flex;"><span>Offset<span style="color:#f92672">.</span>CLOSETODAY
+</span></span><span style="display:flex;"><span>Offset<span style="color:#f92672">.</span>CLOSEYESTERDAY
+</span></span></code></pre></div><p>意义是：</p>
+<blockquote>
+<p>不让各 Gateway / App 各自发明字符串。</p>
+</blockquote>
+<p>否则：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BUY
+</span></span><span style="display:flex;"><span>Buy
+</span></span><span style="display:flex;"><span>buy
+</span></span><span style="display:flex;"><span>Long
+</span></span><span style="display:flex;"><span>LONG
+</span></span><span style="display:flex;"><span>多
+</span></span></code></pre></div><p>会把系统搞乱。</p>
+<p><code>Exchange</code> 等交易域概念都通过 Enum 标准化。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/constant.py" title="vnpy/vnpy/trader/constant.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="十六第三根支柱gateway">十六、第三根支柱：Gateway</h1>
+<p>源码：</p>
+<p><a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/gateway.py?utm_source=chatgpt.com">gateway.py</a></p>
+<p>Gateway 是 vn.py 最经典的设计之一。</p>
+<p>它本质上是：</p>
+<blockquote>
+<p><strong>Adapter / 适配器。</strong></p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP API
+</span></span><span style="display:flex;"><span>IB API
+</span></span><span style="display:flex;"><span>XTP API
+</span></span><span style="display:flex;"><span>TORA API
+</span></span></code></pre></div><p>接口完全不同。</p>
+<p>但是 vn.py 上层看到的都是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>connect()
+</span></span><span style="display:flex;"><span>subscribe()
+</span></span><span style="display:flex;"><span>send_order()
+</span></span><span style="display:flex;"><span>cancel_order()
+</span></span><span style="display:flex;"><span>query_history()
+</span></span></code></pre></div><hr>
+<h1 id="十七gateway-位于哪里">十七、Gateway 位于哪里</h1>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                      vn.py标准世界
+</span></span><span style="display:flex;"><span>                            │
+</span></span><span style="display:flex;"><span>              ┌─────────────┴──────────────┐
+</span></span><span style="display:flex;"><span>              │                            │
+</span></span><span style="display:flex;"><span>         MainEngine                    EventEngine
+</span></span><span style="display:flex;"><span>              │                            ▲
+</span></span><span style="display:flex;"><span>              ▼                            │
+</span></span><span style="display:flex;"><span>         BaseGateway                      │
+</span></span><span style="display:flex;"><span>              │                            │
+</span></span><span style="display:flex;"><span>──────────────────────── 系统边界 ─────────────────
+</span></span><span style="display:flex;"><span>              │
+</span></span><span style="display:flex;"><span>        交易柜台原生 API
+</span></span></code></pre></div><p>Gateway 两面工作：</p>
+<h3 id="向下">向下</h3>
+<p>调用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP
+</span></span><span style="display:flex;"><span>IB
+</span></span><span style="display:flex;"><span>XTP
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><hr>
+<h3 id="向上">向上</h3>
+<p>产生：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TickData
+</span></span><span style="display:flex;"><span>OrderData
+</span></span><span style="display:flex;"><span>TradeData
+</span></span><span style="display:flex;"><span>PositionData
+</span></span><span style="display:flex;"><span>AccountData
+</span></span><span style="display:flex;"><span>ContractData
+</span></span></code></pre></div><hr>
+<h1 id="十八basegateway-定义了什么">十八、BaseGateway 定义了什么</h1>
+<p>核心接口基本是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>connect
+</span></span><span style="display:flex;"><span>close
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>subscribe
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>send_order
+</span></span><span style="display:flex;"><span>cancel_order
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>send_quote
+</span></span><span style="display:flex;"><span>cancel_quote
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>query_account
+</span></span><span style="display:flex;"><span>query_position
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>query_history
+</span></span></code></pre></div><p>同时提供回调：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>on_tick
+</span></span><span style="display:flex;"><span>on_trade
+</span></span><span style="display:flex;"><span>on_order
+</span></span><span style="display:flex;"><span>on_position
+</span></span><span style="display:flex;"><span>on_account
+</span></span><span style="display:flex;"><span>on_contract
+</span></span><span style="display:flex;"><span>on_quote
+</span></span></code></pre></div><p>BaseGateway 的接口契约还明确要求实现应尽可能：</p>
+<ul>
+<li>
+<p>线程安全</p>
+</li>
+<li>
+<p>非阻塞</p>
+</li>
+<li>
+<p>自动重连</p>
+</li>
+<li>
+<p>回调出去的数据之后不要继续修改</p>
+</li>
+</ul>
+<p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/gateway.py" title="vnpy/vnpy/trader/gateway.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>这个 docstring 非常值得你自己完整读一遍。</p>
+<hr>
+<h1 id="十九on_tick-为什么很关键">十九、on_tick() 为什么很关键</h1>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>gateway<span style="color:#f92672">.</span>on_tick(tick)
+</span></span></code></pre></div><p>实际上不是直接调用策略。</p>
+<p>BaseGateway 会：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>on_event(EVENT_TICK, tick)
+</span></span></code></pre></div><p>最终：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>event_engine<span style="color:#f92672">.</span>put(event)
+</span></span></code></pre></div><p>所以路径：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>交易API回调
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Gateway
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>TickData
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>on_tick()
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>Event(EVENT_TICK, tick)
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>EventEngine.queue
+</span></span></code></pre></div><p>源码就是这么实现的。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/gateway.py" title="vnpy/vnpy/trader/gateway.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="二十vnpy-的双事件机制">二十、vn.py 的“双事件”机制</h1>
+<p>这是一个非常漂亮的小设计。</p>
+<p>Tick 到来时，Gateway 同时产生：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EVENT_TICK
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>EVENT_TICK + vt_symbol
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>eTick.
+</span></span><span style="display:flex;"><span>eTick.rb2610.SHFE
+</span></span></code></pre></div><p>订单类似：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>eOrder.
+</span></span><span style="display:flex;"><span>eOrder.CTP.12345
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/gateway.py" title="vnpy/vnpy/trader/gateway.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>于是你可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>register(EVENT_TICK, <span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>监听所有 Tick。</p>
+<p>也可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>register(EVENT_TICK <span style="color:#f92672">+</span> vt_symbol, <span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>只监听一个合约。</p>
+<p>这是：</p>
+<blockquote>
+<p><strong>Topic + Subtopic</strong></p>
+</blockquote>
+<p>思想。</p>
+<hr>
+<h1 id="二十一为什么-gateway-不直接调用业务模块">二十一、为什么 Gateway 不直接调用业务模块</h1>
+<p>因为 Gateway 应该只负责：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>协议
+</span></span><span style="display:flex;"><span>连接
+</span></span><span style="display:flex;"><span>数据转换
+</span></span><span style="display:flex;"><span>API 生命周期
+</span></span></code></pre></div><p>它不应该知道：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTA
+</span></span><span style="display:flex;"><span>套利
+</span></span><span style="display:flex;"><span>风控
+</span></span><span style="display:flex;"><span>GUI
+</span></span><span style="display:flex;"><span>回测
+</span></span><span style="display:flex;"><span>算法交易
+</span></span></code></pre></div><p>否则：</p>
+<blockquote>
+<p>接口层和业务层耦合。</p>
+</blockquote>
+<hr>
+<h1 id="二十二第四根支柱mainengine">二十二、第四根支柱：MainEngine</h1>
+<p>源码：</p>
+<p><a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py?utm_source=chatgpt.com">MainEngine / OmsEngine 源码</a></p>
+<p>这是整个交易平台的：</p>
+<blockquote>
+<p><strong>Facade + Service Registry + Component Manager</strong></p>
+</blockquote>
+<p>可以把它想象为系统总控。</p>
+<hr>
+<h1 id="二十三mainengine-管什么">二十三、MainEngine 管什么</h1>
+<p>内部三个重要 dict：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>gateways
+</span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>engines
+</span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>apps
+</span></span></code></pre></div><p>对应：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>MainEngine
+</span></span><span style="display:flex;"><span>├── Gateways
+</span></span><span style="display:flex;"><span>│   ├── CTP
+</span></span><span style="display:flex;"><span>│   ├── IB
+</span></span><span style="display:flex;"><span>│   └── ...
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── Engines
+</span></span><span style="display:flex;"><span>│   ├── OMS
+</span></span><span style="display:flex;"><span>│   ├── Log
+</span></span><span style="display:flex;"><span>│   ├── Email
+</span></span><span style="display:flex;"><span>│   ├── CTA
+</span></span><span style="display:flex;"><span>│   └── ...
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>└── Apps
+</span></span><span style="display:flex;"><span>    ├── CTA App
+</span></span><span style="display:flex;"><span>    ├── Backtester App
+</span></span><span style="display:flex;"><span>    └── ...
+</span></span></code></pre></div><p>MainEngine 初始化时启动 EventEngine，并加载基本 Engine。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="二十四mainengine-最重要的职责统一入口">二十四、MainEngine 最重要的职责：统一入口</h1>
+<p>例如你下单。</p>
+<p>不是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ctp_gateway<span style="color:#f92672">.</span>send_order()
+</span></span></code></pre></div><p>业务层通常调用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>send_order(
+</span></span><span style="display:flex;"><span>    req,
+</span></span><span style="display:flex;"><span>    gateway_name
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>MainEngine：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>根据 gateway_name
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>找到 Gateway
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>gateway.send_order(req)
+</span></span></code></pre></div><p>源码就是一个很薄的转发层。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="二十五为什么不让-app-直接访问-gateway">二十五、为什么不让 App 直接访问 Gateway</h1>
+<p>如果 CTA 写：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ctp_gateway<span style="color:#f92672">.</span>send_order(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>CTA 就和 CTP 绑定死。</p>
+<p>换成 IB：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ib_gateway<span style="color:#f92672">.</span>send_order(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>策略代码需要改。</p>
+<p>MainEngine 则变成统一 Facade：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>send_order(req, <span style="color:#e6db74">&#34;CTP&#34;</span>)
+</span></span><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>send_order(req, <span style="color:#e6db74">&#34;IB&#34;</span>)
+</span></span></code></pre></div><p>业务模型不变。</p>
+<hr>
+<h1 id="二十六add_gateway">二十六、add_gateway()</h1>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>add_gateway(CtpGateway)
+</span></span></code></pre></div><p>MainEngine：</p>
+<ol>
+<li>
+<p>实例化 Gateway</p>
+</li>
+<li>
+<p>放进 <code>gateways</code></p>
+</li>
+<li>
+<p>登记 Gateway 支持的 Exchange</p>
+</li>
+</ol>
+<p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>因此：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>类
+</span></span><span style="display:flex;"><span>CtpGateway
+</span></span><span style="display:flex;"><span>    ↓ add_gateway
+</span></span><span style="display:flex;"><span>实例
+</span></span><span style="display:flex;"><span>CtpGateway(...)
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>MainEngine.gateways[&#34;CTP&#34;]
+</span></span></code></pre></div><hr>
+<h1 id="二十七baseengine-是什么">二十七、BaseEngine 是什么</h1>
+<p>Engine 是：</p>
+<blockquote>
+<p><strong>一个具有生命周期、能使用 MainEngine 和 EventEngine 的功能服务。</strong></p>
+</blockquote>
+<p>基类只有几个核心东西：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>main_engine
+</span></span><span style="display:flex;"><span>event_engine
+</span></span><span style="display:flex;"><span>engine_name
+</span></span><span style="display:flex;"><span>close()
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OmsEngine
+</span></span><span style="display:flex;"><span>LogEngine
+</span></span><span style="display:flex;"><span>EmailEngine
+</span></span><span style="display:flex;"><span>WechatEngine
+</span></span><span style="display:flex;"><span>CtaEngine
+</span></span><span style="display:flex;"><span>RiskEngine
+</span></span><span style="display:flex;"><span>AlgoEngine
+</span></span></code></pre></div><p>本质都属于 Engine。</p>
+<hr>
+<h1 id="二十八app-和-engine-一定要区别开">二十八、App 和 Engine 一定要区别开</h1>
+<p>这是很多人第一次读 vn.py 时最容易混淆的地方。</p>
+<h2 id="app">App</h2>
+<p>描述：</p>
+<blockquote>
+<p>“这个插件是什么。”</p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>名字
+</span></span><span style="display:flex;"><span>显示名
+</span></span><span style="display:flex;"><span>Engine 类
+</span></span><span style="display:flex;"><span>UI Widget
+</span></span><span style="display:flex;"><span>Icon
+</span></span><span style="display:flex;"><span>模块路径
+</span></span></code></pre></div><p><code>BaseApp</code> 实际非常小，仅仅定义这些 metadata。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/app.py" title="vnpy/vnpy/trader/app.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h2 id="engine">Engine</h2>
+<p>才是真正：</p>
+<blockquote>
+<p><strong>干业务逻辑的人。</strong></p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CtaStrategyApp
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>CtaEngine
+</span></span></code></pre></div><hr>
+<h1 id="二十九add_app-真正在干什么">二十九、add_app() 真正在干什么</h1>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>add_app(CtaStrategyApp)
+</span></span></code></pre></div><p>内部逻辑：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>实例化 App
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>保存 metadata
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>读取 app.engine_class
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>add_engine()
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>实例化 CtaEngine
+</span></span></code></pre></div><p>源码正是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>app <span style="color:#f92672">=</span> app_class()
+</span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>apps[app<span style="color:#f92672">.</span>app_name] <span style="color:#f92672">=</span> app
+</span></span><span style="display:flex;"><span>engine <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>add_engine(app<span style="color:#f92672">.</span>engine_class)
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>因此：</p>
+<blockquote>
+<p><strong>App 更像插件描述器，Engine 才是应用运行时服务。</strong></p>
+</blockquote>
+<hr>
+<h1 id="三十第五根支柱omsengine">三十、第五根支柱：OmsEngine</h1>
+<p>OMS：</p>
+<blockquote>
+<p>Order Management System</p>
+</blockquote>
+<p>但 vn.py 这个 OmsEngine 的功能实际上比“订单管理”稍广。</p>
+<p>它维护：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ticks
+</span></span><span style="display:flex;"><span>orders
+</span></span><span style="display:flex;"><span>trades
+</span></span><span style="display:flex;"><span>positions
+</span></span><span style="display:flex;"><span>accounts
+</span></span><span style="display:flex;"><span>contracts
+</span></span><span style="display:flex;"><span>quotes
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>active_orders
+</span></span><span style="display:flex;"><span>active_quotes
+</span></span><span style="display:flex;"><span>offset_converters
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>所以把它理解成：</p>
+<blockquote>
+<p><strong>交易系统实时状态缓存中心</strong></p>
+</blockquote>
+<p>更准确。</p>
+<hr>
+<h1 id="三十一omsengine-数据是怎么来的">三十一、OmsEngine 数据是怎么来的</h1>
+<p>它注册：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>EVENT_TICK
+</span></span><span style="display:flex;"><span>EVENT_ORDER
+</span></span><span style="display:flex;"><span>EVENT_TRADE
+</span></span><span style="display:flex;"><span>EVENT_POSITION
+</span></span><span style="display:flex;"><span>EVENT_ACCOUNT
+</span></span><span style="display:flex;"><span>EVENT_CONTRACT
+</span></span><span style="display:flex;"><span>EVENT_QUOTE
+</span></span></code></pre></div><p>然后：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EventEngine
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>OmsEngine.process_xxx_event()
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>dict缓存
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>ticks[tick<span style="color:#f92672">.</span>vt_symbol] <span style="color:#f92672">=</span> tick
+</span></span></code></pre></div><p>订单：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>orders[order<span style="color:#f92672">.</span>vt_orderid] <span style="color:#f92672">=</span> order
+</span></span></code></pre></div><p>成交：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>trades[trade<span style="color:#f92672">.</span>vt_tradeid] <span style="color:#f92672">=</span> trade
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="三十二omsengine-是数据库吗">三十二、OmsEngine 是数据库吗？</h1>
+<p>不是。</p>
+<p>这一点一定分清。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OmsEngine
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>当前运行进程中的实时状态缓存
+</span></span></code></pre></div><p>而：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Database
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>历史数据持久化
+</span></span></code></pre></div><p>OmsEngine 里的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>orders <span style="color:#f92672">=</span> {}
+</span></span></code></pre></div><p>进程结束就没了。</p>
+<hr>
+<h1 id="三十三active_orders-是一个很典型的优化">三十三、active_orders 是一个很典型的优化</h1>
+<p>每次 Order Event：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>active?
+</span></span><span style="display:flex;"><span> ├── 是 → active_orders[id] = order
+</span></span><span style="display:flex;"><span> └── 否 → active_orders.pop(id)
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>为什么这么做？</p>
+<p>如果你想获取活动订单：</p>
+<p>错误方式：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>[o <span style="color:#66d9ef">for</span> o <span style="color:#f92672">in</span> all_orders <span style="color:#66d9ef">if</span> o<span style="color:#f92672">.</span>is_active()]
+</span></span></code></pre></div><p>每次 O(n)。</p>
+<p>vn.py：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>active_orders<span style="color:#f92672">.</span>values()
+</span></span></code></pre></div><p>空间换时间。</p>
+<hr>
+<h1 id="三十四mainengine-有一个很有意思的设计">三十四、MainEngine 有一个很有意思的设计</h1>
+<p>OmsEngine 创建以后：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>get_tick <span style="color:#f92672">=</span> oms_engine<span style="color:#f92672">.</span>get_tick
+</span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>get_order <span style="color:#f92672">=</span> oms_engine<span style="color:#f92672">.</span>get_order
+</span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>get_trade <span style="color:#f92672">=</span> oms_engine<span style="color:#f92672">.</span>get_trade
+</span></span><span style="display:flex;"><span><span style="color:#f92672">...</span>
+</span></span></code></pre></div><p>也就是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>MainEngine.get_tick
+</span></span><span style="display:flex;"><span>实际上指向
+</span></span><span style="display:flex;"><span>OmsEngine.get_tick
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>于是调用者只需要：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>get_tick(vt_symbol)
+</span></span></code></pre></div><p>不用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>get_engine(<span style="color:#e6db74">&#34;oms&#34;</span>)<span style="color:#f92672">.</span>get_tick(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>这再次强化 MainEngine 的：</p>
+<blockquote>
+<p>Facade 模式。</p>
+</blockquote>
+<hr>
+<h1 id="三十五这个动态绑定设计的优点和缺点">三十五、这个动态绑定设计的优点和缺点</h1>
+<h3 id="优点">优点</h3>
+<p>API 极其方便：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>get_contract(<span style="color:#f92672">...</span>)
+</span></span><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>get_tick(<span style="color:#f92672">...</span>)
+</span></span><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>get_all_orders(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><hr>
+<h3 id="缺点">缺点</h3>
+<p>静态阅读源码时稍微有点反直觉。</p>
+<p>你搜索：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MainEngine</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_tick</span>(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>可能找不到传统定义。</p>
+<p>因为是在初始化时：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>get_tick <span style="color:#f92672">=</span> oms_engine<span style="color:#f92672">.</span>get_tick
+</span></span></code></pre></div><p>动态挂进去。</p>
+<p>这是你读 <code>engine.py</code> 时应该特别留意的地方。</p>
+<hr>
+<h1 id="三十六从行情开始走一遍完整调用链">三十六、从行情开始走一遍完整调用链</h1>
+<p>现在开始真正把系统串起来。</p>
+<p>假设交易所来了一个：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>rb2610 Tick
+</span></span></code></pre></div><p>完整流程：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP行情API
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>CtpMdApi callback
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>构造 TickData
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>CtpGateway.on_tick(tick)
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>BaseGateway.on_event()
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>EventEngine.put(Event)
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>Queue
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ▼
+</span></span><span style="display:flex;"><span>EventEngine._process()
+</span></span><span style="display:flex;"><span>     │
+</span></span><span style="display:flex;"><span>     ├───────────────┬─────────────────┐
+</span></span><span style="display:flex;"><span>     ▼               ▼                 ▼
+</span></span><span style="display:flex;"><span> OmsEngine         CtaEngine           UI
+</span></span><span style="display:flex;"><span>     │               │                 │
+</span></span><span style="display:flex;"><span>缓存tick          策略处理           显示行情
+</span></span></code></pre></div><p>其中 BaseGateway 的事件包装路径可以直接在源码看到。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/gateway.py" title="vnpy/vnpy/trader/gateway.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="三十七订单调用链">三十七、订单调用链</h1>
+<p>比行情更重要。</p>
+<p>假设策略产生买入信号：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>CtaEngine
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>OrderRequest
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>MainEngine.send_order()
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>CtpGateway.send_order()
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>CTP TdApi
+</span></span><span style="display:flex;"><span>  │
+</span></span><span style="display:flex;"><span>  ▼
+</span></span><span style="display:flex;"><span>交易服务器
+</span></span></code></pre></div><p>然后结果不是原路 return 回来。</p>
+<p>而是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>交易服务器
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>CTP回调
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>OrderData
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>Gateway.on_order()
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ▼
+</span></span><span style="display:flex;"><span>EventEngine
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├──────────────┬───────────────┐
+</span></span><span style="display:flex;"><span>    ▼              ▼               ▼
+</span></span><span style="display:flex;"><span> OmsEngine       CtaEngine          UI
+</span></span><span style="display:flex;"><span>缓存订单         策略订单回调       更新界面
+</span></span></code></pre></div><p>这就是典型：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>请求同步向下
+</span></span><span style="display:flex;"><span>结果异步向上
+</span></span></code></pre></div><hr>
+<h1 id="三十八为什么-send_order-返回-vt_orderid">三十八、为什么 send_order() 返回 vt_orderid</h1>
+<p>Gateway 接口契约要求：</p>
+<ol>
+<li>
+<p>根据 OrderRequest 构造 OrderData</p>
+</li>
+<li>
+<p>分配本地唯一 orderid</p>
+</li>
+<li>
+<p>向交易系统发送</p>
+</li>
+<li>
+<p>通知 <code>on_order</code></p>
+</li>
+<li>
+<p>返回 <code>vt_orderid</code></p>
+</li>
+</ol>
+<p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/gateway.py" title="vnpy/vnpy/trader/gateway.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>因此：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>vt_orderid <span style="color:#f92672">=</span> main_engine<span style="color:#f92672">.</span>send_order(<span style="color:#f92672">...</span>)
+</span></span></code></pre></div><p>通常可以很快返回。</p>
+<p>但：</p>
+<blockquote>
+<p><strong>return 订单 ID ≠ 成交。</strong></p>
+</blockquote>
+<p>真正状态变化仍然依赖：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EVENT_ORDER
+</span></span><span style="display:flex;"><span>EVENT_TRADE
+</span></span></code></pre></div><hr>
+<h1 id="三十九这个异步模型非常重要">三十九、这个异步模型非常重要</h1>
+<p>你千万不能这么理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>orderid <span style="color:#f92672">=</span> send_order()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 下一行已经成交</span>
+</span></span></code></pre></div><p>错误。</p>
+<p>正确状态机：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OrderRequest
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>SUBMITTING
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>NOTTRADED
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>PARTTRADED
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>ALLTRADED
+</span></span></code></pre></div><p>或者：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CANCELLED
+</span></span><span style="display:flex;"><span>REJECTED
+</span></span></code></pre></div><p>业务程序必须根据订单回报继续执行。</p>
+<hr>
+<h1 id="四十offsetconverter很多人忽视但非常重要">四十、OffsetConverter：很多人忽视，但非常重要</h1>
+<p>源码：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/converter.py
+</span></span></code></pre></div><p>国内期货尤其重要。</p>
+<p>它负责解决：</p>
+<blockquote>
+<p><strong>策略想“平仓”，实际交易所可能要求“平今/平昨”。</strong></p>
+</blockquote>
+<p>比如上海期货交易所：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CLOSE
+</span></span></code></pre></div><p>可能需要拆成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CLOSETODAY
+</span></span><span style="display:flex;"><span>CLOSEYESTERDAY
+</span></span></code></pre></div><hr>
+<h1 id="四十一positionholding">四十一、PositionHolding</h1>
+<p>内部会维护：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>long_pos
+</span></span><span style="display:flex;"><span>long_yd
+</span></span><span style="display:flex;"><span>long_td
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>short_pos
+</span></span><span style="display:flex;"><span>short_yd
+</span></span><span style="display:flex;"><span>short_td
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>long_xxx_frozen
+</span></span><span style="display:flex;"><span>short_xxx_frozen
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>active_orders
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/converter.py" title="vnpy/vnpy/trader/converter.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>其中：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>yd = yesterday
+</span></span><span style="display:flex;"><span>td = today
+</span></span></code></pre></div><p>于是系统能判断：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>有多少今仓
+</span></span><span style="display:flex;"><span>有多少昨仓
+</span></span><span style="display:flex;"><span>多少已经被活动委托冻结
+</span></span><span style="display:flex;"><span>真正还能平多少
+</span></span></code></pre></div><hr>
+<h1 id="四十二offsetconverter-为什么放在-oms-附近">四十二、OffsetConverter 为什么放在 OMS 附近</h1>
+<p>因为它必须不断消费：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PositionData
+</span></span><span style="display:flex;"><span>OrderData
+</span></span><span style="display:flex;"><span>TradeData
+</span></span></code></pre></div><p>才能保持内部 PositionHolding 正确。</p>
+<p>OmsEngine 在收到：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>order
+</span></span><span style="display:flex;"><span>trade
+</span></span><span style="display:flex;"><span>position
+</span></span></code></pre></div><p>后都会更新对应 converter。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>OMS状态
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>OffsetConverter
+</span></span><span style="display:flex;"><span>      │
+</span></span><span style="display:flex;"><span>      ▼
+</span></span><span style="display:flex;"><span>正确拆单
+</span></span></code></pre></div><p>非常合理。</p>
+<hr>
+<h1 id="四十三offsetconverter-的核心调用">四十三、OffsetConverter 的核心调用</h1>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>convert_order_request(
+</span></span><span style="display:flex;"><span>    req,
+</span></span><span style="display:flex;"><span>    gateway_name,
+</span></span><span style="display:flex;"><span>    lock,
+</span></span><span style="display:flex;"><span>    net
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>然后根据：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>lock mode
+</span></span><span style="display:flex;"><span>net mode
+</span></span><span style="display:flex;"><span>SHFE/INE mode
+</span></span><span style="display:flex;"><span>普通模式
+</span></span></code></pre></div><p>决定是否拆单。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="四十四为什么不把平今平昨逻辑写在策略里">四十四、为什么不把平今平昨逻辑写在策略里</h1>
+<p>否则所有 CTA：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy A
+</span></span><span style="display:flex;"><span>Strategy B
+</span></span><span style="display:flex;"><span>Strategy C
+</span></span></code></pre></div><p>都必须自己理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>上期所
+</span></span><span style="display:flex;"><span>能源中心
+</span></span><span style="display:flex;"><span>昨仓
+</span></span><span style="display:flex;"><span>今仓
+</span></span><span style="display:flex;"><span>冻结
+</span></span><span style="display:flex;"><span>活动订单
+</span></span></code></pre></div><p>严重重复。</p>
+<p>因此把它做成：</p>
+<blockquote>
+<p>通用交易基础设施。</p>
+</blockquote>
+<p>这正是一个成熟框架应该干的事。</p>
+<hr>
+<h1 id="四十五app-插件体系">四十五、App 插件体系</h1>
+<p>核心仓库现在把很多具体业务 App 拆成独立项目。</p>
+<p>例如官方当前列出的包括：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>cta_strategy
+</span></span><span style="display:flex;"><span>cta_backtester
+</span></span><span style="display:flex;"><span>spread_trading
+</span></span><span style="display:flex;"><span>option_master
+</span></span><span style="display:flex;"><span>portfolio_strategy
+</span></span><span style="display:flex;"><span>algo_trading
+</span></span><span style="display:flex;"><span>script_trader
+</span></span><span style="display:flex;"><span>paper_account
+</span></span><span style="display:flex;"><span>chart_wizard
+</span></span><span style="display:flex;"><span>portfolio_manager
+</span></span><span style="display:flex;"><span>rpc_service
+</span></span><span style="display:flex;"><span>data_manager
+</span></span><span style="display:flex;"><span>data_recorder
+</span></span><span style="display:flex;"><span>risk_manager
+</span></span><span style="display:flex;"><span>web_trader
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy" title="GitHub - vnpy/vnpy: 基于Python的开源量化交易平台开发框架 · GitHub">GitHub</a>)</p>
+<p>所以：</p>
+<blockquote>
+<p><strong>vnpy/vnpy 是内核；vnpy_ctastrategy 等是插件。</strong></p>
+</blockquote>
+<p>这是理解当前 4.x 代码仓库非常关键的一点。</p>
+<hr>
+<h1 id="四十六为什么官方把-app-拆出去">四十六、为什么官方把 App 拆出去</h1>
+<p>以前如果：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>core
+</span></span><span style="display:flex;"><span>CTA
+</span></span><span style="display:flex;"><span>Option
+</span></span><span style="display:flex;"><span>Algo
+</span></span><span style="display:flex;"><span>Spread
+</span></span><span style="display:flex;"><span>Database
+</span></span><span style="display:flex;"><span>Gateway
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>全部绑一个 repo：</p>
+<p>一个模块升级：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>整个 vn.py 发布新版本
+</span></span></code></pre></div><p>拆分之后：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy core
+</span></span><span style="display:flex;"><span>   │
+</span></span><span style="display:flex;"><span>   ├── vnpy_ctp
+</span></span><span style="display:flex;"><span>   ├── vnpy_ctastrategy
+</span></span><span style="display:flex;"><span>   ├── vnpy_sqlite
+</span></span><span style="display:flex;"><span>   ├── vnpy_rqdata
+</span></span><span style="display:flex;"><span>   └── ...
+</span></span></code></pre></div><p>插件可以独立：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>开发
+</span></span><span style="display:flex;"><span>发布
+</span></span><span style="display:flex;"><span>升级
+</span></span><span style="display:flex;"><span>依赖
+</span></span><span style="display:flex;"><span>维护
+</span></span></code></pre></div><p>这就是典型插件生态。</p>
+<hr>
+<h1 id="四十七真正的启动过程">四十七、真正的启动过程</h1>
+<p>官方当前 example：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>qapp <span style="color:#f92672">=</span> create_qapp()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>event_engine <span style="color:#f92672">=</span> EventEngine()
+</span></span><span style="display:flex;"><span>main_engine <span style="color:#f92672">=</span> MainEngine(event_engine)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>add_gateway(CtpGateway)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>add_app(CtaStrategyApp)
+</span></span><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>add_app(CtaBacktesterApp)
+</span></span><span style="display:flex;"><span>main_engine<span style="color:#f92672">.</span>add_app(DataManagerApp)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>main_window <span style="color:#f92672">=</span> MainWindow(main_engine, event_engine)
+</span></span><span style="display:flex;"><span>main_window<span style="color:#f92672">.</span>showMaximized()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>qapp<span style="color:#f92672">.</span>exec()
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/examples/veighna_trader/run.py" title="vnpy/examples/veighna_trader/run.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>把它抽象一下就是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Qt
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>EventEngine
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>MainEngine
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>加载 Gateway
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>加载 App
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>MainWindow
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>运行
+</span></span></code></pre></div><hr>
+<h1 id="四十八这个-runpy-是你最应该第一个读的文件">四十八、这个 run.py 是你最应该第一个读的文件</h1>
+<p>很多人错误的源码学习方式是：</p>
+<blockquote>
+<p>一上来打开 CtaEngine 几千行。</p>
+</blockquote>
+<p>结果看晕。</p>
+<p>正确方式：</p>
+<p>先看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>examples/veighna_trader/run.py
+</span></span></code></pre></div><p>问自己：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>系统怎么被组装出来？
+</span></span></code></pre></div><p>它其实就是 vn.py 的 Composition Root。</p>
+<hr>
+<h1 id="四十九ui-层不要把-qt-当成-vnpy-核心">四十九、UI 层：不要把 Qt 当成 vn.py 核心</h1>
+<p>核心：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/ui/
+</span></span></code></pre></div><p>MainWindow 持有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>main_engine
+</span></span><span style="display:flex;"><span>event_engine
+</span></span></code></pre></div><p>然后创建：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TradingWidget
+</span></span><span style="display:flex;"><span>TickMonitor
+</span></span><span style="display:flex;"><span>OrderMonitor
+</span></span><span style="display:flex;"><span>TradeMonitor
+</span></span><span style="display:flex;"><span>PositionMonitor
+</span></span><span style="display:flex;"><span>AccountMonitor
+</span></span><span style="display:flex;"><span>LogMonitor
+</span></span><span style="display:flex;"><span>ActiveOrderMonitor
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/ui/mainwindow.py" title="vnpy/vnpy/trader/ui/mainwindow.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>因此 UI 只是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Command：
+</span></span><span style="display:flex;"><span>用户点击
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>MainEngine
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Event：
+</span></span><span style="display:flex;"><span>EventEngine
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Monitor
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>刷新GUI
+</span></span></code></pre></div><hr>
+<h1 id="五十ui-与业务逻辑为什么分开">五十、UI 与业务逻辑为什么分开</h1>
+<p>这意味着你完全可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>不用 GUI
+</span></span></code></pre></div><p>只运行：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EventEngine
+</span></span><span style="display:flex;"><span>MainEngine
+</span></span><span style="display:flex;"><span>Gateway
+</span></span><span style="display:flex;"><span>App
+</span></span></code></pre></div><p>官方 examples 里本身也有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>no_ui
+</span></span><span style="display:flex;"><span>notebook_trading
+</span></span><span style="display:flex;"><span>client_server
+</span></span></code></pre></div><p>等运行模式。(<a href="https://github.com/vnpy/vnpy/tree/master/examples" title="vnpy/examples at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>所以：</p>
+<blockquote>
+<p><strong>vn.py 首先是交易框架，其次才是 GUI 交易终端。</strong></p>
+</blockquote>
+<hr>
+<h1 id="五十一mainwindow-如何加载-app-ui">五十一、MainWindow 如何加载 App UI</h1>
+<p>App 会告诉系统：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>app_module
+</span></span><span style="display:flex;"><span>widget_name
+</span></span></code></pre></div><p>MainWindow 再动态创建对应 QWidget。</p>
+<p><code>open_widget()</code> 的逻辑就是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>没创建
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>widget_class(main_engine, event_engine)
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>缓存
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>show()
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/ui/mainwindow.py" title="vnpy/vnpy/trader/ui/mainwindow.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>这是一种轻量插件 UI 机制。</p>
+<hr>
+<h1 id="五十二database">五十二、Database</h1>
+<p>源码：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/database.py
+</span></span></code></pre></div><p>这里非常值得学习接口设计。</p>
+<p>核心定义：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">BaseDatabase</span>(ABC):
+</span></span></code></pre></div><p>提供：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>save_bar_data
+</span></span><span style="display:flex;"><span>save_tick_data
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>load_bar_data
+</span></span><span style="display:flex;"><span>load_tick_data
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>delete_bar_data
+</span></span><span style="display:flex;"><span>delete_tick_data
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>get_bar_overview
+</span></span><span style="display:flex;"><span>get_tick_overview
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/database.py" title="vnpy/vnpy/trader/database.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="五十三database-是抽象不是具体数据库">五十三、Database 是抽象，不是具体数据库</h1>
+<p>核心代码不关心你用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>SQLite
+</span></span><span style="display:flex;"><span>MySQL
+</span></span><span style="display:flex;"><span>PostgreSQL
+</span></span><span style="display:flex;"><span>QuestDB
+</span></span><span style="display:flex;"><span>DolphinDB
+</span></span><span style="display:flex;"><span>TDengine
+</span></span><span style="display:flex;"><span>MongoDB
+</span></span></code></pre></div><p>官方生态都通过 Adapter 接入。(<a href="https://github.com/vnpy/vnpy" title="GitHub - vnpy/vnpy: 基于Python的开源量化交易平台开发框架 · GitHub">GitHub</a>)</p>
+<p>这再次使用：</p>
+<blockquote>
+<p>Dependency Inversion。</p>
+</blockquote>
+<hr>
+<h1 id="五十四get_database-很值得读">五十四、get_database() 很值得读</h1>
+<p>核心思路：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>读取：
+</span></span><span style="display:flex;"><span>SETTINGS[&#34;database.name&#34;]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>比如：
+</span></span><span style="display:flex;"><span>sqlite
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>拼成：
+</span></span><span style="display:flex;"><span>vnpy_sqlite
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>import_module()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>module.Database()
+</span></span></code></pre></div><p>如果指定数据库驱动找不到，会 fallback 到 SQLite。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/database.py" title="vnpy/vnpy/trader/database.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>配置
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>动态模块名
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>动态 import
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>抽象接口实例
+</span></span></code></pre></div><p>是一套极简单但实用的插件机制。</p>
+<hr>
+<h1 id="五十五datafeed-和-database-必须区别开">五十五、Datafeed 和 Database 必须区别开</h1>
+<p>很多初学者也容易混。</p>
+<h2 id="datafeed">Datafeed</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>外部历史数据服务
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>RQData
+</span></span><span style="display:flex;"><span>TuShare
+</span></span><span style="display:flex;"><span>Wind
+</span></span><span style="display:flex;"><span>iFinD
+</span></span><span style="display:flex;"><span>TQSDK
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>负责：</p>
+<blockquote>
+<p>“帮我拿数据。”</p>
+</blockquote>
+<hr>
+<h2 id="database">Database</h2>
+<p>负责：</p>
+<blockquote>
+<p>“把数据存到本地/服务器，并查询出来。”</p>
+</blockquote>
+<p>因此：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Datafeed
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>download
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>BarData / TickData
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Database.save
+</span></span></code></pre></div><p>这两个职责非常干净。</p>
+<hr>
+<h1 id="五十六basedatafeed">五十六、BaseDatafeed</h1>
+<p>接口主要是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>init()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>query_bar_history()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>query_tick_history()
+</span></span></code></pre></div><p>然后同样根据：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>SETTINGS[<span style="color:#e6db74">&#34;datafeed.name&#34;</span>]
+</span></span></code></pre></div><p>动态 import：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy_&lt;datafeed&gt;
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/datafeed.py" title="vnpy/vnpy/trader/datafeed.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>也是插件式依赖倒置。</p>
+<hr>
+<h1 id="五十七gateway-history-和-datafeed-history-的区别">五十七、Gateway History 和 Datafeed History 的区别</h1>
+<p>还有一个很容易困惑的问题。</p>
+<p>有些 Gateway 自己支持：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>query_history()
+</span></span></code></pre></div><p>例如券商/交易平台可能提供历史 K 线。</p>
+<p>于是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>MainEngine
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>Gateway.query_history()
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>而 Datafeed 是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>专门的数据服务
+</span></span><span style="display:flex;"><span>RQData / Wind / ...
+</span></span></code></pre></div><p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Gateway history
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>交易接口顺便提供
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Datafeed
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>独立数据供应商
+</span></span></code></pre></div><hr>
+<h1 id="五十八utilitypy-不只是小工具">五十八、utility.py 不只是“小工具”</h1>
+<p>这是你后面做策略时非常重要的文件。</p>
+<p>尤其：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BarGenerator
+</span></span><span style="display:flex;"><span>ArrayManager
+</span></span></code></pre></div><hr>
+<h1 id="五十九bargenerator">五十九、BarGenerator</h1>
+<p>职责：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Tick
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>1分钟 Bar
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>X分钟 Bar
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>小时 Bar
+</span></span><span style="display:flex;"><span> ↓
+</span></span><span style="display:flex;"><span>日 Bar
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Tick
+</span></span><span style="display:flex;"><span>Tick
+</span></span><span style="display:flex;"><span>Tick
+</span></span><span style="display:flex;"><span>...
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>BarGenerator
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>1min Bar
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>15min Bar
+</span></span></code></pre></div><p>源码明确支持 Tick→1分钟，以及分钟→窗口周期聚合。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/utility.py" title="vnpy/vnpy/trader/utility.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="六十为什么策略不直接自己算-k-线">六十、为什么策略不直接自己算 K 线</h1>
+<p>因为：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>跨分钟判断
+</span></span><span style="display:flex;"><span>OHLC
+</span></span><span style="display:flex;"><span>成交量增量
+</span></span><span style="display:flex;"><span>交易时间
+</span></span><span style="display:flex;"><span>多周期
+</span></span></code></pre></div><p>这些逻辑高度重复。</p>
+<p>抽成：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>BarGenerator
+</span></span></code></pre></div><p>策略只需要：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>on_bar(bar)
+</span></span><span style="display:flex;"><span>on_15min_bar(bar)
+</span></span></code></pre></div><hr>
+<h1 id="六十一arraymanager">六十一、ArrayManager</h1>
+<p>定位：</p>
+<blockquote>
+<p><strong>固定长度的 rolling time-series container + 技术指标计算器。</strong></p>
+</blockquote>
+<p>内部维护 NumPy array：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>open_array
+</span></span><span style="display:flex;"><span>high_array
+</span></span><span style="display:flex;"><span>low_array
+</span></span><span style="display:flex;"><span>close_array
+</span></span><span style="display:flex;"><span>volume_array
+</span></span><span style="display:flex;"><span>turnover_array
+</span></span><span style="display:flex;"><span>open_interest_array
+</span></span></code></pre></div><p>新 Bar：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>旧数组左移
+</span></span><span style="display:flex;"><span>         ↓
+</span></span><span style="display:flex;"><span>最后一位放新数据
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/utility.py" title="vnpy/vnpy/trader/utility.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>因此策略：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>am<span style="color:#f92672">.</span>update_bar(bar)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> am<span style="color:#f92672">.</span>inited:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ma <span style="color:#f92672">=</span> am<span style="color:#f92672">.</span>sma(<span style="color:#ae81ff">20</span>)
+</span></span></code></pre></div><p>非常方便。</p>
+<hr>
+<h1 id="六十二为什么-arraymanager-不直接用-dataframe">六十二、为什么 ArrayManager 不直接用 DataFrame</h1>
+<p>这是一个典型实时交易设计。</p>
+<p>策略每来一个 Bar：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>DataFrame append
+</span></span><span style="display:flex;"><span>计算
+</span></span><span style="display:flex;"><span>切片
+</span></span></code></pre></div><p>相对更重。</p>
+<p>固定 NumPy 数组：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>结构简单
+</span></span><span style="display:flex;"><span>内存稳定
+</span></span><span style="display:flex;"><span>指标方便
+</span></span></code></pre></div><p>更适合实时策略。</p>
+<p>当然代价是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>灵活性不如 pandas/polars
+</span></span></code></pre></div><hr>
+<h1 id="六十三chart">六十三、chart</h1>
+<p>4.x 核心仓库包含：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/chart/
+</span></span><span style="display:flex;"><span>├── axis.py
+</span></span><span style="display:flex;"><span>├── base.py
+</span></span><span style="display:flex;"><span>├── item.py
+</span></span><span style="display:flex;"><span>├── manager.py
+</span></span><span style="display:flex;"><span>└── widget.py
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/tree/master/vnpy/chart" title="vnpy/vnpy/chart at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>它解决：</p>
+<blockquote>
+<p>高性能 K 线展示和实时更新。</p>
+</blockquote>
+<p>这层与交易核心相对独立。</p>
+<p>因此源码优先级不高。</p>
+<p>建议你：</p>
+<blockquote>
+<p>学完 Event/MainEngine/Gateway/OMS/App 后再读。</p>
+</blockquote>
+<hr>
+<h1 id="六十四rpc">六十四、RPC</h1>
+<p>核心：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/rpc/
+</span></span><span style="display:flex;"><span>├── client.py
+</span></span><span style="display:flex;"><span>├── common.py
+</span></span><span style="display:flex;"><span>└── server.py
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/tree/master/vnpy/rpc" title="vnpy/vnpy/rpc at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>底层依赖 pyzmq；当前 <code>pyproject.toml</code> 也直接包含 <code>pyzmq</code>。(<a href="https://github.com/vnpy/vnpy/blob/master/pyproject.toml" title="vnpy/pyproject.toml at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>它解决的问题是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>单进程 vn.py
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>发展成
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>多进程 / 分布式 vn.py
+</span></span></code></pre></div><p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP交易服务器进程
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        │ RPC
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>策略进程A
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>策略进程B
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        │
+</span></span><span style="display:flex;"><span>        ▼
+</span></span><span style="display:flex;"><span>风控/监控进程
+</span></span></code></pre></div><hr>
+<h1 id="六十五为什么需要-rpc">六十五、为什么需要 RPC</h1>
+<p>单 EventEngine：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>一个进程
+</span></span><span style="display:flex;"><span>一个 Python GIL
+</span></span><span style="display:flex;"><span>一个事件线程
+</span></span></code></pre></div><p>复杂生产系统可能需要：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>行情进程
+</span></span><span style="display:flex;"><span>交易进程
+</span></span><span style="display:flex;"><span>策略进程
+</span></span><span style="display:flex;"><span>风控进程
+</span></span><span style="display:flex;"><span>Web进程
+</span></span></code></pre></div><p>于是 RPC 变成：</p>
+<blockquote>
+<p>进程边界上的通信基础设施。</p>
+</blockquote>
+<hr>
+<h1 id="六十六alpha4x-要单独看">六十六、Alpha：4.x 要单独看</h1>
+<p>vn.py 4.x 已经把：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy.alpha
+</span></span></code></pre></div><p>加入核心。</p>
+<p>目前目录：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>alpha/
+</span></span><span style="display:flex;"><span>├── dataset/
+</span></span><span style="display:flex;"><span>├── model/
+</span></span><span style="display:flex;"><span>├── strategy/
+</span></span><span style="display:flex;"><span>├── lab.py
+</span></span><span style="display:flex;"><span>└── logger.py
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/tree/master/vnpy/alpha" title="vnpy/vnpy/alpha at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>官方定位包括：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>dataset
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>因子工程
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>model
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>ML训练
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>signal
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>strategy
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>backtest / trading
+</span></span></code></pre></div><p>支持 Lasso、LightGBM、MLP 等模型方向。(<a href="https://github.com/vnpy/vnpy" title="GitHub - vnpy/vnpy: 基于Python的开源量化交易平台开发框架 · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="六十七alpha-和传统-trader-是两个不同抽象层">六十七、Alpha 和传统 trader 是两个不同抽象层</h1>
+<p>传统 vn.py：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Tick
+</span></span><span style="display:flex;"><span>Bar
+</span></span><span style="display:flex;"><span>Order
+</span></span><span style="display:flex;"><span>Trade
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>Strategy
+</span></span></code></pre></div><p>偏：</p>
+<blockquote>
+<p>实时交易执行。</p>
+</blockquote>
+<p>Alpha：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Dataset
+</span></span><span style="display:flex;"><span>Feature
+</span></span><span style="display:flex;"><span>Factor
+</span></span><span style="display:flex;"><span>Model
+</span></span><span style="display:flex;"><span>Signal
+</span></span><span style="display:flex;"><span>Research
+</span></span></code></pre></div><p>偏：</p>
+<blockquote>
+<p>Quant Research Pipeline。</p>
+</blockquote>
+<p>所以学习顺序一定要：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>trader
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>传统策略框架
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>alpha
+</span></span></code></pre></div><p>不要反过来。</p>
+<hr>
+<h1 id="六十八整个-vnpy-可以拆成-8-层">六十八、整个 vn.py 可以拆成 8 层</h1>
+<p>现在给你一个更系统的架构模型。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>┌──────────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│ 8. User                              │
+</span></span><span style="display:flex;"><span>│ Strategy / Trader / Researcher       │
+</span></span><span style="display:flex;"><span>├──────────────────────────────────────┤
+</span></span><span style="display:flex;"><span>│ 7. App                               │
+</span></span><span style="display:flex;"><span>│ CTA / Algo / Portfolio / Risk ...    │
+</span></span><span style="display:flex;"><span>├──────────────────────────────────────┤
+</span></span><span style="display:flex;"><span>│ 6. UI / RPC                          │
+</span></span><span style="display:flex;"><span>│ Qt / Web / Client-Server             │
+</span></span><span style="display:flex;"><span>├──────────────────────────────────────┤
+</span></span><span style="display:flex;"><span>│ 5. MainEngine / App Engines          │
+</span></span><span style="display:flex;"><span>│ orchestration / business logic       │
+</span></span><span style="display:flex;"><span>├──────────────────────────────────────┤
+</span></span><span style="display:flex;"><span>│ 4. OmsEngine / OffsetConverter       │
+</span></span><span style="display:flex;"><span>│ runtime state / order semantics      │
+</span></span><span style="display:flex;"><span>├──────────────────────────────────────┤
+</span></span><span style="display:flex;"><span>│ 3. EventEngine                       │
+</span></span><span style="display:flex;"><span>│ event distribution                   │
+</span></span><span style="display:flex;"><span>├──────────────────────────────────────┤
+</span></span><span style="display:flex;"><span>│ 2. Gateway / Database / Datafeed     │
+</span></span><span style="display:flex;"><span>│ adapters                             │
+</span></span><span style="display:flex;"><span>├──────────────────────────────────────┤
+</span></span><span style="display:flex;"><span>│ 1. External systems                  │
+</span></span><span style="display:flex;"><span>│ CTP / IB / DB / RQData / Wind ...    │
+</span></span><span style="display:flex;"><span>└──────────────────────────────────────┘
+</span></span></code></pre></div><p>其中：</p>
+<blockquote>
+<p><strong>EventEngine + object.py + MainEngine + Gateway</strong></p>
+</blockquote>
+<p>是最核心的四件套。</p>
+<hr>
+<h1 id="六十九从设计模式角度看-vnpy">六十九、从设计模式角度看 vn.py</h1>
+<h2 id="1-observer--pub-sub">1. Observer / Pub-Sub</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EventEngine
+</span></span></code></pre></div><hr>
+<h2 id="2-adapter">2. Adapter</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BaseGateway
+</span></span><span style="display:flex;"><span>BaseDatabase
+</span></span><span style="display:flex;"><span>BaseDatafeed
+</span></span></code></pre></div><hr>
+<h2 id="3-facade">3. Facade</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>MainEngine
+</span></span></code></pre></div><hr>
+<h2 id="4-plugin-architecture">4. Plugin Architecture</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BaseApp
+</span></span><span style="display:flex;"><span>vnpy_xxx
+</span></span></code></pre></div><hr>
+<h2 id="5-dependency-inversion">5. Dependency Inversion</h2>
+<p>业务模块依赖：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BaseGateway
+</span></span><span style="display:flex;"><span>BaseDatabase
+</span></span><span style="display:flex;"><span>BaseDatafeed
+</span></span></code></pre></div><p>而不是具体：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP
+</span></span><span style="display:flex;"><span>SQLite
+</span></span><span style="display:flex;"><span>RQData
+</span></span></code></pre></div><hr>
+<h2 id="6-registry">6. Registry</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>MainEngine.gateways
+</span></span><span style="display:flex;"><span>MainEngine.engines
+</span></span><span style="display:flex;"><span>MainEngine.apps
+</span></span></code></pre></div><hr>
+<h2 id="7-event-driven-architecture">7. Event-driven Architecture</h2>
+<p>所有实时状态更新主要通过：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Event
+</span></span></code></pre></div><p>传播。</p>
+<hr>
+<h1 id="七十还有一个特别重要的架构认识">七十、还有一个特别重要的架构认识</h1>
+<p>vn.py 不属于：</p>
+<blockquote>
+<p>“纯事件驱动架构。”</p>
+</blockquote>
+<p>更准确是：</p>
+<blockquote>
+<p><strong>事件驱动 + 面向对象服务调用的混合架构。</strong></p>
+</blockquote>
+<p>例如：</p>
+<h3 id="行情回报">行情回报</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Gateway
+</span></span><span style="display:flex;"><span>→ EventEngine
+</span></span><span style="display:flex;"><span>→ App
+</span></span></code></pre></div><p>是事件。</p>
+<hr>
+<h3 id="下单">下单</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>App
+</span></span><span style="display:flex;"><span>→ MainEngine
+</span></span><span style="display:flex;"><span>→ Gateway
+</span></span></code></pre></div><p>是直接函数调用。</p>
+<p>所以完整模式其实是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>        Command
+</span></span><span style="display:flex;"><span>App ─────────────→ Gateway
+</span></span><span style="display:flex;"><span> ▲                    │
+</span></span><span style="display:flex;"><span> │                    │
+</span></span><span style="display:flex;"><span> └────── Event ───────┘
+</span></span></code></pre></div><p>这个模型比简单说：</p>
+<blockquote>
+<p>“vn.py 就是事件驱动。”</p>
+</blockquote>
+<p>准确得多。</p>
+<hr>
+<h1 id="七十一为什么-command-不也做成-event">七十一、为什么 Command 不也做成 Event</h1>
+<p>假如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>SEND_ORDER_EVENT
+</span></span></code></pre></div><p>然后某个 Gateway 订阅。</p>
+<p>理论上可以。</p>
+<p>但问题是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>需要立即知道 vt_orderid
+</span></span><span style="display:flex;"><span>需要指定 gateway
+</span></span><span style="display:flex;"><span>需要异常处理
+</span></span><span style="display:flex;"><span>需要明确单一执行方
+</span></span></code></pre></div><p>直接方法调用更简单。</p>
+<p>所以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>明确的一对一指令
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>方法调用
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>一对多状态广播
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>Event
+</span></span></code></pre></div><p>这是很务实的设计。</p>
+<hr>
+<h1 id="七十二线程模型必须认真理解">七十二、线程模型必须认真理解</h1>
+<p>核心 EventEngine：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Thread A
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>Event processing
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Thread B
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>Timer
+</span></span></code></pre></div><p>然后不同 Gateway 自己往往还有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>行情API线程
+</span></span><span style="display:flex;"><span>交易API线程
+</span></span><span style="display:flex;"><span>网络线程
+</span></span></code></pre></div><p>EmailEngine 甚至自己又维护工作线程。MainEngine 在退出时先停止 EventEngine，再依次关闭 Engine 和 Gateway。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/engine.py" title="vnpy/vnpy/trader/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<p>于是生产系统大致：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP API Thread
+</span></span><span style="display:flex;"><span>       │
+</span></span><span style="display:flex;"><span>       ▼
+</span></span><span style="display:flex;"><span>Event Queue
+</span></span><span style="display:flex;"><span>       │
+</span></span><span style="display:flex;"><span>       ▼
+</span></span><span style="display:flex;"><span>Event Thread
+</span></span><span style="display:flex;"><span>       │
+</span></span><span style="display:flex;"><span>       ├── OMS
+</span></span><span style="display:flex;"><span>       ├── CTA
+</span></span><span style="display:flex;"><span>       ├── UI bridge
+</span></span><span style="display:flex;"><span>       └── Risk
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Timer Thread
+</span></span><span style="display:flex;"><span>       │
+</span></span><span style="display:flex;"><span>       ▼
+</span></span><span style="display:flex;"><span>Event Queue
+</span></span></code></pre></div><hr>
+<h1 id="七十三最需要警惕的性能问题">七十三、最需要警惕的性能问题</h1>
+<h2 id="event-handler-不可以做重任务">Event handler 不可以做重任务</h2>
+<p>因为：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EventThread
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>handler A  1ms
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>handler B  500ms  ← 卡住
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>handler C
+</span></span></code></pre></div><p>如果 Tick 速度：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>1000 event/s
+</span></span></code></pre></div><p>处理能力只有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>500 event/s
+</span></span></code></pre></div><p>那么：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Queue backlog
+</span></span><span style="display:flex;"><span>      ↑
+</span></span><span style="display:flex;"><span>      ↑
+</span></span><span style="display:flex;"><span>      ↑
+</span></span><span style="display:flex;"><span>最终延迟越来越大
+</span></span></code></pre></div><p>甚至导致内存持续上涨。</p>
+<hr>
+<h1 id="七十四所以复杂任务怎么处理">七十四、所以复杂任务怎么处理</h1>
+<p>典型做法：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Event handler
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>快速处理
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>把重任务交给
+</span></span><span style="display:flex;"><span>ThreadPool / Worker / Process
+</span></span></code></pre></div><p>而不要：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Event handler
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>直接训练 LightGBM
+</span></span></code></pre></div><p>这也是为什么成熟 App 往往还有自己的工作线程。</p>
+<hr>
+<h1 id="七十五gateway-的线程安全为什么重要">七十五、Gateway 的线程安全为什么重要</h1>
+<p>交易 API callback 可能来自不同底层线程。</p>
+<p>而上层又可能调用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>send_order
+</span></span><span style="display:flex;"><span>cancel_order
+</span></span><span style="display:flex;"><span>subscribe
+</span></span></code></pre></div><p>所以 Gateway 实现必须考虑：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>共享 dict
+</span></span><span style="display:flex;"><span>session 状态
+</span></span><span style="display:flex;"><span>order ref
+</span></span><span style="display:flex;"><span>request id
+</span></span><span style="display:flex;"><span>connection state
+</span></span></code></pre></div><p>的竞争。</p>
+<p>BaseGateway 的源码 docstring 专门强调了 thread-safe / non-blocking。(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/trader/gateway.py" title="vnpy/vnpy/trader/gateway.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="七十六vnpy-的优势">七十六、vn.py 的优势</h1>
+<p>整体而言我认为它的架构优势主要有六点。</p>
+<h3 id="1-非常适合交易系统领域">1. 非常适合交易系统领域</h3>
+<p>抽象的不是纯技术概念，而是真实交易概念：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Gateway
+</span></span><span style="display:flex;"><span>Order
+</span></span><span style="display:flex;"><span>Trade
+</span></span><span style="display:flex;"><span>Position
+</span></span><span style="display:flex;"><span>Contract
+</span></span><span style="display:flex;"><span>Offset
+</span></span></code></pre></div><hr>
+<h3 id="2-gateway-抽象非常成功">2. Gateway 抽象非常成功</h3>
+<p>业务层几乎不感知：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CTP
+</span></span><span style="display:flex;"><span>IB
+</span></span><span style="display:flex;"><span>XTP
+</span></span></code></pre></div><hr>
+<h3 id="3-插件生态清晰">3. 插件生态清晰</h3>
+<p>现在 App、Gateway、Database、Datafeed 都可以独立扩展。官方 README 当前本身就列出了大量独立 gateway/app/database/datafeed 包。(<a href="https://github.com/vnpy/vnpy" title="GitHub - vnpy/vnpy: 基于Python的开源量化交易平台开发框架 · GitHub">GitHub</a>)</p>
+<hr>
+<h3 id="4-学习成本相对低">4. 学习成本相对低</h3>
+<p>核心 EventEngine 没有：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>asyncio
+</span></span><span style="display:flex;"><span>复杂 Actor
+</span></span><span style="display:flex;"><span>Rx
+</span></span><span style="display:flex;"><span>Kafka
+</span></span><span style="display:flex;"><span>DI container
+</span></span></code></pre></div><p>就是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Queue
+</span></span><span style="display:flex;"><span>Thread
+</span></span><span style="display:flex;"><span>dict
+</span></span><span style="display:flex;"><span>dataclass
+</span></span><span style="display:flex;"><span>ABC
+</span></span></code></pre></div><p>非常适合源码学习。</p>
+<hr>
+<h3 id="5-mainengine-提供统一-api">5. MainEngine 提供统一 API</h3>
+<p>业务 App 很少需要理解整个底层系统。</p>
+<hr>
+<h3 id="6-对国内期货微观规则支持成熟">6. 对国内期货微观规则支持成熟</h3>
+<p>特别像：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>今昨仓
+</span></span><span style="display:flex;"><span>锁仓
+</span></span><span style="display:flex;"><span>净仓
+</span></span><span style="display:flex;"><span>冻结仓位
+</span></span></code></pre></div><p>这种 OffsetConverter 逻辑，是普通通用框架很容易忽视的。</p>
+<hr>
+<h1 id="七十七vnpy-的缺点">七十七、vn.py 的缺点</h1>
+<p>也必须明确。</p>
+<h2 id="1-eventengine-性能上限明显">1. EventEngine 性能上限明显</h2>
+<p>单事件消费线程。</p>
+<p>不适合真正意义上的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>微秒级
+</span></span><span style="display:flex;"><span>极高频
+</span></span><span style="display:flex;"><span>超大行情吞吐
+</span></span></code></pre></div><hr>
+<h2 id="2-event-type-是字符串">2. Event type 是字符串</h2>
+<p>例如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>&#34;eTick.&#34;
+</span></span></code></pre></div><p>优点简单。</p>
+<p>缺点：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>编译期约束弱
+</span></span><span style="display:flex;"><span>重构能力弱
+</span></span><span style="display:flex;"><span>事件 schema 不严格
+</span></span></code></pre></div><hr>
+<h2 id="3-eventdata-是-any">3. Event.data 是 Any</h2>
+<p>Event：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>data: Any
+</span></span></code></pre></div><p>EventEngine 并不知道：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>eTick 应该配 TickData
+</span></span></code></pre></div><p>这是“灵活”换“类型安全”。</p>
+<p>(<a href="https://github.com/vnpy/vnpy/blob/master/vnpy/event/engine.py" title="vnpy/vnpy/event/engine.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h2 id="4-mainengine-会逐渐成为大-facade">4. MainEngine 会逐渐成为大 Facade</h2>
+<p>随着功能增加：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>connect
+</span></span><span style="display:flex;"><span>subscribe
+</span></span><span style="display:flex;"><span>send_order
+</span></span><span style="display:flex;"><span>cancel_order
+</span></span><span style="display:flex;"><span>query_history
+</span></span><span style="display:flex;"><span>get_tick
+</span></span><span style="display:flex;"><span>get_order
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>MainEngine 很容易成为系统中心。</p>
+<p>不过 vn.py 用 Engine/App 拆业务，已经缓解了不少。</p>
+<hr>
+<h2 id="5-状态主要是进程内状态">5. 状态主要是进程内状态</h2>
+<p>OmsEngine：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>dict
+</span></span></code></pre></div><p>非常方便。</p>
+<p>但是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>进程挂了
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>状态需要通过 Gateway 查询重新恢复
+</span></span></code></pre></div><p>它本身不是 Event Sourcing 系统。</p>
+<hr>
+<h2 id="6-插件版本矩阵会复杂">6. 插件版本矩阵会复杂</h2>
+<p>比如：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy
+</span></span><span style="display:flex;"><span>vnpy_ctp
+</span></span><span style="display:flex;"><span>vnpy_ctastrategy
+</span></span><span style="display:flex;"><span>vnpy_sqlite
+</span></span><span style="display:flex;"><span>vnpy_datamanager
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>版本升级时需要关注兼容性。</p>
+<p>4.0 README 也专门说明了一些模块需要完成 4.0 适配，尤其涉及 C++ API 封装的接口。(<a href="https://github.com/vnpy/vnpy" title="GitHub - vnpy/vnpy: 基于Python的开源量化交易平台开发框架 · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="七十八你以后读源码最应该追的-4-条链">七十八、你以后读源码最应该追的 4 条链</h1>
+<p>不要按文件从头到尾读。</p>
+<p>直接追调用链。</p>
+<hr>
+<h2 id="第一条tick-链">第一条：Tick 链</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>API callback
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Gateway.on_tick
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>EventEngine.put
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>EventEngine._process
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OmsEngine.process_tick_event
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>App process_tick_event
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Strategy.on_tick
+</span></span></code></pre></div><p>这条链搞懂：</p>
+<blockquote>
+<p>vn.py 的 Event 系统就懂一半了。</p>
+</blockquote>
+<hr>
+<h2 id="第二条order-链">第二条：Order 链</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Strategy
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>App Engine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OrderRequest
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OffsetConverter
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>MainEngine.send_order
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Gateway.send_order
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>交易API
+</span></span></code></pre></div><p>回来：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>API order callback
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OrderData
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Gateway.on_order
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>EventEngine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OmsEngine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>App Engine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Strategy.on_order
+</span></span></code></pre></div><p>这是<strong>最值得完整跟一次 Debugger 的链路</strong>。</p>
+<hr>
+<h2 id="第三条trade--position-链">第三条：Trade / Position 链</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TradeData
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OmsEngine
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OffsetConverter
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Strategy
+</span></span></code></pre></div><p>重点理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>成交
+</span></span><span style="display:flex;"><span>≠
+</span></span><span style="display:flex;"><span>订单
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>持仓
+</span></span><span style="display:flex;"><span>≠
+</span></span><span style="display:flex;"><span>成交简单相加
+</span></span></code></pre></div><hr>
+<h2 id="第四条历史数据链">第四条：历史数据链</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Datafeed
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>BarData
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Database
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>Backtesting
+</span></span></code></pre></div><p>这条链搞懂以后，你才能真正理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>实盘系统
+</span></span><span style="display:flex;"><span>和
+</span></span><span style="display:flex;"><span>回测系统
+</span></span></code></pre></div><p>是如何共享基础数据结构的。</p>
+<hr>
+<h1 id="七十九我建议你的源码学习顺序">七十九、我建议你的源码学习顺序</h1>
+<p>这部分对你后面直接看源码最重要。</p>
+<p>不要：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>从 vnpy/ 目录第一个文件开始
+</span></span></code></pre></div><p>按下面顺序。</p>
+<hr>
+<h2 id="phase-0启动入口">Phase 0：启动入口</h2>
+<h3 id="heading">①</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>examples/veighna_trader/run.py
+</span></span></code></pre></div><p>只回答：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>系统有哪些组件？
+</span></span><span style="display:flex;"><span>组件按什么顺序创建？
+</span></span></code></pre></div><p>(<a href="https://github.com/vnpy/vnpy/blob/master/examples/veighna_trader/run.py" title="vnpy/examples/veighna_trader/run.py at master · vnpy/vnpy · GitHub">GitHub</a>)</p>
+<hr>
+<h1 id="八十phase-1领域模型">八十、Phase 1：领域模型</h1>
+<h3 id="heading-1">②</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/constant.py
+</span></span></code></pre></div><p>重点：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Direction
+</span></span><span style="display:flex;"><span>Offset
+</span></span><span style="display:flex;"><span>Status
+</span></span><span style="display:flex;"><span>OrderType
+</span></span><span style="display:flex;"><span>Product
+</span></span><span style="display:flex;"><span>Exchange
+</span></span><span style="display:flex;"><span>Interval
+</span></span></code></pre></div><p>不要死背交易所 Enum。</p>
+<hr>
+<h3 id="heading-2">③</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/object.py
+</span></span></code></pre></div><p>重点读：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BaseData
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>TickData
+</span></span><span style="display:flex;"><span>BarData
+</span></span><span style="display:flex;"><span>OrderData
+</span></span><span style="display:flex;"><span>TradeData
+</span></span><span style="display:flex;"><span>PositionData
+</span></span><span style="display:flex;"><span>AccountData
+</span></span><span style="display:flex;"><span>ContractData
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>SubscribeRequest
+</span></span><span style="display:flex;"><span>OrderRequest
+</span></span><span style="display:flex;"><span>CancelRequest
+</span></span><span style="display:flex;"><span>HistoryRequest
+</span></span></code></pre></div><p>这一步完成，你应该能回答：</p>
+<blockquote>
+<p>Request 和 Data 有什么区别？</p>
+</blockquote>
+<hr>
+<h1 id="八十一phase-2事件系统">八十一、Phase 2：事件系统</h1>
+<h3 id="heading-3">④</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/event/engine.py
+</span></span></code></pre></div><p>这个文件本身很小。</p>
+<p>一定自己手写一个 mini version：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">EventEngine</span>:
+</span></span><span style="display:flex;"><span>    queue
+</span></span><span style="display:flex;"><span>    handlers
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    put()
+</span></span><span style="display:flex;"><span>    register()
+</span></span><span style="display:flex;"><span>    _run()
+</span></span><span style="display:flex;"><span>    _process()
+</span></span></code></pre></div><p>如果你能自己写出来：</p>
+<blockquote>
+<p>EventEngine 已经掌握。</p>
+</blockquote>
+<hr>
+<h3 id="heading-4">⑤</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/event.py
+</span></span></code></pre></div><p>这里只是定义：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EVENT_TICK
+</span></span><span style="display:flex;"><span>EVENT_ORDER
+</span></span><span style="display:flex;"><span>EVENT_TRADE
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>但你要理解：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>为什么末尾有 &#34;.&#34;
+</span></span></code></pre></div><p>因为可以：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EVENT_TICK + vt_symbol
+</span></span></code></pre></div><p>形成具体 topic。</p>
+<hr>
+<h1 id="八十二phase-3gateway">八十二、Phase 3：Gateway</h1>
+<h3 id="heading-5">⑥</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/gateway.py
+</span></span></code></pre></div><p>第一次只读：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BaseGateway
+</span></span></code></pre></div><p>重点：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>on_event
+</span></span><span style="display:flex;"><span>on_tick
+</span></span><span style="display:flex;"><span>on_order
+</span></span><span style="display:flex;"><span>on_trade
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>connect
+</span></span><span style="display:flex;"><span>subscribe
+</span></span><span style="display:flex;"><span>send_order
+</span></span><span style="display:flex;"><span>cancel_order
+</span></span></code></pre></div><hr>
+<h3 id="-再看一个真实-gateway">⑦ 再看一个真实 Gateway</h3>
+<p>如果你主要做国内期货，就看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy_ctp
+</span></span></code></pre></div><p>不要一上来从 CTP 开始。</p>
+<p>正确顺序：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BaseGateway
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>CtpGateway
+</span></span><span style="display:flex;"><span>   ↓
+</span></span><span style="display:flex;"><span>CtpMdApi
+</span></span><span style="display:flex;"><span>CtpTdApi
+</span></span></code></pre></div><p>否则 CTP SDK 的细节会把 vn.py 架构遮住。</p>
+<hr>
+<h1 id="八十三phase-4核心引擎">八十三、Phase 4：核心引擎</h1>
+<h3 id="heading-6">⑧</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/engine.py
+</span></span></code></pre></div><p>第一次只看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BaseEngine
+</span></span><span style="display:flex;"><span>MainEngine
+</span></span><span style="display:flex;"><span>OmsEngine
+</span></span></code></pre></div><p>Email/Wechat 暂时直接跳。</p>
+<p>关注：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>add_gateway()
+</span></span><span style="display:flex;"><span>add_app()
+</span></span><span style="display:flex;"><span>add_engine()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>connect()
+</span></span><span style="display:flex;"><span>subscribe()
+</span></span><span style="display:flex;"><span>send_order()
+</span></span><span style="display:flex;"><span>cancel_order()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>OmsEngine.register_event()
+</span></span><span style="display:flex;"><span>process_xxx_event()
+</span></span></code></pre></div><hr>
+<h1 id="八十四phase-5订单语义">八十四、Phase 5：订单语义</h1>
+<h3 id="heading-7">⑨</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/converter.py
+</span></span></code></pre></div><p>顺序：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PositionHolding
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>update_position
+</span></span><span style="display:flex;"><span>update_order
+</span></span><span style="display:flex;"><span>update_trade
+</span></span><span style="display:flex;"><span>calculate_frozen
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>convert_order_request_xxx
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>OffsetConverter
+</span></span></code></pre></div><p>这是难度第一次明显提升的模块。</p>
+<p>建议配具体例子：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>多头昨仓 3
+</span></span><span style="display:flex;"><span>多头今仓 2
+</span></span><span style="display:flex;"><span>已有平仓挂单 1
+</span></span><span style="display:flex;"><span>现在要卖 4
+</span></span></code></pre></div><p>手算一次。</p>
+<hr>
+<h1 id="八十五phase-6策略工具">八十五、Phase 6：策略工具</h1>
+<h3 id="heading-8">⑩</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy/trader/utility.py
+</span></span></code></pre></div><p>优先只看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BarGenerator
+</span></span><span style="display:flex;"><span>ArrayManager
+</span></span></code></pre></div><p>其他 helper 后面遇到再读。</p>
+<hr>
+<h1 id="八十六phase-7app">八十六、Phase 7：App</h1>
+<p>接下来才看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy_ctastrategy
+</span></span></code></pre></div><p>建议阅读顺序：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>__init__.py
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>base.py
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>template.py
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>engine.py
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>ui/
+</span></span></code></pre></div><hr>
+<h1 id="八十七为什么-cta-要到这么后才读">八十七、为什么 CTA 要到这么后才读</h1>
+<p>如果你先看 CTA：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>main_engine
+</span></span><span style="display:flex;"><span>event_engine
+</span></span><span style="display:flex;"><span>vt_symbol
+</span></span><span style="display:flex;"><span>offset converter
+</span></span><span style="display:flex;"><span>gateway
+</span></span><span style="display:flex;"><span>order request
+</span></span><span style="display:flex;"><span>order event
+</span></span><span style="display:flex;"><span>trade event
+</span></span></code></pre></div><p>全是不认识的概念。</p>
+<p>先把基础框架读完：</p>
+<p>CTA Engine 会突然变得非常简单：</p>
+<blockquote>
+<p>它不过是一个订阅 Tick/Order/Trade 的业务 Engine。</p>
+</blockquote>
+<hr>
+<h1 id="八十八phase-8数据体系">八十八、Phase 8：数据体系</h1>
+<p>再看：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>database.py
+</span></span><span style="display:flex;"><span>datafeed.py
+</span></span></code></pre></div><p>然后选：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy_sqlite
+</span></span><span style="display:flex;"><span>vnpy_rqdata
+</span></span></code></pre></div><p>看一个真实实现。</p>
+<hr>
+<h1 id="八十九phase-9ui">八十九、Phase 9：UI</h1>
+<p>最后：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>trader/ui/mainwindow.py
+</span></span><span style="display:flex;"><span>trader/ui/widget.py
+</span></span></code></pre></div><p>此时你会发现 UI 的大部分工作就是：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>register event
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>更新 model/widget
+</span></span></code></pre></div><p>不再神秘。</p>
+<hr>
+<h1 id="九十phase-10高级模块">九十、Phase 10：高级模块</h1>
+<p>最后再进入：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>RPC
+</span></span><span style="display:flex;"><span>Chart
+</span></span><span style="display:flex;"><span>Alpha
+</span></span></code></pre></div><p>学习顺序建议：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>rpc
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>chart
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>alpha
+</span></span></code></pre></div><p>其中 Alpha 可以独立花很长时间。</p>
+<hr>
+<h1 id="九十一给你一套实际-debug-路线">九十一、给你一套实际 Debug 路线</h1>
+<p>如果你用 PyCharm / VS Code 调试。</p>
+<p>第一批断点放这里：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EventEngine.put
+</span></span><span style="display:flex;"><span>EventEngine._process
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>BaseGateway.on_tick
+</span></span><span style="display:flex;"><span>BaseGateway.on_order
+</span></span><span style="display:flex;"><span>BaseGateway.on_trade
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>MainEngine.send_order
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>OmsEngine.process_tick_event
+</span></span><span style="display:flex;"><span>OmsEngine.process_order_event
+</span></span><span style="display:flex;"><span>OmsEngine.process_trade_event
+</span></span></code></pre></div><p>然后：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>连 SimNow
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>订阅 rb
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>观察 Tick
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>手工下一单
+</span></span><span style="display:flex;"><span>↓
+</span></span><span style="display:flex;"><span>撤单
+</span></span></code></pre></div><p>跟完整调用链。</p>
+<p>比读 100 页文档有效得多。</p>
+<hr>
+<h1 id="九十二第一轮源码学习你应该回答这-15-个问题">九十二、第一轮源码学习，你应该回答这 15 个问题</h1>
+<p>如果下面的问题全部能回答，vn.py 核心框架就基本入门了：</p>
+<ol>
+<li>
+<p>Event 和 EventEngine 分别是什么？</p>
+</li>
+<li>
+<p>EventEngine 为什么需要 Queue？</p>
+</li>
+<li>
+<p>Gateway 为什么不直接调用 CTA？</p>
+</li>
+<li>
+<p><code>on_tick()</code> 最终把数据送去了哪里？</p>
+</li>
+<li>
+<p><code>EVENT_TICK</code> 和 <code>EVENT_TICK + vt_symbol</code> 有什么区别？</p>
+</li>
+<li>
+<p>Data 和 Request 有什么区别？</p>
+</li>
+<li>
+<p>为什么必须有 <code>vt_symbol</code>？</p>
+</li>
+<li>
+<p>MainEngine 为什么存在？</p>
+</li>
+<li>
+<p>MainEngine 与 Gateway 的关系是什么？</p>
+</li>
+<li>
+<p>MainEngine 与 Engine 的关系是什么？</p>
+</li>
+<li>
+<p>App 和 Engine 有什么区别？</p>
+</li>
+<li>
+<p>OmsEngine 是数据库吗？</p>
+</li>
+<li>
+<p>OrderData 和 TradeData 为什么要分开？</p>
+</li>
+<li>
+<p>OffsetConverter 为什么需要 Order/Trade/Position 三种状态？</p>
+</li>
+<li>
+<p>Database 和 Datafeed 有什么区别？</p>
+</li>
+</ol>
+<p>如果这些能够不看资料自己解释：</p>
+<blockquote>
+<p><strong>你就真正理解 vn.py 主架构了。</strong></p>
+</blockquote>
+<hr>
+<h1 id="九十三再给你一张源码地图">九十三、再给你一张“源码地图”</h1>
+<p>以后看到代码，可以直接定位所属职责：</p>
+<table>
+	<thead>
+			<tr>
+					<th>看到的类/概念</th>
+					<th>先想到什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>EventEngine</code></td>
+					<td>系统消息总线</td>
+			</tr>
+			<tr>
+					<td><code>Event</code></td>
+					<td>type + data 信封</td>
+			</tr>
+			<tr>
+					<td><code>BaseGateway</code></td>
+					<td>外部交易 API 适配器</td>
+			</tr>
+			<tr>
+					<td><code>MainEngine</code></td>
+					<td>总入口/组件注册中心</td>
+			</tr>
+			<tr>
+					<td><code>BaseEngine</code></td>
+					<td>功能服务基类</td>
+			</tr>
+			<tr>
+					<td><code>OmsEngine</code></td>
+					<td>实时状态缓存中心</td>
+			</tr>
+			<tr>
+					<td><code>BaseApp</code></td>
+					<td>插件描述</td>
+			</tr>
+			<tr>
+					<td><code>OrderRequest</code></td>
+					<td>下单命令</td>
+			</tr>
+			<tr>
+					<td><code>OrderData</code></td>
+					<td>委托状态</td>
+			</tr>
+			<tr>
+					<td><code>TradeData</code></td>
+					<td>实际成交</td>
+			</tr>
+			<tr>
+					<td><code>PositionData</code></td>
+					<td>当前持仓</td>
+			</tr>
+			<tr>
+					<td><code>ContractData</code></td>
+					<td>合约元数据</td>
+			</tr>
+			<tr>
+					<td><code>OffsetConverter</code></td>
+					<td>开平/今昨仓转换</td>
+			</tr>
+			<tr>
+					<td><code>BarGenerator</code></td>
+					<td>Tick→Bar、多周期合成</td>
+			</tr>
+			<tr>
+					<td><code>ArrayManager</code></td>
+					<td>指标时序窗口</td>
+			</tr>
+			<tr>
+					<td><code>BaseDatabase</code></td>
+					<td>数据持久化接口</td>
+			</tr>
+			<tr>
+					<td><code>BaseDatafeed</code></td>
+					<td>外部历史数据接口</td>
+			</tr>
+			<tr>
+					<td><code>MainWindow</code></td>
+					<td>GUI 外壳</td>
+			</tr>
+			<tr>
+					<td><code>rpc</code></td>
+					<td>跨进程边界</td>
+			</tr>
+			<tr>
+					<td><code>alpha</code></td>
+					<td>因子/ML研究体系</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h1 id="九十四最终把-vnpy-压缩成一个公式">九十四、最终把 vn.py 压缩成一个公式</h1>
+<p>你后面学习源码时，可以一直拿这个公式校验：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vn.py
+</span></span><span style="display:flex;"><span>=
+</span></span><span style="display:flex;"><span>统一领域模型
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Event Bus
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Gateway Adapter
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>MainEngine Facade
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>OMS Runtime State
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Pluggable App Engines
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>Database/Datafeed Adapters
+</span></span><span style="display:flex;"><span>+
+</span></span><span style="display:flex;"><span>UI / RPC / Research Infrastructure
+</span></span></code></pre></div><p>再进一步：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>             ┌──── Command ────┐
+</span></span><span style="display:flex;"><span>             │                 ▼
+</span></span><span style="display:flex;"><span>Strategy → App Engine → MainEngine → Gateway → Exchange
+</span></span><span style="display:flex;"><span>   ▲                                  │
+</span></span><span style="display:flex;"><span>   │                                  │
+</span></span><span style="display:flex;"><span>   └── EventEngine ← Standard Data ←──┘
+</span></span><span style="display:flex;"><span>          │
+</span></span><span style="display:flex;"><span>          ├── OMS
+</span></span><span style="display:flex;"><span>          ├── UI
+</span></span><span style="display:flex;"><span>          ├── Risk
+</span></span><span style="display:flex;"><span>          ├── Recorder
+</span></span><span style="display:flex;"><span>          └── Other Apps
+</span></span></code></pre></div><p><strong>这张图就是我认为最值得你背下来的 vn.py 架构图。</strong></p>
+<hr>
+<h2 id="你下一步最适合这样学">你下一步最适合这样学</h2>
+<p>第一阶段不要碰 CTA 策略细节，直接按这 <strong>7 个源码文件</strong>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>1. examples/veighna_trader/run.py
+</span></span><span style="display:flex;"><span>                     ↓
+</span></span><span style="display:flex;"><span>2. trader/constant.py
+</span></span><span style="display:flex;"><span>                     ↓
+</span></span><span style="display:flex;"><span>3. trader/object.py
+</span></span><span style="display:flex;"><span>                     ↓
+</span></span><span style="display:flex;"><span>4. event/engine.py
+</span></span><span style="display:flex;"><span>                     ↓
+</span></span><span style="display:flex;"><span>5. trader/gateway.py
+</span></span><span style="display:flex;"><span>                     ↓
+</span></span><span style="display:flex;"><span>6. trader/engine.py
+</span></span><span style="display:flex;"><span>                     ↓
+</span></span><span style="display:flex;"><span>7. trader/converter.py
+</span></span></code></pre></div><p>把这七个读透，<strong>vn.py 的骨架大约已经掌握 70%～80%</strong>。然后再进入：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>vnpy_ctp
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>vnpy_ctastrategy
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>vnpy_ctabacktester
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>database/datafeed
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>rpc
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>alpha
+</span></span></code></pre></div><p>尤其建议你下一次直接从 <strong><code>vnpy/event/engine.py</code> 开始逐行学习</strong>。这个文件很短，却是理解整个框架最好的入口。我们可以按照：</p>
+<blockquote>
+<p><strong>源码原文 → 每一行在干什么 → Python知识点 → 在整个 vn.py 里的作用 → 实际 Tick 怎么跑到这里</strong></p>
+</blockquote>
+<p>这种方式逐文件往下拆。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

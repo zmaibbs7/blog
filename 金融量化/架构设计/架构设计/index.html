@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>架构设计 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (5)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-11-29
+      
+    </div>
+    <h1>架构设计</h1>
+    <div class="content"><h1 id="量化交易平台--架构设计">量化交易平台 — 架构设计</h1>
+<blockquote>
+<p><strong>Phase 1 唯一目标</strong>：单机、单策略、单 Broker，稳定回测 + 人工复盘 + 模拟实盘
+每个模块标注 P1 / P2 / P3，严格按阶段实施，不做过度工程化</p>
+</blockquote>
+<hr>
+<p>jev 快速判断 agent
+<a href="https://zhuanlan.zhihu.com/p/2085247517973914807">https://zhuanlan.zhihu.com/p/2085247517973914807</a></p>
+<h2 id="一技术路线">一、技术路线</h2>
+<h3 id="11-统一技术栈">1.1 统一技术栈</h3>
+<table>
+	<thead>
+			<tr>
+					<th>层次</th>
+					<th>选型</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>语言</strong></td>
+					<td>Python 3.11+</td>
+					<td>核心计算内部用 numpy，用户层可选 pandas</td>
+			</tr>
+			<tr>
+					<td><strong>行情存储（冷数据）</strong></td>
+					<td>Parquet</td>
+					<td>列式压缩，mmap 读取，本地磁盘 → 云端 S3 无缝迁移</td>
+			</tr>
+			<tr>
+					<td><strong>状态存储（热数据）</strong></td>
+					<td>SQLite (WAL)</td>
+					<td>进程内嵌入，零网络延迟，账户/订单/复盘进度快照</td>
+			</tr>
+			<tr>
+					<td><strong>Web 框架</strong></td>
+					<td>FastAPI</td>
+					<td>HTTP API + WebSocket 双协议</td>
+			</tr>
+			<tr>
+					<td><strong>K 线渲染</strong></td>
+					<td><a href="https://github.com/tradingview/lightweight-charts">TradingView Lightweight Charts</a></td>
+					<td>轻量级、高性能 HTML5 Canvas K 线库</td>
+			</tr>
+			<tr>
+					<td><strong>配置</strong></td>
+					<td>YAML + Pydantic</td>
+					<td>类型安全的配置校验</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>[!NOTE]
+<strong>不使用 PostgreSQL</strong>。P1/P2 阶段 Parquet + SQLite 完全覆盖所有场景。
+PostgreSQL 仅在 P3 多用户 SaaS 化时作为可选备件（用户管理/策略元数据/报表归档）。</p>
+</blockquote>
+<h3 id="12-存储职责划分">1.2 存储职责划分</h3>
+<pre tabindex="0"><code>Parquet（冷数据）                    SQLite（热数据）
+─────────────────                   ──────────────────
+历史 K 线 / Tick                     账户资金快照
+技术指标预计算结果                     订单状态机（OMS）
+回测结果归档                          复盘进度 / 断点续盘
+                                    Ledger 记账流水
+                                    崩溃恢复状态（P2）
+
+读取方式：pyarrow mmap               读取方式：进程内 sqlite3
+写入频率：离线批量                     写入频率：每笔交易实时
+</code></pre><h3 id="13-前端架构">1.3 前端架构</h3>
+<pre tabindex="0"><code>浏览器
+├── TradingView Lightweight Charts    K 线主图 + 副图指标
+│   ├── CandlestickSeries            OHLC 蜡烛图
+│   ├── LineSeries                   均线 / 权益曲线
+│   ├── HistogramSeries              成交量
+│   └── Markers                      交易标记（买入▲ / 卖出▼）
+│
+├── 复盘控制面板                       播放 / 暂停 / 快进 / 回退
+├── 账户面板                          资金 / 持仓 / 盈亏
+└── 订单面板                          订单列表 / 状态
+
+通信协议：
+  复盘模式 → WebSocket（实时推送 bar + 状态）
+  历史查询 → HTTP GET（按需拉取切片数据）
+</code></pre><hr>
+<h2 id="二系统分层">二、系统分层</h2>
+<pre tabindex="0"><code>╔═══════════════════════════════════════════════════════════╗
+║               用户入口层 (Entry)                            ║
+║     CLI / Python API / Web Dashboard（复盘 + 监控）         ║
+╚════╤══════════╤═══════════╤══════════╤═══════════════════╝
+     │          │           │          │
+┌────▼────┐ ┌──▼─────┐ ┌───▼───┐ ┌────▼─────┐
+│strategy │ │backtest│ │replay │ │  live    │
+│  P1     │ │  P1    │ │  P1   │ │  P1     │
+└────┬────┘ └──┬─────┘ └───┬───┘ └────┬─────┘
+     │         │            │          │
+╔════▼═════════▼════════════▼══════════▼═══════════════════╗
+║                  平台核心层 (Core)                          ║
+║  types │ time │ accounting │ oms │ risk │ events │ config ║
+╚════════════════════════════╤══════════════════════════════╝
+                             │
+                    ┌────────▼────────┐
+                    │   data (存储层)   │
+                    │ Parquet + SQLite │
+                    └─────────────────┘
+</code></pre><hr>
+<h2 id="三三种执行模式">三、三种执行模式</h2>
+<p>系统有三个独立的执行驱动，共享同一套核心层（types / accounting / oms / risk）：</p>
+<table>
+	<thead>
+			<tr>
+					<th>模式</th>
+					<th>时钟</th>
+					<th>数据源</th>
+					<th>用途</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>回测</strong> <code>backtest/</code></td>
+					<td>SimulatedClock（全速推进）</td>
+					<td>Parquet 全量加载</td>
+					<td>自动化策略验证</td>
+			</tr>
+			<tr>
+					<td><strong>复盘</strong> <code>replay/</code></td>
+					<td>ReplayClock（手动推进）</td>
+					<td>Parquet 按需切片</td>
+					<td>人工交易训练</td>
+			</tr>
+			<tr>
+					<td><strong>实盘</strong> <code>live/</code></td>
+					<td>RealtimeClock（真实墙钟）</td>
+					<td>WebSocket 实时行情</td>
+					<td>真实/模拟交易</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="31-回测链路">3.1 回测链路</h3>
+<pre tabindex="0"><code>DataManager.load_bars(parquet) → 全量 bars
+  │
+  for bar in bars:
+    clock.advance(bar.timestamp)
+    data_view = DataView(manager, as_of=clock.now())   ← 强制截断，防未来函数
+    context = build_context(clock, account, data_view)
+    strategy.on_bar(bar, context)
+      │
+      → orders → risk_chain.check() → match_engine.process()
+      → exec_reports → oms.update() → account.on_execution()
+  │
+  → BacktestResult → Report
+</code></pre><h3 id="32-复盘链路">3.2 复盘链路</h3>
+<pre tabindex="0"><code>前端 WebSocket 连接
+  │
+  ReplayEngine:
+    parquet_store.read_range(symbol, start, end) → 缓存到内存
+    │
+    等待前端指令：
+      &#34;next&#34;     → 推送下一根 bar + 更新 account 状态
+      &#34;skip:20&#34;  → 快进 20 根
+      &#34;rewind:5&#34; → 回退 5 根（需 OMS 快照支持）
+      &#34;order&#34;    → 人工下单 → 走 risk + oms 链路
+    │
+    每步状态通过 WebSocket 推送：
+      { bar, account_snapshot, positions, active_orders }
+    │
+    SQLite 持久化复盘进度 → 支持断点续盘
+</code></pre><h3 id="33-实盘链路">3.3 实盘链路</h3>
+<pre tabindex="0"><code>DataFeed.subscribe() → 实时行情推送
+  │
+  on_bar(bar):
+    context = build_context(clock, account, ...)
+    strategy.on_bar(bar, context)
+      │
+      → orders → risk_chain.check() → broker.submit_order()
+                                             │
+  broker.on_execution_report(callback):  ← 异步回调
+    → oms.update() → account.on_execution()
+    → persistence.snapshot()  (P2)
+    → event_bus.publish(TradeEvent)
+</code></pre><hr>
+<h2 id="四核心子系统设计">四、核心子系统设计</h2>
+<h3 id="41-时间系统-time--p1">4.1 时间系统 <code>time/</code> — P1</h3>
+<p>量化平台是时间驱动系统，没有统一时钟一切都不稳定。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IClock</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">now</span>(self) <span style="color:#f92672">-&gt;</span> Timestamp: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">is_trading_time</span>(self) <span style="color:#f92672">-&gt;</span> bool: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IExchangeCalendar</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">is_trading_day</span>(self, date) <span style="color:#f92672">-&gt;</span> bool: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_trading_sessions</span>(self, date) <span style="color:#f92672">-&gt;</span> list[TradingSession]: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 三种时钟实现</span>
+</span></span><span style="display:flex;"><span>SimulatedClock   <span style="color:#75715e"># 回测：全速推进，clock.advance(ts)</span>
+</span></span><span style="display:flex;"><span>ReplayClock      <span style="color:#75715e"># 复盘：手动推进，支持暂停/快进/回退</span>
+</span></span><span style="display:flex;"><span>RealtimeClock    <span style="color:#75715e"># 实盘：真实墙钟</span>
+</span></span></code></pre></div><p><strong>五种时间</strong>：Exchange Time → Event Time → Processing Time → Execution Time。
+回测中全部由 SimulatedClock 统一模拟；实盘中各有来源。</p>
+<h3 id="42-资金会计-accounting--p1">4.2 资金会计 <code>accounting/</code> — P1</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IAccount</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    equity = available + frozen + market_value
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    frozen = 待成交买单金额 + 预扣手续费
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">available</span>(self) <span style="color:#f92672">-&gt;</span> Decimal: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">equity</span>(self) <span style="color:#f92672">-&gt;</span> Decimal: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">on_execution</span>(self, report: ExecutionReport) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IPositionBook</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;按品种管理持仓，支持 FIFO / 平均成本&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_position</span>(self, symbol: str) <span style="color:#f92672">-&gt;</span> Position: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">update</span>(self, report: ExecutionReport) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ILedger</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;每笔资金变动的不可变记录&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">record</span>(self, entry: LedgerEntry) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span></code></pre></div><blockquote>
+<p>[!IMPORTANT]
+Account 更新和 Ledger 写入必须是同一事务（内存事务即可）。
+Account 的所有写操作必须路由到单一线程——实盘异步回调通过事件队列排队到主线程处理。</p>
+</blockquote>
+<h3 id="43-订单管理-oms--p1">4.3 订单管理 <code>oms/</code> — P1</h3>
+<p><strong>状态机</strong>：</p>
+<pre tabindex="0"><code>NEW → PENDING → PARTIAL_FILLED → FILLED
+                PENDING → REJECTED
+                PENDING → CANCEL_PENDING → CANCELLED
+                PENDING → EXPIRED
+
+终态（不可转换）：FILLED / CANCELLED / REJECTED
+</code></pre><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IOrderManager</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">submit</span>(self, order: Order) <span style="color:#f92672">-&gt;</span> str: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">update</span>(self, report: ExecutionReport) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">cancel</span>(self, order_id: str) <span style="color:#f92672">-&gt;</span> bool: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dataclass</span>(frozen<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)  <span style="color:#75715e"># 不可变</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ExecutionReport</span>:
+</span></span><span style="display:flex;"><span>    order_id: str
+</span></span><span style="display:flex;"><span>    exec_type: ExecType        <span style="color:#75715e"># NEW / PARTIAL / FILL / CANCEL / REJECT</span>
+</span></span><span style="display:flex;"><span>    order_status: OrderStatus
+</span></span><span style="display:flex;"><span>    filled_qty: Decimal
+</span></span><span style="display:flex;"><span>    filled_price: Decimal
+</span></span><span style="display:flex;"><span>    commission: Decimal
+</span></span><span style="display:flex;"><span>    timestamp: Timestamp
+</span></span></code></pre></div><h3 id="44-风控-risk--p1">4.4 风控 <code>risk/</code> — P1</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#a6e22e">@dataclass</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">RiskCheckResult</span>:
+</span></span><span style="display:flex;"><span>    passed: bool
+</span></span><span style="display:flex;"><span>    rule_id: str <span style="color:#f92672">|</span> <span style="color:#66d9ef">None</span>        <span style="color:#75715e"># 哪条规则触发</span>
+</span></span><span style="display:flex;"><span>    reason: str <span style="color:#f92672">|</span> <span style="color:#66d9ef">None</span>
+</span></span><span style="display:flex;"><span>    modified_order: Order <span style="color:#f92672">|</span> <span style="color:#66d9ef">None</span>  <span style="color:#75715e"># 风控可修改订单（如限仓位）</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IRiskChain</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">check</span>(self, order: Order, account: IAccount) <span style="color:#f92672">-&gt;</span> RiskCheckResult: <span style="color:#f92672">...</span>
+</span></span></code></pre></div><h3 id="45-策略-strategy--p1">4.5 策略 <code>strategy/</code> — P1</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">EventStrategy</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;有状态策略，通过 context 进行交易&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@abstractmethod</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">on_bar</span>(self, bar: Bar, ctx: StrategyContext) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">VectorStrategy</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;弱状态策略，只产出信号，框架执行交易&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@abstractmethod</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">generate_signals</span>(self, bars, state) <span style="color:#f92672">-&gt;</span> tuple[SignalArray, state]: <span style="color:#f92672">...</span>
+</span></span></code></pre></div><p><strong>StrategyContext</strong>（策略能看到的全部世界）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">StrategyContext</span>:
+</span></span><span style="display:flex;"><span>    clock: IClock
+</span></span><span style="display:flex;"><span>    account: IAccount              <span style="color:#75715e"># 只读视图</span>
+</span></span><span style="display:flex;"><span>    data: DataView                 <span style="color:#75715e"># 自动截断到 now()，防未来函数</span>
+</span></span><span style="display:flex;"><span>    params: dict
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 便捷方法（内部走 risk → oms 全链路）</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">buy</span>(self, symbol, qty, <span style="color:#f92672">**</span>kw) <span style="color:#f92672">-&gt;</span> str: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">sell</span>(self, symbol, qty, <span style="color:#f92672">**</span>kw) <span style="color:#f92672">-&gt;</span> str: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">close</span>(self, symbol) <span style="color:#f92672">-&gt;</span> str: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 代理方法</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">now</span>(self) <span style="color:#f92672">-&gt;</span> Timestamp: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">history</span>(self, symbol, n_bars) <span style="color:#f92672">-&gt;</span> BarData: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">position</span>(self, symbol) <span style="color:#f92672">-&gt;</span> Position: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">equity</span>(self) <span style="color:#f92672">-&gt;</span> Decimal: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 注意：不暴露 broker，策略无法绕过风控直接下单</span>
+</span></span></code></pre></div><h3 id="46-数据-data--p1">4.6 数据 <code>data/</code> — P1</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IDataFeed</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;数据获取（外部 API → 内部格式）&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">fetch_bars</span>(self, symbol, start, end, freq) <span style="color:#f92672">-&gt;</span> np<span style="color:#f92672">.</span>ndarray: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IDataStore</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;数据持久化&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save</span>(self, symbol, bars: np<span style="color:#f92672">.</span>ndarray) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">load</span>(self, symbol, start, end) <span style="color:#f92672">-&gt;</span> np<span style="color:#f92672">.</span>ndarray: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">DataView</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;回测/复盘中的数据访问代理，强制时间截断&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(self, store: IDataStore, as_of: Timestamp):
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>_store <span style="color:#f92672">=</span> store
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>_as_of <span style="color:#f92672">=</span> as_of  <span style="color:#75715e"># 物理上不可能拿到未来数据</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_bars</span>(self, symbol, n) <span style="color:#f92672">-&gt;</span> BarData:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> self<span style="color:#f92672">.</span>_store<span style="color:#f92672">.</span>load(symbol, end<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>_as_of, n<span style="color:#f92672">=</span>n)
+</span></span></code></pre></div><h3 id="47-事件系统-events--p1">4.7 事件系统 <code>events/</code> — P1</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IEventBus</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">publish</span>(self, event: Event) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">subscribe</span>(self, event_type, callback) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>SyncEventBus     <span style="color:#75715e"># P1：回测/复盘用，publish() 阻塞至所有 subscriber 处理完</span>
+</span></span><span style="display:flex;"><span>AsyncEventBus    <span style="color:#75715e"># P2：实盘用，publish() 立即返回</span>
+</span></span></code></pre></div><h3 id="48-状态持久化-persistence--p2">4.8 状态持久化 <code>persistence/</code> — P2</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IStateStore</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;通过接口隔离，P2 用 SQLite，P3 可选 PostgreSQL&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save_snapshot</span>(self, account, orders) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">load_snapshot</span>(self) <span style="color:#f92672">-&gt;</span> tuple[Account, list[Order]] <span style="color:#f92672">|</span> <span style="color:#66d9ef">None</span>: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">SQLiteStateStore</span>(IStateStore): <span style="color:#f92672">...</span>     <span style="color:#75715e"># P2 默认</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># class PGStateStore(IStateStore): ...       # P3 可选（多用户 SaaS）</span>
+</span></span></code></pre></div><hr>
+<h2 id="五撮合与回测引擎">五、撮合与回测引擎</h2>
+<h3 id="51-撮合">5.1 撮合</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">IMatchEngine</span>(ABC):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">process_bar</span>(self, bar, orders, account, slippage) <span style="color:#f92672">-&gt;</span> MatchResult: <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dataclass</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MatchResult</span>:
+</span></span><span style="display:flex;"><span>    exec_reports: list[ExecutionReport]
+</span></span><span style="display:flex;"><span>    remaining_orders: list[Order]
+</span></span><span style="display:flex;"><span>    cancelled_orders: list[tuple[Order, str]]  <span style="color:#75715e"># (order, reason)</span>
+</span></span></code></pre></div><p><strong>Bar 内事件排序策略</strong>（用户可选，消除模糊启发式）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">BarIntraOrderPolicy</span>(Enum):
+</span></span><span style="display:flex;"><span>    CONSERVATIVE <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;high_then_low&#34;</span>   <span style="color:#75715e"># 止损优先</span>
+</span></span><span style="display:flex;"><span>    AGGRESSIVE   <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;low_then_high&#34;</span>   <span style="color:#75715e"># 止盈优先</span>
+</span></span><span style="display:flex;"><span>    OPEN_ONLY    <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;open_price&#34;</span>      <span style="color:#75715e"># 只用开盘价（最简单，P1 默认）</span>
+</span></span></code></pre></div><h3 id="52-回测引擎">5.2 回测引擎</h3>
+<pre tabindex="0"><code>backtest/
+├── event_driven/engine.py         EventDrivenEngine（逐 bar 驱动）
+├── vectorized/engine.py           VectorizedEngine（矩阵运算）
+├── matching/                      SimpleMatch / RealisticMatch
+├── slippage/                      NoSlippage / FixedSlippage / VolumeSlippage
+└── optimizer/                     GridSearch（P1）/ WalkForward（P2）
+</code></pre><p><strong>并行策略</strong>：multiprocessing + numpy mmap 共享内存。数据只加载一次，50 个 worker 不用 50 倍内存。</p>
+<hr>
+<h2 id="六模块全景与阶段">六、模块全景与阶段</h2>
+<table>
+	<thead>
+			<tr>
+					<th>#</th>
+					<th>模块</th>
+					<th>阶段</th>
+					<th>职责</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td><code>types</code></td>
+					<td>P1</td>
+					<td>通用数据结构（Bar, Order, Position, ExecutionReport），全部 <code>frozen=True</code></td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td><code>time</code></td>
+					<td>P1</td>
+					<td>统一时钟 + 交易日历（SimulatedClock / ReplayClock / RealtimeClock）</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td><code>accounting</code></td>
+					<td>P1</td>
+					<td>资金会计（Account + PositionBook + Ledger）</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td><code>oms</code></td>
+					<td>P1</td>
+					<td>订单状态机 + 幂等性</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td><code>risk</code></td>
+					<td>P1</td>
+					<td>风控规则链，返回 RiskCheckResult</td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td><code>events</code></td>
+					<td>P1</td>
+					<td>同步事件总线（P2 升级异步）</td>
+			</tr>
+			<tr>
+					<td>7</td>
+					<td><code>config</code></td>
+					<td>P1</td>
+					<td>YAML + Pydantic + DI 容器</td>
+			</tr>
+			<tr>
+					<td>8</td>
+					<td><code>data</code></td>
+					<td>P1</td>
+					<td>数据获取 + Parquet 存储 + DataView 时间截断</td>
+			</tr>
+			<tr>
+					<td>9</td>
+					<td><code>strategy</code></td>
+					<td>P1</td>
+					<td>EventStrategy / VectorStrategy 基类</td>
+			</tr>
+			<tr>
+					<td>10</td>
+					<td><code>backtest</code></td>
+					<td>P1</td>
+					<td>事件驱动 / 向量化回测引擎</td>
+			</tr>
+			<tr>
+					<td>11</td>
+					<td><code>replay</code></td>
+					<td>P1</td>
+					<td>人工复盘引擎（ReplayClock + WebSocket + SQLite 状态）</td>
+			</tr>
+			<tr>
+					<td>12</td>
+					<td><code>live</code></td>
+					<td>P1</td>
+					<td>实盘引擎 + Broker 适配 + PaperBroker</td>
+			</tr>
+			<tr>
+					<td>13</td>
+					<td><code>report</code></td>
+					<td>P1</td>
+					<td>指标计算 + Plotly 可视化</td>
+			</tr>
+			<tr>
+					<td>14</td>
+					<td><code>web</code></td>
+					<td>P1</td>
+					<td>FastAPI + WebSocket + Lightweight Charts 前端</td>
+			</tr>
+			<tr>
+					<td>15</td>
+					<td><code>persistence</code></td>
+					<td>P2</td>
+					<td>IStateStore（SQLite）+ 崩溃恢复</td>
+			</tr>
+			<tr>
+					<td>16</td>
+					<td><code>scheduler</code></td>
+					<td>P2</td>
+					<td>盘前/盘后定时任务</td>
+			</tr>
+			<tr>
+					<td>17</td>
+					<td><code>monitor</code></td>
+					<td>P2</td>
+					<td>健康检查 + 延迟监控 + 告警</td>
+			</tr>
+			<tr>
+					<td>18</td>
+					<td><code>coordinator</code></td>
+					<td>P3</td>
+					<td>多策略资金分配</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="七di-配置与模式切换">七、DI 配置与模式切换</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># config.yaml</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">mode</span>: <span style="color:#ae81ff">backtest </span> <span style="color:#75715e"># backtest / replay / live</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">backtest</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">clock</span>: <span style="color:#ae81ff">SimulatedClock</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">event_bus</span>: <span style="color:#ae81ff">SyncEventBus</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">broker</span>: <span style="color:#ae81ff">BacktestBroker</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">match_engine</span>: <span style="color:#ae81ff">SimpleMatch</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">slippage</span>: <span style="color:#ae81ff">NoSlippage</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">replay</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">clock</span>: <span style="color:#ae81ff">ReplayClock</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">event_bus</span>: <span style="color:#ae81ff">SyncEventBus</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">broker</span>: <span style="color:#ae81ff">ReplayBroker       </span> <span style="color:#75715e"># 复用 BacktestBroker 逻辑</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">state_store</span>: <span style="color:#ae81ff">SQLiteStateStore</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">live</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">clock</span>: <span style="color:#ae81ff">RealtimeClock</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">event_bus</span>: <span style="color:#ae81ff">AsyncEventBus</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">broker</span>: <span style="color:#ae81ff">PaperBroker         </span> <span style="color:#75715e"># 或 XTBroker / CTPBroker</span>
+</span></span></code></pre></div><p>引擎启动时根据 <code>mode</code> 自动切换依赖，策略代码完全不感知。</p>
+<hr>
+<h2 id="八目录结构">八、目录结构</h2>
+<pre tabindex="0"><code>quant_platform/
+│
+├── types/                     # P1 通用数据类型（全部 frozen dataclass）
+├── time/                      # P1 时钟 + 日历
+│   ├── clocks/                #   SimulatedClock / ReplayClock / RealtimeClock
+│   └── calendars/             #   A股 / 期货 / 美股 / Crypto
+│
+├── accounting/                # P1 资金会计
+├── oms/                       # P1 订单管理
+├── risk/                      # P1 风控
+├── events/                    # P1 事件总线
+├── config/                    # P1 配置 + DI
+├── data/                      # P1 数据
+│   ├── feeds/                 #   AKShare / CSV / Binance
+│   ├── storage/               #   ParquetStore + LRU Cache
+│   └── pipeline/              #   清洗 / 复权 / 对齐 / 重采样
+│
+├── strategy/                  # P1 策略
+│   ├── core/                  #   EventStrategy / VectorStrategy
+│   ├── indicators/            #   MA / RSI / MACD / ATR
+│   └── sizing/                #   Fixed / Kelly / ATR-based
+│
+├── backtest/                  # P1 回测
+│   ├── event_driven/
+│   ├── vectorized/
+│   ├── matching/
+│   └── optimizer/
+│
+├── replay/                    # P1 人工复盘
+│   ├── engine.py
+│   └── websocket_handler.py
+│
+├── live/                      # P1 实盘
+│   ├── brokers/               #   PaperBroker / XTBroker / CTPBroker
+│   ├── asset_handlers/        #   股票 / 期货 / Crypto
+│   └── connection/            #   重连 / 心跳（P2）
+│
+├── web/                       # P1 Web 层
+│   ├── api/                   #   FastAPI 路由
+│   ├── ws/                    #   WebSocket 处理
+│   └── frontend/              #   HTML + Lightweight Charts + 控制面板
+│
+├── report/                    # P1 报告
+├── persistence/               # P2 状态持久化（SQLite）
+├── scheduler/                 # P2 调度
+├── monitor/                   # P2 监控
+├── coordinator/               # P3 多策略
+│
+├── tests/
+├── config.yaml
+└── README.md
+</code></pre><hr>
+<h2 id="九实施路线图">九、实施路线图</h2>
+<h3 id="phase-1核心骨架6-周">Phase 1：核心骨架（6 周）</h3>
+<pre tabindex="0"><code>Week 1-2：地基
+  types / time(SimulatedClock + A股日历) / events(SyncEventBus) / config
+
+Week 2-3：数据 + 策略 + 会计
+  data(AKShareFeed + ParquetStore) / strategy(EventStrategy)
+  accounting(Account + PositionBook) / oms(状态机)
+
+Week 3-4：回测
+  backtest(EventDrivenEngine + SimpleMatch) / risk(基础规则) / report(基础指标)
+
+Week 4-5：复盘 + 前端
+  replay(ReplayClock + ReplayEngine) / web(FastAPI + WebSocket)
+  前端(Lightweight Charts K 线 + 复盘控制面板 + 交易标记)
+
+Week 5-6：实盘基础
+  live(LiveEngine + PaperBroker) / time(RealtimeClock) / events(AsyncEventBus)
+
+里程碑：A股日线均线策略的回测 + 人工复盘 + 模拟盘全部跑通
+</code></pre><h3 id="phase-2稳定可靠4-周">Phase 2：稳定可靠（4 周）</h3>
+<pre tabindex="0"><code>persistence(SQLite 快照 + 崩溃恢复) / live(真实 Broker + 断线重连)
+scheduler(盘前/盘后任务) / monitor(基础监控 + 告警)
+oms(幂等性 + 对账) / accounting(期货逐日盯市)
+
+里程碑：真实市场稳定运行一周不崩溃
+</code></pre><h3 id="phase-3规模智能持续迭代">Phase 3：规模智能（持续迭代）</h3>
+<pre tabindex="0"><code>strategy/ai(ML/LLM 适配) / coordinator(多策略资金分配)
+monitor(Web Dashboard) / 性能优化(C++/Rust 加速) / 分布式(Ray)
+</code></pre><hr>
+<h2 id="十扩展点一览">十、扩展点一览</h2>
+<table>
+	<thead>
+			<tr>
+					<th>需求</th>
+					<th>操作</th>
+					<th>影响范围</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>接入新数据源</td>
+					<td>新增 <code>data/feeds/xxx_feed.py</code></td>
+					<td>只改 data</td>
+			</tr>
+			<tr>
+					<td>接入新经纪商</td>
+					<td>新增 <code>live/brokers/xxx_broker.py</code></td>
+					<td>只改 live</td>
+			</tr>
+			<tr>
+					<td>新资产类别</td>
+					<td>新增 <code>live/asset_handlers/xxx.py</code></td>
+					<td>只改 live</td>
+			</tr>
+			<tr>
+					<td>新撮合模型</td>
+					<td>新增 <code>backtest/matching/xxx.py</code></td>
+					<td>只改 backtest</td>
+			</tr>
+			<tr>
+					<td>新风控规则</td>
+					<td>新增 <code>risk/rules/xxx.py</code></td>
+					<td>只改 risk</td>
+			</tr>
+			<tr>
+					<td>新报告格式</td>
+					<td>新增 <code>report/exporters/xxx.py</code></td>
+					<td>只改 report</td>
+			</tr>
+			<tr>
+					<td>存储升级 PostgreSQL</td>
+					<td>新增 <code>persistence/pg_store.py</code> 实现 IStateStore</td>
+					<td>只改 persistence</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>所有扩展都不需要修改 core 接口。</strong></p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>
