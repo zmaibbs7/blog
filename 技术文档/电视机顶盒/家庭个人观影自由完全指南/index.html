@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>家庭个人观影自由完全指南 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (7)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档</a> ·
+        
+      
+      2026-12-05
+      
+    </div>
+    <h1>家庭个人观影自由完全指南</h1>
+    <div class="content"><h1 id="家庭个人观影自由完全指南原理解析与主流搭建方案">家庭个人观影自由完全指南：原理解析与主流搭建方案</h1>
+<p>告别国产电视与盒子的开机广告、杂乱推荐流以及“套娃会员”，实现真正的家庭观影自由，核心思路只有两条：<strong>要么用开源框架实时抓片，要么搭建属于自己的私有影院。</strong></p>
+<p>下面从底层原理讲起，拆解目前最主流的五套家庭观影方案，并给出最终的推荐选型。</p>
+<hr>
+<h2 id="一-扫盲篇tvbox-的基本原理以及它与-emby-的区别">一、 扫盲篇：TVBox 的基本原理，以及它与 Emby 的区别</h2>
+<h3 id="1-tvbox-的大致原理运行在电视本地的规则化爬虫--播放器">1. TVBox 的大致原理：运行在电视本地的“规则化爬虫 + 播放器”</h3>
+<p>很多人以为 TVBox 是一个视频网站或服务器，其实<strong>它本身是一个完全空壳的本地软件，没有任何官方片源服务器</strong>。它的工作流程分四步，全部在你的电视盒子本地实时完成：</p>
+<ol>
+<li><strong>读取“节目单”（JSON 接口）</strong>：你填入的配置链接（如 <code>jsm.json</code>）是一份清单，里面写着影视站点目录（<code>sites</code>）、爬虫插件地址（<code>spider</code>）、解析规则（<code>parses</code>）和电视直播流地址（<code>lives</code>）。</li>
+<li><strong>本地执行爬虫抓数据</strong>：当你搜索一部电影时，电视盒子在本地加载接口里的 <code>.jar</code> / <code>.js</code> / <code>.py</code> 插件，实时向第三方影视站、资源采集站或网盘搜索站发起请求，把片名、封面和选集抓回来，拼成整齐的电视界面。</li>
+<li><strong>提取真实播放地址</strong>：点播时，插件把加密网页还原成真实的视频切片流（如 <code>.m3u8</code>），或者调用你授权的网盘 Token 换取一条网盘视频直链（顺带屏蔽部分切片广告）。</li>
+<li><strong>播放器解码播放</strong>：最后把直链交给内置的 ExoPlayer 或 IJKPlayer 硬解播放。</li>
+</ol>
+<h3 id="2-tvbox-与-emby-的本质区别">2. TVBox 与 Emby 的本质区别</h3>
+<p>一句话总结：<strong>TVBox 是“无后端的实时搜索爬虫”，Emby 是“有后端的私有 Netflix”。</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>对比维度</th>
+					<th>TVBox</th>
+					<th>Emby（同类：Jellyfin / Plex）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>底层架构</strong></td>
+					<td><strong>纯客户端（无服务端）</strong>，盒子本地独立完成抓取与播放</td>
+					<td><strong>C/S 架构（服务端 + 客户端）</strong>，必须有一台常开的服务端（NAS/电脑/云服务器）</td>
+			</tr>
+			<tr>
+					<td><strong>片源来源</strong></td>
+					<td>实时爬取全网免费影视站、采集站或网盘分享链接</td>
+					<td>服务端自己存储好的本地硬盘文件，或挂载好的云端网盘片库</td>
+			</tr>
+			<tr>
+					<td><strong>海报墙体验</strong></td>
+					<td>临时抓取站点封面，换一个站点排版和片名就变，容易重复错乱</td>
+					<td>服务端提前通过 TMDB 精准刮削海报、简介、演员表、外挂字幕，观感媲美正版流媒体</td>
+			</tr>
+			<tr>
+					<td><strong>画质与稳定</strong></td>
+					<td>免费站多为压缩 1080P（偶尔带水印），接口随时可能失效</td>
+					<td><strong>极高且稳</strong>，直出 4K 蓝光原盘、杜比视界/全景声，几乎不失效</td>
+			</tr>
+			<tr>
+					<td><strong>多端同步</strong></td>
+					<td>进度仅保存在当前电视盒子本地</td>
+					<td><strong>全端无缝同步</strong>，手机看到一半，打开电视直接接着看</td>
+			</tr>
+			<tr>
+					<td><strong>门槛与成本</strong></td>
+					<td>免费、零硬件成本，但需经常找源换源</td>
+					<td>需要投入硬件/网盘/服务器成本，前期有一定搭建门槛</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="二-主流家庭观影方案全解析">二、 主流家庭观影方案全解析</h2>
+<h3 id="方案一纯-tvbox-方案零成本尝鲜派">方案一：纯 TVBox 方案（零成本尝鲜派）</h3>
+<ul>
+<li>
+<p><strong>典型组合</strong>：电视盒子（如当贝 H5 Pro）+ 第三方纯净桌面（Aerial TV）+ TVBoxOSC / 影视仓 + 开源配置源（如 <code>qist/tvbox</code>、<code>25175/tvyuan</code>）+ 测活页。</p>
+</li>
+<li>
+<p><strong>优点</strong>：</p>
+</li>
+<li>
+<p><strong>零硬件投入、近乎免费</strong>：只要有一台安卓电视或盒子就能跑，不需要买硬盘、NAS 或网盘会员。</p>
+</li>
+<li>
+<p><strong>点播 + 直播一站搞定</strong>：既能搜全网热播剧、综艺，也能顺带导入 IPTV 源看央视/卫视直播。</p>
+</li>
+<li>
+<p><strong>追新极快</strong>：热门新剧刚上线，各大免费采集站很快就会收录。</p>
+</li>
+<li>
+<p><strong>缺点</strong>：</p>
+</li>
+<li>
+<p><strong>极不稳定、维护心累</strong>：接口域名、爬虫插件隔三差五就会失效，必须不断找新源、换壳子；像安卓 14 等新系统还容易拦截老版 <code>.jar</code> 插件导致全空。</p>
+</li>
+<li>
+<p><strong>画质参差不齐</strong>：多数免费源码率较低，偶尔夹杂插播文字广告或音画不同步。</p>
+</li>
+<li>
+<p><strong>不适合家中老人</strong>：一旦默认源挂了，家人不知道怎么切站点、换接口，体验容易崩盘。</p>
+</li>
+</ul>
+<hr>
+<h3 id="方案二115-网盘--emby-方案云端海量片库派">方案二：115 网盘 + Emby 方案（云端海量片库派）</h3>
+<ul>
+<li>
+<p><strong>典型组合</strong>：115 网盘（大容量片库）+ 24 小时开机的小主机/软路由/云服务器（运行 Docker：<code>CloudDrive2</code> 或 <code>Alist</code> + <code>STRM</code> 生成工具 + <code>Emby</code> + <code>302 直链反代</code>）+ 电视端 Emby 客户端。</p>
+</li>
+<li>
+<p><strong>核心玩法</strong>：把海量 4K 原盘通过“秒传/分享链接”存进 115 网盘，用工具在服务端生成极小的 <code>.strm</code> 索引文件喂给 Emby 刮削；播放时通过 <strong>302 重定向</strong>，让电视盒子直接从 115 服务器拉流，不走服务端带宽。</p>
+</li>
+<li>
+<p><strong>优点</strong>：</p>
+</li>
+<li>
+<p><strong>空间近乎无限、硬件成本低</strong>：不用花大价钱买十几块大容量机械硬盘，轻松拥有几十 TB 的 4K 蓝光原盘片库。</p>
+</li>
+<li>
+<p><strong>找片入库极快</strong>：各大网盘资源群/频道一键转存，几秒钟一部 50GB 的电影就进库了，省去漫长的 BT/PT 下载等待。</p>
+</li>
+<li>
+<p><strong>公网异地也能看</strong>：家里宽带上传慢也没关系，302 直链直接跑满 115 的下载速度，出差用手机也能流畅看 4K。</p>
+</li>
+<li>
+<p><strong>缺点</strong>：</p>
+</li>
+<li>
+<p><strong>持续订阅成本</strong>：需要购买 115 会员（常年活动价约百元出头/年）。</p>
+</li>
+<li>
+<p><strong>存在风控与折腾门槛</strong>：如果配置不当（比如没用 STRM 而是直接让 Emby 暴力扫网盘），极易触发 115 限速甚至风控封号；部署 Docker、STRM、302 反代需要一定的动手和排错能力。</p>
+</li>
+<li>
+<p><strong>仍需一台常开服务端</strong>：单靠电视盒子无法运行后端服务。</p>
+</li>
+</ul>
+<hr>
+<h3 id="方案三个人-nas如极空间-emby--极影视本地安全掌控派">方案三：个人 NAS（如极空间）+ Emby / 极影视（本地安全掌控派）</h3>
+<ul>
+<li>
+<p><strong>典型组合</strong>：家用成品 NAS（如极空间 Z4Pro、绿联、群晖等）+ 大容量机械硬盘 + 内置影视系统（如<strong>极影视</strong>）或 Docker 部署 <strong>Emby</strong> + 自动追剧工具（如 MoviePilot / PT 下载）。</p>
+</li>
+<li>
+<p><strong>优点</strong>：</p>
+</li>
+<li>
+<p><strong>数据 100% 属于自己</strong>：片子存在自家硬盘里，永远不怕网盘和谐、限速、倒闭或接口失效。</p>
+</li>
+<li>
+<p><strong>局域网极致画质与秒开</strong>：千兆内网直连播放 80GB+ 蓝光原盘、杜比视界/全景声毫无压力，快进拖动瞬间响应。</p>
+</li>
+<li>
+<p><strong>家庭刚需一机多用</strong>：极空间这类国产轻 NAS 自带非常好用的“极影视”<strong>（自带精准海报墙、字幕下载和 TV 客户端，甚至</strong>完全不用折腾 Emby），同时还能解决全家人的手机照片自动备份和文档同步。</p>
+</li>
+<li>
+<p><strong>缺点</strong>：</p>
+</li>
+<li>
+<p><strong>前期硬件投入最高</strong>：NAS 主机 + 两块以上大容量硬盘，起步预算通常在 2000~4000 元以上。</p>
+</li>
+<li>
+<p><strong>下载耗时且吃宽带/空间</strong>：热门大片需要自己找磁力/PT 下载，一部高码率 4K 剧集动辄上百 GB，硬盘很快见底；出门在外看家里 NAS 视频还受限于家庭宽带的上行速度。</p>
+</li>
+</ul>
+<hr>
+<h3 id="补充方案四网盘--电视直连海报墙-app零服务器极简派">【补充方案四】：网盘 + 电视直连海报墙 App（零服务器极简派）</h3>
+<p>如果你<strong>不想买 NAS、不想学 Docker、不想维护 Emby 后端</strong>，这是近两年最火的“轻量级私有影院”方案。</p>
+<ul>
+<li>
+<p><strong>典型组合</strong>：115 / 夸克 / 阿里云盘 + 电视端直连网盘的现代播放器（安卓 TV 推荐 <strong>AfuseKt</strong>、<strong>VidHub</strong>、<strong>Nova Video Player</strong>；Apple TV 推荐 <strong>Infuse</strong>、<strong>VidHub</strong>）。</p>
+</li>
+<li>
+<p><strong>玩法</strong>：平时在手机上逛资源站，看到想看的剧一键转存到自己的网盘；晚上打开电视盒子里的 VidHub / AfuseKt，软件自动登录网盘并刮削出精美的海报墙，直接 4K 原画播放。</p>
+</li>
+<li>
+<p><strong>优点</strong>：</p>
+</li>
+<li>
+<p><strong>完全不需要服务器/NAS</strong>：省去了 90% 的运维和 Docker 折腾成本，打开电视盒子就能用。</p>
+</li>
+<li>
+<p><strong>兼具高画质与高稳定性</strong>：直连网盘播放 4K 原画，绝不会像 TVBox 那样频繁挂源。</p>
+</li>
+<li>
+<p><strong>缺点</strong>：</p>
+</li>
+<li>
+<p><strong>App 通常需少量付费</strong>：如 VidHub、AfuseKt 完整版需要几十元买断或小额订阅（相比正版视频平台会员仍便宜太多）。</p>
+</li>
+<li>
+<p><strong>无中心服务端</strong>：无法像 Emby 那样给多个家庭成员精细分配账号权限或服务端实时转码。</p>
+</li>
+</ul>
+<hr>
+<h3 id="补充方案五第三方-emby-公益服--付费服纯躺平派">【补充方案五】：第三方 Emby 公益服 / 付费服（纯躺平派）</h3>
+<ul>
+<li><strong>典型组合</strong>：电视盒子安装 Emby / Yamby / Hills 客户端 + 别人维护好的 Emby 媒体服账号。</li>
+<li><strong>优点</strong>：零硬件、零找片、零运维，付少量月费（或抢公益服名额）直接获得几十万部 4K 影片的 Netflix 级体验。</li>
+<li><strong>缺点</strong>：依赖第三方服主，存在“跑路”、晚高峰拥堵或被封线路的风险，且优质服务器往往有邀请门槛。</li>
+</ul>
+<hr>
+<h2 id="三-五大方案横向速览">三、 五大方案横向速览</h2>
+<table>
+	<thead>
+			<tr>
+					<th>方案</th>
+					<th>前期投入</th>
+					<th>折腾难度</th>
+					<th>画质与稳定度</th>
+					<th>家人友好度</th>
+					<th>适合人群</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>1. 纯 TVBox</strong></td>
+					<td>极低（仅盒子）</td>
+					<td>中（常需换源）</td>
+					<td>★★☆☆☆</td>
+					<td>★★☆☆☆</td>
+					<td>预算极低、看电视直播、偶尔追新剧</td>
+			</tr>
+			<tr>
+					<td><strong>2. 115 网盘 + Emby</strong></td>
+					<td>低~中（会员+小主机）</td>
+					<td>高（Docker/302）</td>
+					<td>★★★★☆</td>
+					<td>★★★★☆</td>
+					<td>爱折腾的极客、追求海量 4K 云端片库</td>
+			</tr>
+			<tr>
+					<td><strong>3. 极空间 NAS + Emby/极影视</strong></td>
+					<td>高（主机+硬盘）</td>
+					<td>低~中（极影视极简）</td>
+					<td>★★★★★</td>
+					<td>★★★★★</td>
+					<td>有家庭相册备份需求、追求绝对稳定与隐私</td>
+			</tr>
+			<tr>
+					<td><strong>4. 网盘 + 直连海报墙 App</strong></td>
+					<td>低（会员+App）</td>
+					<td><strong>极低</strong></td>
+					<td>★★★★☆</td>
+					<td>★★★★☆</td>
+					<td><strong>不想买 NAS、不想折腾后端的多数普通人</strong></td>
+			</tr>
+			<tr>
+					<td><strong>5. 第三方 Emby 服</strong></td>
+					<td>低（按月付费）</td>
+					<td>极低</td>
+					<td>★★★★☆</td>
+					<td>★★★★★</td>
+					<td>完全不想自己找资源、愿意花小钱买省心</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="四-最推荐的家庭观影终极方案">四、 最推荐的家庭观影终极方案</h2>
+<p>没有任何单一工具能完美覆盖所有场景。综合稳定性、画质、运维成本以及老人小孩的使用习惯，我最推荐采用 <strong>“双轨互补”</strong> 策略——根据你<strong>是否愿意买一台 NAS</strong>，直接对号入座以下两种最稳妥的落地方案：</p>
+<h3 id="-首选推荐有预算一步到位长期用极空间-nas极影视-挂载-115夸克网盘--tvbox-辅佐直播">👑 首选推荐（有预算、一步到位长期用）：<strong>极空间 NAS（极影视）+ 挂载 115/夸克网盘 + TVBox 辅佐直播</strong></h3>
+<p>这是目前家庭落地体验最好、<strong>最不容易吃灰、家人满意度最高</strong>的架构（其实是<strong>方案三与方案二的融合进化版</strong>）：</p>
+<ol>
+<li><strong>为什么优先用极空间自带的“极影视”，而不是硬上 Emby？</strong>
+极空间这类国产轻 NAS 已经原生支持<strong>直接挂载 115 网盘、阿里云盘、夸克网盘</strong>，且自带刮削精准、遥控器交互极佳的 <strong>极影视 TV 端</strong>。你完全不用折腾复杂的 Docker、STRM 和 302 反代，<strong>既能把经典大片和全家照片安全存在本地硬盘，又能把海量新片直接挂载在网盘里秒看</strong>，软硬件生态一步到位。</li>
+<li><strong>TVBox / Televizo 做补充</strong>：在当贝盒子上保留一个纯净的直播软件或 TVBox，专门用来解决家人看央视/卫视直播、或者临时搜一部冷门综艺的需求。</li>
+</ol>
+<hr>
+<h3 id="-性价比平替现阶段不打算买-nas只用现有当贝-h5-pro网盘115夸克-直连海报墙-appvidhub--afusekt为主--tvbox-为辅">💡 性价比平替（现阶段不打算买 NAS，只用现有当贝 H5 Pro）：<strong>网盘（115/夸克）+ 直连海报墙 App（VidHub / AfuseKt）为主 + TVBox 为辅</strong></h3>
+<p>如果你现在手里只有一台当贝 H5 Pro 电视盒子，短期内不打算花几千块买 NAS，<strong>千万不要为了用 Emby 而硬买云服务器折腾 302 反代</strong>。</p>
+<ul>
+<li><strong>看电影/追高画质剧</strong>：手机搜资源一键存进 115 或夸克网盘 → 电视打开 <strong>VidHub</strong> 或 <strong>AfuseKt</strong>，享受和 Emby 几乎一致的 4K 海报墙体验，<strong>零服务器运维</strong>。</li>
+<li><strong>看直播/热播短剧/临时搜片</strong>：配合盒子上已经配好的 <strong>TVBoxOSC</strong> 和 <strong>红果 TV</strong> 兜底。</li>
+</ul>
+<p><strong>总结一句话</strong>：用 <strong>TVBox</strong> 解决“广度和免费直播”，用 <strong>NAS（或网盘直连海报墙）</strong> 解决“画质、稳定和家人体验”，这就是当下最优雅、最省心的家庭观影自由形态。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

@@ -10,83 +10,83 @@
 		
 		
 		
-			<lastBuildDate>Sun, 29 Nov 2026 02:28:55 +0000</lastBuildDate>
+			<lastBuildDate>Sat, 05 Dec 2026 13:13:05 +0000</lastBuildDate>
 		
 			<atom:link href="https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/</guid>
 				<description>&lt;h1 id=&#34;量化交易平台--架构设计&#34;&gt;量化交易平台 — 架构设计&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Phase 1 唯一目标&lt;/strong&gt;：单机、单策略、单 Broker，稳定回测 + 人工复盘 + 模拟实盘&#xA;每个模块标注 P1 / P2 / P3，严格按阶段实施，不做过度工程化&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;hr&gt;&#xA;&lt;p&gt;jev 快速判断 agent&#xA;&lt;a href=&#34;https://zhuanlan.zhihu.com/p/2085247517973914807&#34;&gt;https://zhuanlan.zhihu.com/p/2085247517973914807&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC01%E5%91%A8-2026.08.08/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC01%E5%91%A8-2026.08.08/</guid>
 				<description>&lt;h1 id=&#34;a-市场概况&#34;&gt;A. 市场概况&lt;/h1&gt;&#xA;&lt;h2 id=&#34;1-本周大事件&#34;&gt;1. 本周大事件&lt;/h2&gt;&#xA;&lt;h2 id=&#34;8月3日8月8日全球重要经济事件&#34;&gt;8月3日—8月8日全球重要经济事件&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;日期&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;事件 / 数据&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;市场预期&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;实际结果&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;主要影响&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月3日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;==&lt;strong&gt;美日联合干预汇市、买入日元&lt;/strong&gt;==&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;无明确预期&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;2011年以来首次联合干预；日元一度升逾 &lt;strong&gt;1%&lt;/strong&gt; 至155.20&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;暂时逆转日元贬值、压低美元；市场开始担忧美国国债可能被用于干预，日元与美债波动上升。&lt;a href=&#34;https://www.reuters.com/world/asia-pacific/japan-vow-coordination-with-us-weak-yen-historic-battle-2026-08-02/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月3日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;美国ISM制造业PMI&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;54.0&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;55.6&lt;/strong&gt;，前值53.3&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;创2022年5月以来最高；制造业就业33个月来首次扩张。强化“经济强、通胀黏性高”的判断，一度增加美联储加息压力。&lt;a href=&#34;https://www.reuters.com/business/us-manufacturing-activity-jumps-more-than-four-year-high-july-2026-08-03/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月3日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;中国RatingDog制造业PMI&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;51.5&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;50.9&lt;/strong&gt;，前值51.7&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;降至四个月最低，显示内需和生产动能放缓；加强市场对中国追加财政支持的预期，对中国周期股及大宗商品偏负面。&lt;a href=&#34;https://www.reuters.com/world/asia-pacific/china-factory-growth-slows-4-month-low-july-survey-shows-2026-08-03/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月7日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;==&lt;strong&gt;美国7月非农就业&lt;/strong&gt;==&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;+8.0万&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;-2.3万&lt;/strong&gt;；5—6月合计下修10.3万&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;本周最大意外。9月加息概率由约67%降至44%以下；美债收益率、美元下跌，黄金上涨；标普500涨0.62%、纳指涨1.30%，标普创历史新高。&lt;a href=&#34;https://www.reuters.com/business/sp-500-dow-futures-muted-ahead-jobs-data-chips-software-stocks-rise-2026-08-07/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月7日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;==&lt;strong&gt;美国失业率&lt;/strong&gt;==&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;4.2%&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;4.1%&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;表面好于预期，但主要因为劳动参与率下降至61.4%，并非就业增强；未改变劳动力市场明显降温的结论。&lt;a href=&#34;https://www.reuters.com/business/us-rate-futures-cut-chances-september-rate-hike-after-jobs-data-2026-08-07/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月7日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;加拿大7月就业&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;+1.5万—1.65万&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;+7.51万&lt;/strong&gt;；失业率降至6.4%&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;大幅超预期，加元升约0.6%至八周高位；加拿大与美国就业走势明显分化，但尚未改变加拿大央行维持利率不变的预期。&lt;a href=&#34;https://www.reuters.com/world/americas/canada-posts-monster-jobs-gain-july-unemployment-rate-hits-two-year-low-2026-08-07/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;核心结论：&lt;strong&gt;美国数据呈现明显分裂——制造业比预期强，但就业突然转弱。市场最终选择交易“美联储加息概率下降”，因此形成了&lt;/strong&gt;美元和美债收益率下跌、黄金与成长股上涨的组合。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC02%E5%91%A8-2026.08.15/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC02%E5%91%A8-2026.08.15/</guid>
 				<description>&lt;h3 id=&#34;核心结论&#34;&gt;核心结论&lt;/h3&gt;&#xA;&lt;p&gt;本周市场交易的是“短期数据降温、远期通胀风险未消失”。&lt;/p&gt;&#xA;&lt;p&gt;美国 CPI、PPI 均偏温和，零售销售和消费者信心则明显走弱，市场将 9 月加息概率从约五成下调至约三成；美股仍创高、利率回落。但霍尔木兹海峡运输受阻推升油价，且美国 PPI 同比仍达 4.7%、能源 CPI 同比达 14.7%，意味着这不是“通胀问题已解决”，而更像“增长下行与能源通胀并存”的阶段。 &lt;a href=&#34;https://www.reuters.com/business/cooler-inflation-data-may-force-warshs-divided-fed-hold-line-rates-2026-08-14/&#34;&gt;Reuters&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC03%E5%91%A8-2026.08.23/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC03%E5%91%A8-2026.08.23/</guid>
 				<description>&lt;h3 id=&#34;核心结论&#34;&gt;核心结论&lt;/h3&gt;&#xA;&lt;p&gt;本周市场主线从“数据降温、9 月暂缓加息”切换为：&lt;strong&gt;长端美债与财政信用风险上升，同时油价因伊朗局势再度走高。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;美国经济数据并未全面转弱——8 月服务业 PMI 大超预期、初请失业金人数低于预期；但长债收益率一度升至 2007 年以来高位，财政部加码回购长债也只带来短暂缓解。市场因此出现了一个典型组合：&lt;strong&gt;美股回调、美元走弱、黄金和比特币大涨、原油大涨&lt;/strong&gt;。这更像是“债务/货币购买力担忧交易”，而不是传统的宽松交易。 &lt;a href=&#34;https://www.reuters.com/business/us-treasury-buyback-briefly-eases-bond-rout-debt-worries-persist-2026-08-20/&#34;&gt;Reuters&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/github-%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/github-%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/</guid>
 				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/je-suis-tm/quant-trading#2-pair-trading&#34;&gt;https://github.com/je-suis-tm/quant-trading#2-pair-trading&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://traderkai.com/quips&#34;&gt;https://traderkai.com/quips&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/lean/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/lean/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/nautilustrader/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/nautilustrader/</guid>
 				<description>&lt;p&gt;下面这份分析以 &lt;strong&gt;2026-08-26 的 &lt;code&gt;develop&lt;/code&gt; / nightly 架构&lt;/strong&gt;为基准。先强调一个对源码学习非常重要的事实：当前仓库处在 &lt;strong&gt;v1 legacy 与 v2 Rust-native 并存&lt;/strong&gt;阶段。&lt;code&gt;crates/&lt;/code&gt; 是新的 v2 Rust 实现，&lt;code&gt;python/nautilus_trader/ + crates/pyo3&lt;/code&gt; 是 v2 Python/PyO3 表面；仓库里仍保留旧的 &lt;code&gt;nautilus_trader/*.pyx&lt;/code&gt; Cython/Python v1 实现。官方目前也明确把它们区分为 &lt;strong&gt;v1 legacy、v2 Rust、v2 PyO3&lt;/strong&gt; 三条路径。你如果是为了理解未来架构，建议&lt;strong&gt;主读 &lt;code&gt;crates/&lt;/code&gt;，Python 只用来观察 API 映射；暂时不要拿 &lt;code&gt;.pyx&lt;/code&gt; 当核心实现读&lt;/strong&gt;。(&lt;a href=&#34;https://nautilustrader.io/docs/nightly/concepts/architecture/&#34; title=&#34;Architecture | NautilusTrader&#34;&gt;NautilusTrader&lt;/a&gt;)&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/qlib/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/qlib/</guid>
 				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/microsoft/qlib&#34;&gt;https://github.com/microsoft/qlib&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/shizhengLi/qlib-learning/blob/main/tech-blog/01-qlib-architecture-overview.md&#34;&gt;https://github.com/shizhengLi/qlib-learning/blob/main/tech-blog/01-qlib-architecture-overview.md&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;下面重新给出一版完整的 Qlib 框架分析。为了便于你后面直接对着源码学习，我会尽量把“&lt;strong&gt;概念 → 模块职责 → 调用关系 → 为什么这么设计 → 优缺点&lt;/strong&gt;”串起来讲。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/vn.py/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/vn.py/</guid>
 				<description>&lt;p&gt;把 &lt;strong&gt;vn.py 4.x 的核心框架完整串起来&lt;/strong&gt;：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;概念 → 模块职责 → 调用关系 → 为什么这样设计 → 优缺点 → 源码应该怎么看&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;我基于当前 &lt;code&gt;vnpy/vnpy&lt;/code&gt; master 源码分析。当前核心版本标记为 &lt;strong&gt;4.4.0&lt;/strong&gt;，仓库要求 Python ≥ 3.10，并已经把 &lt;code&gt;alpha&lt;/code&gt; 纳入核心仓库。(&lt;a href=&#34;https://github.com/vnpy/vnpy/blob/master/vnpy/__init__.py&#34; title=&#34;vnpy/vnpy/__init__.py at master · vnpy/vnpy · GitHub&#34;&gt;GitHub&lt;/a&gt;)&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/wondertrader/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/wondertrader/</guid>
 				<description>&lt;p&gt;下面这份分析我按 &lt;strong&gt;2026-08-26 当前 GitHub &lt;code&gt;master&lt;/code&gt; 的源码结构&lt;/strong&gt;来讲。重点不是把目录翻译一遍，而是建立一套以后读源码时能反复使用的“心智模型”。&lt;/p&gt;&#xA;&lt;p&gt;WonderTrader 官方把自己定义为一个以 C++ 为核心、覆盖数据落地、回测、实盘、运营调度的量化交易框架；当前 README 把交易引擎分为 CTA、SEL、HFT、UFT 四类，并明确强调“策略设置目标仓位、后台执行”“目标仓位合并执行”“策略理论部位独立存储”。这几句话实际上已经把整个架构最核心的思想说出来了。(&lt;a href=&#34;https://github.com/wondertrader/wondertrader&#34; title=&#34;GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub&#34;&gt;GitHub&lt;/a&gt;)&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/%E9%87%8F%E5%8C%96%E6%8A%95%E8%B5%84-%E7%83%AD%E5%BA%A6%E9%A1%B9%E7%9B%AE/</link>
-				<pubDate>Sun, 29 Nov 2026 02:28:55 +0000</pubDate>
+				<pubDate>Sat, 05 Dec 2026 13:13:05 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/%E9%87%8F%E5%8C%96%E6%8A%95%E8%B5%84-%E7%83%AD%E5%BA%A6%E9%A1%B9%E7%9B%AE/</guid>
 				<description>&lt;p&gt;&lt;a href=&#34;https://university.tenten.co/t/top-30-trading-agent/2253&#34;&gt;https://university.tenten.co/t/top-30-trading-agent/2253&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h1 id=&#34;github-上有影响力的量化投资项目整理&#34;&gt;GitHub 上有影响力的量化投资项目整理&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;数据核验日期：&lt;strong&gt;2026-08-17&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;这份整理不把 Star 直接等同于“量化系统成熟度”。下面几类项目需要分开看：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;交易/回测引擎&lt;/strong&gt;：LEAN、NautilusTrader、Backtrader、Zipline、vectorbt。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;数据与交易接口&lt;/strong&gt;：OpenBB、yfinance、CCXT、TA-Lib。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;AI 量化研究&lt;/strong&gt;：Qlib、FinRL、RD-Agent。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;LLM 投研 Agent&lt;/strong&gt;：TradingAgents、FinGPT。热度很高，但通常不能替代严谨的回测、风控和实盘执行系统。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;资料型仓库&lt;/strong&gt;：awesome-quant、machine-learning-for-trading。影响力大，但不是可直接运行的交易平台。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;全球及通用量化项目&#34;&gt;全球及通用量化项目&lt;/h2&gt;&#xA;&lt;p&gt;以下大致按 &lt;strong&gt;2026-08-17 的 Star 数&lt;/strong&gt; 排序。考虑到 Star 每天变化，正文统一保留到约 0.1K。&lt;/p&gt;</description>
 			</item>

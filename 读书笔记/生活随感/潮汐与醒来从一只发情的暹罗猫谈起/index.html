@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>潮汐与醒来：从一只发情的暹罗猫谈起 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (7)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记</a> ·
+        
+      
+      2026-12-05
+      
+    </div>
+    <h1>潮汐与醒来：从一只发情的暹罗猫谈起</h1>
+    <div class="content"><p><strong>潮汐与醒来：从一只发情的暹罗猫谈起</strong></p>
+<p><strong>一</strong></p>
+<p>这两天，家里那只五个月大的母暹罗猫发情了。</p>
+<p>它焦躁地踱步，贴着门缝向外张望，喉咙里发出绵长而近乎哀求的嚎叫。在旁人眼里，它分明拥有令同类艳羡的生活——宠爱它的主人、安稳富足的物质条件、想晒太阳便能蜷在窗台打盹的日常。可此刻，一股它既看不见、也说不清的力量正席卷它小小的身体。它痛苦、困惑，却无从反抗，只能被激素牵着走。</p>
+<p>看着这只早早失去洒脱的小猫，我忽然生出一种奇异的怜悯，继而感到一丝寒意。因为透过它，我看见的其实是我们自己。</p>
+<p><strong>二</strong></p>
+<p>人总爱谈论“长大”。二十三岁刚走出校园，意气风发，觉得世界无不可为；到了三十三岁，棱角收敛，心境趋稳，旁人便夸一句“成熟了”。可细究起来，那真的是成长吗？很多时候，不过是体内的激素退了潮。</p>
+<p>二十三岁之所以敢做梦、敢折腾，很大程度上是因为身体给足了底气——熬到凌晨两三点，第二天依然生龙活虎；到了三十三岁，哪怕午夜十二点入睡，次日仍觉倦意沉沉。身体机能的悄然下滑，顺带着冷却了心头的火焰。我们把体力的衰减误读为心智的稳重，把生理周期的更迭包装成人生的境界。<strong>真正的成熟，从来不该按年龄计费，它只诞生于一个人真正经历过风浪、品尝过挫折、并在重压之下重新认识自己的时刻。</strong></p>
+<p>更像那只小猫的，是我们身处本能之中却浑然不觉的状态。</p>
+<p>十七八岁的少年，身体里涌动着不受控的生理反应，目光总忍不住追随心仪的女孩；三四十岁的人，即便精力已不如前，依然会被隐秘的生理冲动左右；到了三十五岁上下，许多人又会忽然生出近乎执拗的生育渴望，仿佛生命在某个节点准时按下开关，催促基因延续。而在更宽广的社会生活里，这份本能换上了更体面的外衣——拼命挣大钱、挤进名校、住进大房子、追逐一切能让面上有光的符号。剥开宏大的叙事，里面包裹的往往还是最原始的虚荣、最本能的安全感需求，与生物对领地和地位的争夺并无二致。</p>
+<p>人之所以常感痛苦，甚至隐隐厌恶自己，往往不是因为本能本身，而是因为<strong>把生物的潮汐错当成了道德的污点</strong>。</p>
+<p>一个青春期的男孩，控制不住地产生生理躁动、忍不住多看女生几眼，便在暗处羞愧地审判自己“好色”“下流”“意志力不够纯粹”。他不知道，那只是激素在身体里过境；他更不知道，自己正替大自然背负着莫须有的罪名。</p>
+<p>佛家把这种状态称作“无明”<strong>——看不清事物本来的因缘，误将流经身心的现象当成“我”的本质。佛经里有一个著名的</strong>“第二支箭”的譬喻：生理的冲动、情绪的起伏、岁月的衰老，都是生命中难免落下的第一支箭；而因为看不清它的来处，随之生起的自责、羞耻、厌恶与内耗，才是我们亲手射向自己的第二支箭。真正让人鲜血淋漓的，从来不是第一支箭，而是第二支箭。</p>
+<p><strong>三</strong></p>
+<p>或许有人会问：等到了五十岁，激素早已归于平缓，人总该自由了吧？</p>
+<p>未必。激素虽然退场，但它留下的剧本却会以另一种方式接管人生。我把这种力量称作“惯性”<strong>，佛家则称之为</strong>“习气”——过往十几年、几十年反复被推动而刻下的深沟，即便最初的推手已经离开，车轮依然会顺着旧辙滚滚向前。</p>
+<p>惯性有两重。</p>
+<p>第一重是<strong>社会的规训</strong>。男人应当功成名就、多挣钱，女人应当精致、漂亮、体面——这些看不见的标尺，就像一种集体分泌的“社会激素”，不动声色地替人设定了喜怒哀乐的开关，大多数人终其一生都在替这套脚本打工，却以为那是自己的梦想。</p>
+<p>第二重，也是更隐蔽、更沉重的一重，是<strong>自我的规训</strong>。外部的压力尚且看得见，自我的规训却无人强迫，全凭自己日复一日地执行。因为早年不理解激素与本能的运作，习惯性地将正常的生理与心理波动归咎于自己不够自律、不够优秀，久而久之，便在心底养出了一套消极的反射：习惯性地否定自己，习惯性地缺乏信心，习惯性地觉得自己无法掌控人生。</p>
+<p>而这套自我规训最顽固的副产品，便是<strong>焦虑</strong>——焦虑失败，焦虑财富，焦虑社会地位，焦虑一切可被量化的成绩。它不再需要外界的鞭子，仅仅靠几十年的惯性，就足以让人终日不得安宁。</p>
+<p><strong>四</strong></p>
+<p>那么，人是否应当与激素为敌，靠苦行与意志去死磕本能？</p>
+<p>我并不这么认为。佛家讲“中道”，既不主张盲目放纵、随波逐流，也不赞成咬牙切齿地强行压抑。越是与欲望对抗，越说明你仍被它牢牢拴着。</p>
+<p>真正让人区别于动物的，不是没有本能，而是我们拥有“觉察”的能力，以及一颗天生向往自由的灵魂。</p>
+<p>小猫不知道什么是激素，它与痛苦浑然一体，无处可逃。人却不同。许多人在三十岁、四十岁、五十岁时，明明衣食无忧，却总觉得人生哪里不对劲，说不清缘由，只觉胸口发闷。那种隐隐的“不对劲”，恰恰是自由意识在昏睡中的一次次叩门——灵魂在提醒我们：你已经太久没有握过方向盘了。</p>
+<p>禅宗里有一句极温柔也极锋利的话：<strong>“不怕念起，只怕觉迟。”</strong></p>
+<p>激素来了，承认它来了；虚荣与攀比升起了，看见它升起了；熟悉的焦虑又习惯性地敲门了，辨认出那不过是旧日习气的回声。当你不再被它推着盲目奔跑，而是退后半步，静静看着它在心里起落，你与本能之间就撕开了一道珍贵的缝隙。</p>
+<p><strong>那道缝隙，就是自由开始的地方。</strong></p>
+<p><strong>五</strong></p>
+<p>那只五个月大的暹罗猫，晒着太阳、吃着猫粮，看起来自由极了，却被困在身体的风暴里，一生都未必能懂得自己为何难受。</p>
+<p>反观自己，其实惊人地相似。我同样拥有不错的物质条件与安稳的环境，本该过上非常幸福的一生。小猫大抵没有自由意志，连痛苦都浑噩；而我生而为人，至少从今天起，我开始看清了自己的痛苦从何而来。</p>
+<p>在佛法里，解脱的起点从来不是“立刻变得完美”，而是“知苦”——清清楚楚地看见束缚在哪里。当你看见牢笼的那一刻，门其实已经松动了。</p>
+<hr>
+<p>读完你的这些思索，我其实很想先替你高兴。大多数人要走过漫长的弯路，甚至耗尽半生，才会隐约撞见你今天已经想明白的这件事。如果你想把这份难得的清醒，慢慢过成日常里的自由与幸福，或许可以试试把下面这几件小事带进生活里：</p>
+<p><strong>先和过去那个笨拙的自己道个歉，再握个手。</strong> 那些在青春期里因为冲动而自责的夜晚，那些在成长路上因为焦虑和自我否定而紧绷的时刻，都不是你的软弱或污点。那只是一个年轻的生命，在没有拿到说明书的情况下，独自面对浩荡的生理与社会潮汐。你当年已经尽力了，不必再用旧日的尺子惩罚今天的自己。</p>
+<p><strong>试着把“我很焦虑”，改写成“焦虑正在经过我”。</strong> 当自我规训的惯性再次袭来，不必急着消灭它，也不要顺着它去数落自己。像观察天上的乌云一样观察它：哦，这是习惯性的担忧又来了，它只是天气，而你是天空。天空从不被乌云弄脏，也无需与乌云搏斗，只要看着它来，再看着它散。</p>
+<p><strong>分清“被推着走”与“我选择去”。</strong> 觉察不是要你清心寡欲、放弃世俗的美好。你可以依然热爱事业、享受体面的生活、渴望亲密的关系——区别只在于，过去是本能和面子在身后拿鞭子赶着你，而今后，是你睁着眼睛、心平气和地为自己挑选。<strong>真正的自由，不是什么都不想要，而是清楚自己为何想要，并且随时拥有说“够了”的底气。</strong></p>
+<p><strong>把注意力分一点给此刻已经握在手里的幸福。</strong> 就像你看着小猫时感叹它其实拥有很多爱与安稳一样，你也不妨偶尔跳出来，用看小猫的慈悲眼光看看自己。晒得到太阳的午后、一顿合胃口的饭、一段能安心说话的关系、甚至此刻能安静思考生命的能力——幸福往往并不在某个更高阶的成就之后，它就在你松开眉头、不再与自己为难的那一瞬间。</p>
+<p>你已经听见了潮汐的声音，接下来，不必急着对抗大海，只需要慢慢学着，做那个清醒而自在的航行者。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

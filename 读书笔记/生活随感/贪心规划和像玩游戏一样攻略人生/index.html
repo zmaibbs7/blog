@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>贪心规划和像玩游戏一样攻略人生 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记 (7)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人 (9)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记</a> ·
+        
+      
+      2026-12-05
+      
+    </div>
+    <h1>贪心规划和像玩游戏一样攻略人生</h1>
+    <div class="content"><h1 id="从贪心规划到游戏化攻略一份关于人性习惯与自我和解的思考">从“贪心规划”到“游戏化攻略”：一份关于人性、习惯与自我和解的思考</h1>
+<h2 id="一-引言那些反复失效的计划究竟困住了什么">一、 引言：那些反复失效的计划，究竟困住了什么？</h2>
+<p>几乎每个渴望进步的人，都经历过一种令人疲惫的循环：满怀热情地写下详尽的日程表，发誓从明天起脱胎换骨；结果执行不到两天，计划就沦为一堆杂乱无章的待办事项，一处卡壳、全盘崩盘，最后在自责与焦虑中草草收场。</p>
+<p>回头复盘这些重复的挫折时，一个极其有效的破局动作，是<strong>亲手为这些模糊的痛苦命名</strong>。心理学上有个常识：当你能准确叫出一种情绪或困境的名字，你就已经从“被它吞没”变成了“在观察它”。结合切身的经历与思考，我们可以把这种困局与它的解法，精准地提炼为两个专属概念——<strong>“贪心规划”<strong>与</strong>“像玩游戏一样攻略人生”</strong>。</p>
+<hr>
+<h2 id="二-两个核心命名拆解痛点与重构心法">二、 两个核心命名：拆解痛点与重构心法</h2>
+<h3 id="1-痛点诊断什么是贪心规划">1. 痛点诊断：什么是“贪心规划”？</h3>
+<p>所谓的“计划总是完不成”，往往不是执行力太差，而是在落笔规划的那一刻，就埋下了失败的种子。这种现象被称为“贪心规划”，它背后交织着三种隐蔽的心理陷阱：</p>
+<ul>
+<li><strong>贪多（容量过载）：</strong> 规划时习惯盯着日历上的空白时间，把 10 个小时的空档塞进 10 个小时的任务。但规划的底层单位从来不是“时间”，而是<strong>精力条（MP）</strong>。当任务毫无缓冲地挤在一起，容错率归零，安排得越满，完成的概率反而越低。</li>
+<li><strong>贪好（完美主义的“贪嗔痴”）：</strong> 佛家讲“贪嗔痴”，映射到做事上，就是总想把眼前的每一件事都做到极致。这种执念会让人在非核心环节上反复打磨，无限拉长任务战线——就像用打最终 Boss 的精力去打磨一把新手木剑，结果主线进度寸步难行。</li>
+<li><strong>缺乏抽离感（视角粘连）：</strong> 规划时，我们往往过度沉浸在对“未来完美自己”的幻想中，默认明天的自己精力无限、毫无杂念；而一旦执行受挫，又因为视角贴得太近，瞬间陷入强烈的情绪内耗。我们很少能退后一步，像给同事或朋友分配工作那样，客观、克制地给自己派活。</li>
+</ul>
+<h3 id="2-破局心法像玩游戏一样攻略人生">2. 破局心法：“像玩游戏一样攻略人生”</h3>
+<p>要治好“贪心规划”，靠的不是逼自己更狠，而是切换视角——<strong>从屏幕里焦虑奔波的“游戏角色”，抽离成屏幕外冷静调度的“玩家”。</strong></p>
+<p>当你开始用玩家的眼光看待自己的人生，三件事会立刻发生质变：</p>
+<ul>
+<li><strong>尊重升级曲线，告别一步登天：</strong> 没有任何玩家会指望 1 级新手明天直接满级。好玩家会很耐心、很享受地带着角色一级一级打怪升级。映射到现实中，就是放弃“一口气吃成胖子”的幻想，哪怕每天只做 10 个俯卧撑，先稳稳坚持下来，再去提高动作质量、逐步加难。</li>
+<li><strong>紧盯“属性面板”，淡化一时得失：</strong> 玩游戏时，真正让人着迷的是看着角色的体能、专注力、技能树一点点涨起来，而不是计较某一次掉落的金币多寡。把注意力从短期的成败得失，转移到“我的角色今天又加了哪项属性”上，焦虑感会大幅下降。</li>
+<li><strong>用任务分级代替混乱清单，用正反馈替代挫败感：</strong> 游戏的任务永远分主线、日常和支线。每天只需锁定 1 个推动剧情的<strong>主线任务</strong>、2-3 个稳拿经验值的<strong>日常任务</strong>，其余皆为可做可不做的<strong>支线</strong>。更重要的是，游戏深谙“高频正反馈”的魔力——贪心规划最伤人的地方，是每次完不成都会给角色叠加一层“自责”的负面状态（Debuff），久而久之连登录游戏（打开计划表）的勇气都没了；而低门槛的日常微任务，保住的是每天“叮！任务完成”的通关体感。</li>
+</ul>
+<hr>
+<h2 id="三-落地武器库五个经过验证的行为设计技巧">三、 落地武器库：五个经过验证的行为设计技巧</h2>
+<p>有了“玩家视角”的心法，还需要顺手的“游戏外挂”。行为心理学界公认最实用、最省意志力的五个小技巧，本质上都是把“需要咬牙坚持”改造成“顺手就做了”：</p>
+<ol>
+<li><strong>习惯叠加（锚点法）—— 借旧习惯的顺风车</strong>
+不要在日程表里硬挤新时间，而是把新习惯直接挂钩在每天闭着眼都会做的旧动作后面，套用公式：<strong>“每当我做完 [A]，我就立刻做 [B]。”</strong> 比如斯坦福教授 BJ Fogg 著名的案例——“每次上完厕所，顺手做 2 个俯卧撑”。旧动作就是最稳定的触发器，几乎不消耗记忆力和意志力。</li>
+<li><strong>两分钟法则 —— 只练“上场”，不问结果</strong>
+把让你犯怵的大任务，压缩成一个两分钟内必能完成的启动动作。把“看书半小时”缩成“睡前翻开书读一页”，把“去跑步”缩成“换上跑鞋站到门口”。大脑最抗拒的是从 0 到 1 的启动摩擦，只要跨过前两分钟，惯性自会接管一切。同时，日常冒出的两分钟内能搞定的琐事（回消息、洗杯子），立刻顺手清掉，别让它们污染你的待办清单。</li>
+<li><strong>20 秒法则 —— 改造地图，省下蓝条</strong>
+想养成的好习惯，把启动它所需的时间缩短 20 秒（如把水杯、书本、哑铃直接放在伸手可及的地方）；想戒掉的坏习惯，给它增加 20 秒的麻烦（如把手机充电器插在客厅而非床头）。意志力是每天都会耗尽的消耗品，而改造环境是一次性的“地图优化”，改完就能长期白嫖红利。</li>
+<li><strong>诱惑捆绑 —— 给枯燥任务配上专属奖励</strong>
+把一件“应该做但无聊的事”和一件“特别想做但有罪恶感的事”绑定，规定后者只能在做前者时享用。例如：只有散步、拉伸或做家务时，才允许听最喜欢的播客或追那部上头的剧。久而久之，大脑会把愉悦感迁移到原本枯燥的任务上。</li>
+<li><strong>绝不错过两次 —— 专治完美主义的防退坑机制</strong>
+彻底放弃“连续打卡 365 天一天不落”的执念，只守一条底线：<strong>允许自己因为意外中断一次，但绝不连续中断两次。</strong> 绝大多数习惯崩盘，都不是败给第一天的缺席，而是败给缺席后的完美主义发作（“反正连胜断了，干脆摆烂吧”）。只要第二天哪怕只做 1 个俯卧撑、读 1 行字把节奏接上，系统就依然在运转。</li>
+</ol>
+<hr>
+<h2 id="四-结语一切自律的终点都是对人性的诚实">四、 结语：一切自律的终点，都是对人性的诚实</h2>
+<p>把上面的痛点、心法和技巧全部剥开，最底层露出来的，其实是对<strong>人性</strong>最朴素的认知：</p>
+<ul>
+<li><strong>人性天生趋易避难、厌恶高启动阻力。</strong> 与其幻想自己明天突然变成钢铁意志的超人，不如诚实地承认：只要一件事启动太麻烦，我大概率就会拖延。</li>
+<li><strong>人性极度渴望即时反馈，却对遥远的奖赏迟钝。</strong> 我们常常高估自己一天的爆发力，却严重低估持续微调一年的复利。</li>
+<li><strong>意志力不是美德，而是一种有限的生理资源。</strong> 真正厉害的“自律”，从来不是靠咬牙硬扛去<strong>对抗人性</strong>，而是像一个老练的游戏设计师一样，<strong>看懂人性、接纳人性，然后用低门槛的机制和顺手的环境去顺应人性</strong>。</li>
+</ul>
+<p>当你不再把计划完不成归咎于“我这个人不行”，而是冷静地说一句“哦，今天的副本难度配高了，明天调低一格再打”，你就真正完成了从自我消耗到自我攻略的跨越。</p>
+<hr>
+<h2 id="五-给现阶段的你三个零压力的新手村起步动作">五、 给现阶段的你：三个零压力的“新手村起步动作”</h2>
+<p>结合你目前的思考重心（破除贪心规划、克服完美主义、看重“每天 10 个俯卧撑”式的微习惯），建议明天先不要大改作息，只挑下面这 3 个极轻量的动作试跑一周：</p>
+<ol>
+<li><strong>防贪心锚点（习惯叠加 + 任务分级）：</strong>
+设定规则——<strong>“每天早上喝第一口水时，顺手在纸上或手机备忘录里只写 1 件今天的必做主线。”</strong> 写完这 1 件就停笔。只要这件做完了，今天在心理上就算“通关成功”，其余都是额外加分项。</li>
+<li><strong>属性加点锚点（锚点法 + 两分钟法则）：</strong>
+把你非常认可的俯卧撑直接绑定在一个固定生活节点上，比如“每天晚上洗澡前，顺手做 10 个俯卧撑”（或者上完某次厕所顺手做 5 个）。前两周严禁加量，只专注把“每天稳稳通关”的节奏跑顺，等它像刷牙一样自然，再开始追求动作标准度和发力质量。</li>
+<li><strong>完美主义熔断机制（玩家抽离 + 绝不错过两次）：</strong>
+每当你发现自己在一件小事上反复纠结、拖延进度时，在心里默念一句玩家指令：<strong>“先交 60 分草稿通关，下个版本再迭代。”</strong> 如果某天实在太累漏掉了日常任务，不自责、不补债，只对自己说一句“今天角色回营地休整了，明天哪怕做 1 个也要把节奏接上”。</li>
+</ol>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>
