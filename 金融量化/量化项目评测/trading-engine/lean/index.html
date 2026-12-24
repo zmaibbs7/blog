@@ -213,7 +213,7 @@
           
             <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
           
-            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (18)</a>
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (23)</a>
           
             <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
           
@@ -243,7 +243,67 @@
       
     </div>
     <h1>LEAN</h1>
-    <div class="content"></div>
+    <div class="content"><h1 id="lean-架构评测">LEAN 架构评测</h1>
+<p>LEAN 是 QuantConnect 的开源事件驱动交易引擎，核心使用 C#，策略可用 C# 或 Python 编写。回测和实盘复用算法接口、时间推进与账户模型，运行配置为两个环境选择各自的数据、交易和结果处理器。<a href="https://github.com/QuantConnect/Lean/tree/3b9b8e2c5f1e832f69b6e2c4f804ab95ad291268">GitHub 仓库</a> · <a href="https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/algorithm-engine">Algorithm Engine</a></p>
+<h2 id="基础架构与职能">基础架构与职能</h2>
+<table>
+	<thead>
+			<tr>
+					<th>职能</th>
+					<th>主要模块</th>
+					<th>职责</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>启动与运行编排</td>
+					<td><code>Launcher</code>、<code>Engine</code>、<code>AlgorithmManager</code></td>
+					<td>加载策略和运行配置，装配数据、交易、定时、结果等处理器，推进算法循环。</td>
+			</tr>
+			<tr>
+					<td>数据订阅与时间</td>
+					<td><code>Engine/DataFeeds</code></td>
+					<td>读取历史或实时订阅数据，按引擎时间合并多品种、多数据源，向策略交付当前可见的 <code>Slice</code>。</td>
+			</tr>
+			<tr>
+					<td>策略与决策</td>
+					<td><code>Algorithm</code>、<code>Algorithm.Framework</code>、<code>Indicators</code></td>
+					<td><code>QCAlgorithm</code> 提供生命周期、行情回调和下单接口。策略可直接按事件编写，也可选用框架模型组织决策。</td>
+			</tr>
+			<tr>
+					<td>订单与市场适配</td>
+					<td><code>Engine/TransactionHandlers</code>、<code>Brokerages</code></td>
+					<td>处理委托请求与状态变化，接入回测模拟券商或实盘券商。模拟成交、费用、滑点等可通过证券的相关模型表达。</td>
+			</tr>
+			<tr>
+					<td>证券与账户状态</td>
+					<td><code>Common/Securities</code>、<code>Common/Orders</code></td>
+					<td>提供证券、订单、购买力和账户相关模型。引擎使用行情更新估值，并根据成交更新持仓和现金。</td>
+			</tr>
+			<tr>
+					<td>结果输出</td>
+					<td><code>Engine/Results</code></td>
+					<td>收集订单事件、资产曲线、日志及统计，按运行环境输出。</td>
+			</tr>
+	</tbody>
+</table>
+<p><a href="https://github.com/QuantConnect/Lean/blob/3b9b8e2c5f1e832f69b6e2c4f804ab95ad291268/Engine/Engine.cs">运行入口</a> · <a href="https://github.com/QuantConnect/Lean/blob/3b9b8e2c5f1e832f69b6e2c4f804ab95ad291268/Launcher/config.json">环境配置</a></p>
+<h2 id="主链路">主链路</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>历史数据 / 实时数据 → DataFeed 与同步器 → Slice
+</span></span><span style="display:flex"><span>                                             ↓
+</span></span><span style="display:flex"><span>                      AlgorithmManager 推进时间与更新证券状态
+</span></span><span style="display:flex"><span>                                             ↓
+</span></span><span style="display:flex"><span>                              QCAlgorithm 接收数据并决策
+</span></span><span style="display:flex"><span>                                             ↓
+</span></span><span style="display:flex"><span>              订单请求 → 交易处理器 → 模拟券商 / 实盘券商
+</span></span><span style="display:flex"><span>                                             ↓
+</span></span><span style="display:flex"><span>                    订单事件回流 → 更新账户、通知策略、输出结果
+</span></span></code></pre></div><p>时间切片以数据到达算法的时点为准。例如不同市场的日线可在各自的收盘时点进入策略视野。交易处理器把回报送回算法，策略可用 <code>OnOrderEvent</code> 处理成交与其他订单状态。上图概括职责和数据流，实际循环会在多个阶段处理数据、订单和定时事件。<a href="https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/time-modeling/timeslices">时间切片</a> · <a href="https://github.com/QuantConnect/Lean/blob/3b9b8e2c5f1e832f69b6e2c4f804ab95ad291268/Engine/AlgorithmManager.cs">算法循环源码</a></p>
+<p>LEAN 还提供可选的策略内部分工。Universe Selection 决定关注哪些证券，Alpha 生成 <code>Insight</code>，Portfolio Construction 将观点转换为 <code>PortfolioTarget</code>，Risk Management 调整目标，Execution 决定如何下单以接近目标。这里的 Execution 属于策略决策层，负责生成订单请求。路由、成交和回报由引擎的交易处理器与券商承担。<a href="https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/overview">Algorithm Framework</a></p>
+<h2 id="对自研交易系统的参考">对自研交易系统的参考</h2>
+<p>时间同步和策略回调之间的边界可用于行情、跨市场参考数据、新闻和模拟事件的统一回放。可以在数据契约中区分事件发生时间和策略可获知时间，由回放时钟决定何时交付，避免未收盘或未发布的信息提前进入策略。</p>
+<p>也可借鉴策略请求和执行回报之间的接口。传统策略与 AI 决策模块可以读取相同的时点快照，输出结构化交易意图，再由模拟执行与账本更新账户。策略层是否细分为信号、仓位和风控模型，可随策略复杂度决定。</p>
+</div>
   </article>
 
       </main>

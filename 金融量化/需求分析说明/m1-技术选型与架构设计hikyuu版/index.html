@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>M1 技术选型与架构设计（Hikyuu版） | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (23)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (7)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>M1 技术选型与架构设计（Hikyuu版）</h1>
+    <div class="content"><h1 id="m1-技术选型与架构设计hikyuu版">M1 技术选型与架构设计（Hikyuu版）</h1>
+<h2 id="一交付目标">一、交付目标</h2>
+<p>用户在本机启动容器，导入一只沪深普通 A 股的成交 Tick、分钟线或小时线，查看 K 线、成交量和两条可调均线，点击金叉或死叉检查计算依据。导入的数据在容器重建后仍可查询。</p>
+<p>M1 为后续回测提供版本明确的行情和可复用指标。交叉标记表达指标关系，模拟委托和成交从 M2 开始。</p>
+<p>本文按 <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1hikyuu%E7%89%88/">Hikyuu 版职能与架构设计</a>规划，作为 Hikyuu 路线的 M1 工作基准。原 <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/m1-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">M1 技术方案</a>保留供比较。开发卡和后续阶段见<a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%87%8C%E7%A8%8B%E7%A2%91%E6%8B%86%E5%88%86%E8%AF%B4%E6%98%8Ehikyuu%E7%89%88/">里程碑拆分（Hikyuu版）</a>。</p>
+<h2 id="二与原方案的变化">二、与原方案的变化</h2>
+<table>
+	<thead>
+			<tr>
+					<th>方面</th>
+					<th>原方案</th>
+					<th>本方案</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>服务与编排</td>
+					<td>独立 C++ HTTP 进程</td>
+					<td>Python 应用提供接口和编排，通过 Hikyuu Python 绑定调用 C++ 核心</td>
+			</tr>
+			<tr>
+					<td>指标</td>
+					<td>自建 C++ MA 模块</td>
+					<td>优先使用 Hikyuu 的 C++ MA，交叉判断由适配层按统一规则计算</td>
+			</tr>
+			<tr>
+					<td>行情</td>
+					<td>自有导入、Parquet 与 DuckDB</td>
+					<td>数据服务继续管理版本和持久化，向 Hikyuu 提供所选行情，数据加载方式先验证</td>
+			</tr>
+			<tr>
+					<td>周期合成</td>
+					<td>自建 C++ Bar 模块</td>
+					<td>优先验证 Hikyuu 周期能力，不能满足交易时段和 Tick 语义时补充 C++ 适配</td>
+			</tr>
+			<tr>
+					<td>部署</td>
+					<td>单容器 C++ 后端</td>
+					<td>单容器 Python 服务加 Hikyuu C++ 扩展及前端</td>
+			</tr>
+			<tr>
+					<td>后续回测</td>
+					<td>后续自建公共 Core</td>
+					<td>接入 Hikyuu System 与账户，逐项验证运行和时间语义</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="三组件选型和责任">三、组件选型和责任</h2>
+<table>
+	<thead>
+			<tr>
+					<th>职能</th>
+					<th>选型与责任</th>
+					<th>确认状态</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>量化核心</td>
+					<td>Hikyuu C++ 核心与 Python 绑定，选定版本后固定提交、构建参数和依赖</td>
+					<td>证券对象提供设置和查询 K 线接口，目标数据量与安装方式待验证</td>
+			</tr>
+			<tr>
+					<td>本地行情</td>
+					<td>Parquet 保存标准化 Tick、K 线与数据版本，DuckDB 管理目录与范围查询</td>
+					<td>项目自建，Hikyuu 与存储间由适配器传递数据</td>
+			</tr>
+			<tr>
+					<td>数据入口</td>
+					<td>本地 CSV，支持字段映射、预览、校验、分批导入和恢复</td>
+					<td>项目自建</td>
+			</tr>
+			<tr>
+					<td>市场时间</td>
+					<td>保存时区、交易日、交易时段及生效日期，明确 K 线时间戳含义</td>
+					<td>项目维护规则，和 Hikyuu 时间表达逐项核对</td>
+			</tr>
+			<tr>
+					<td>周期和指标</td>
+					<td>复用 Hikyuu 可满足要求的计算接口，自有适配补齐时段切分和交叉</td>
+					<td>输入完整性、空值和边界需用样例验证</td>
+			</tr>
+			<tr>
+					<td>应用与 API</td>
+					<td>Python 应用提供本机 HTTP/JSON、任务和图表查询，框架在兼容验证时确定并锁定</td>
+					<td>Python 编排，计算来自 C++ 核心或扩展</td>
+			</tr>
+			<tr>
+					<td>图表与前端</td>
+					<td>Lightweight Charts、TypeScript、Vite，版本锁定并本地打包</td>
+					<td>沿用原方案，保留归属信息</td>
+			</tr>
+			<tr>
+					<td>部署</td>
+					<td>Docker 多阶段构建、Compose，单容器提供 Python 服务、原生库和前端</td>
+					<td>Linux amd64、arm64 分别验证，不能假设预编译包可用</td>
+			</tr>
+	</tbody>
+</table>
+<p><a href="https://hikyuu.readthedocs.io/">Hikyuu 文档</a> · <a href="https://github.com/fasiondog/hikyuu/blob/5b3db8410eb23e7b49ddaa5b5d5a43e49a6a0d04/hikyuu_pywrap/_Stock.cpp">证券 K 线接口源码</a> · <a href="https://github.com/fasiondog/hikyuu/blob/5b3db8410eb23e7b49ddaa5b5d5a43e49a6a0d04/hikyuu_pywrap/_StockManager.cpp">证券管理初始化源码</a></p>
+<h2 id="四数据怎样经过系统">四、数据怎样经过系统</h2>
+<p>CSV 经字段映射、校验和排序，生成带版本的 Parquet 与目录。浏览器发起查询，Python API 选择数据版本和所需历史窗口，按交易时段合成 K 线，再通过 Hikyuu 适配器计算 MA 和交叉，返回图表。</p>
+<p>项目数据服务负责导入结果和版本的持久化。Hikyuu 运行时读取同一版本对应的数据，内存中的证券或 K 线缓存用于计算。按范围加载还是自定义驱动访问 Parquet，先用集成验证决定。接口返回数据版本、品种、周期和时间范围。</p>
+<p>导入时保留同一时间的多笔合法 Tick，通过来源顺序确定先后。异常记录应能定位，分批过程中维持全局有序。中断时仅已完成校验且原子发布的版本可供查询，恢复不得产生重复记录。文件保存在挂载卷上。</p>
+<h2 id="五计算规则">五、计算规则</h2>
+<ul>
+<li>K 线以交易时段内第一笔或首根开盘价、最高价、最低价、最后一笔或末根收盘价及成交量合成。午休前后的时段独立切分。</li>
+<li>只能从更细或相同粒度的数据生成目标周期。小时线不能推断分钟走势。原始周期、目标周期与区间起止约定随查询返回。</li>
+<li>MA 按当前图表周期的收盘价计算。窗口不足时没有有效值。分页查询预取足够历史数据，再返回所需范围。</li>
+<li>短均线上一根不高于长均线、当前高于长均线为金叉。上一根不低于长均线、当前低于长均线为死叉。前后两根的两条均线都有效才判断。</li>
+<li>图表与后续策略调用同一套指标与交叉规则。标记附带前后两根均线值及数据版本。</li>
+</ul>
+<h2 id="六集成验证先行">六、集成验证先行</h2>
+<p>锁定 Hikyuu 版本时，在目标部署环境验证一条真实链路，记录版本、命令和结果。</p>
+<ol>
+<li><strong>安装与构建。</strong> 分别在 Linux amd64 和 arm64 容器导入 Hikyuu，执行小样本 MA。记录 Python 版本、原生库来源与构建方式。</li>
+<li><strong>行情桥接。</strong> 把本地分钟数据传给证券对象并查询，再让相同数据由后续 System 使用。核对数量、时间、价格精度、复权口径和数据版本。确认初始化和缓存生命周期。</li>
+<li><strong>周期边界。</strong> 用可手算 Tick 和跨午休分钟样本比较整批、分批结果，检查周期、缺失 bar、时区。若不满足约定，使用自有 C++ 合成后传入。</li>
+<li><strong>指标与分页。</strong> 比较 Hikyuu MA 和手算值，核对窗口不足及分页首根。7 根收盘价依次为 10、10、10、10.5、10.5、10、10 时，MA2/MA3 在第 4 根金叉、第 6 根死叉。</li>
+<li><strong>持久化与容量。</strong> 重启容器重新装载同一数据版本，核对查询一致。用 60 万根分钟线、1,000 万条 Tick 和大于内存的输入测内存峰值、耗时与实际读取量，检验分批和恢复。</li>
+</ol>
+<p>Hikyuu 证券支持设置 K 线，并不直接证明大规模流式导入、跨进程共享或任意周期合成都已满足要求。遇到不匹配时记录差异，选择适配或扩展。</p>
+<h2 id="七工程组织与部署">七、工程组织与部署</h2>
+<p>后端划分 Python API、任务编排、数据服务、Hikyuu 适配器和必要的 C++ 市场规则与合成扩展。前端包含导入界面和图表。配置、手算样本、测试和基准测试分别管理。</p>
+<p>一个容器运行应用，挂载只读导入目录、持久化数据目录和可写临时目录，服务仅绑定本机。依赖与前端资源预先打包，断网后可查看已导入数据。开发工程提供版本锁文件及可重建镜像，记录 Hikyuu C++ 扩展与 Python 的兼容组合。</p>
+<h2 id="八验收与性能目标">八、验收与性能目标</h2>
+<p>分别导入 Tick、分钟线及小时线，抽查 5 分钟、15 分钟、小时线和跨午休边界，修改 MA20 为 MA60，重启容器核对数据和标记。以小时线输入时不得提供虚构的分钟行情。</p>
+<p>性能沿用原方案的初始目标，均须实测。预热后本机查询最近 1,000 根 K 线和两条 MA 的 95% 请求目标为 200 毫秒内，修改均线到页面更新目标为 500 毫秒内。记录 CPU、磁盘、容器限额及首次和预热结果。60 万根分钟线和 1,000 万条 Tick 用于验证容量，4 GiB 限额下的 Tick 导入与恢复是测试目标。</p>
+<p>未来开发仓库提供 make test-data、make test-market、make test-hikyuu-adapter、make test-indicator、make test-chart、make test-integration 和 make benchmark。当前笔记仓库只记录约定。测试覆盖样本、分页预热、版本持久化、异常与恢复，并在目标平台执行。性能未达标时定位 I/O、适配拷贝、初始化和计算开销。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

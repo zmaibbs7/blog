@@ -10,134 +10,169 @@
 		
 		
 		
-			<lastBuildDate>Thu, 24 Dec 2026 06:09:19 +0000</lastBuildDate>
+			<lastBuildDate>Thu, 24 Dec 2026 13:27:28 +0000</lastBuildDate>
 		
 			<atom:link href="https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/</guid>
 				<description>&lt;h1 id=&#34;量化交易平台--架构设计&#34;&gt;量化交易平台 — 架构设计&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Phase 1 唯一目标&lt;/strong&gt;：单机、单策略、单 Broker，稳定回测 + 人工复盘 + 模拟实盘&#xA;每个模块标注 P1 / P2 / P3，严格按阶段实施，不做过度工程化&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;hr&gt;&#xA;&lt;p&gt;jev 快速判断 agent&#xA;&lt;a href=&#34;https://zhuanlan.zhihu.com/p/2085247517973914807&#34;&gt;https://zhuanlan.zhihu.com/p/2085247517973914807&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC01%E5%91%A8-2026.08.08/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC01%E5%91%A8-2026.08.08/</guid>
 				<description>&lt;h1 id=&#34;a-市场概况&#34;&gt;A. 市场概况&lt;/h1&gt;&#xA;&lt;h2 id=&#34;1-本周大事件&#34;&gt;1. 本周大事件&lt;/h2&gt;&#xA;&lt;h2 id=&#34;8月3日8月8日全球重要经济事件&#34;&gt;8月3日—8月8日全球重要经济事件&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;日期&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;事件 / 数据&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;市场预期&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;实际结果&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;主要影响&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月3日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;==&lt;strong&gt;美日联合干预汇市、买入日元&lt;/strong&gt;==&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;无明确预期&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;2011年以来首次联合干预；日元一度升逾 &lt;strong&gt;1%&lt;/strong&gt; 至155.20&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;暂时逆转日元贬值、压低美元；市场开始担忧美国国债可能被用于干预，日元与美债波动上升。&lt;a href=&#34;https://www.reuters.com/world/asia-pacific/japan-vow-coordination-with-us-weak-yen-historic-battle-2026-08-02/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月3日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;美国ISM制造业PMI&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;54.0&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;55.6&lt;/strong&gt;，前值53.3&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;创2022年5月以来最高；制造业就业33个月来首次扩张。强化“经济强、通胀黏性高”的判断，一度增加美联储加息压力。&lt;a href=&#34;https://www.reuters.com/business/us-manufacturing-activity-jumps-more-than-four-year-high-july-2026-08-03/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月3日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;中国RatingDog制造业PMI&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;51.5&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;50.9&lt;/strong&gt;，前值51.7&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;降至四个月最低，显示内需和生产动能放缓；加强市场对中国追加财政支持的预期，对中国周期股及大宗商品偏负面。&lt;a href=&#34;https://www.reuters.com/world/asia-pacific/china-factory-growth-slows-4-month-low-july-survey-shows-2026-08-03/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月7日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;==&lt;strong&gt;美国7月非农就业&lt;/strong&gt;==&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;+8.0万&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;-2.3万&lt;/strong&gt;；5—6月合计下修10.3万&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;本周最大意外。9月加息概率由约67%降至44%以下；美债收益率、美元下跌，黄金上涨；标普500涨0.62%、纳指涨1.30%，标普创历史新高。&lt;a href=&#34;https://www.reuters.com/business/sp-500-dow-futures-muted-ahead-jobs-data-chips-software-stocks-rise-2026-08-07/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月7日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;==&lt;strong&gt;美国失业率&lt;/strong&gt;==&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;4.2%&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;4.1%&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;表面好于预期，但主要因为劳动参与率下降至61.4%，并非就业增强；未改变劳动力市场明显降温的结论。&lt;a href=&#34;https://www.reuters.com/business/us-rate-futures-cut-chances-september-rate-hike-after-jobs-data-2026-08-07/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;8月7日&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;加拿大7月就业&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;+1.5万—1.65万&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;+7.51万&lt;/strong&gt;；失业率降至6.4%&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;大幅超预期，加元升约0.6%至八周高位；加拿大与美国就业走势明显分化，但尚未改变加拿大央行维持利率不变的预期。&lt;a href=&#34;https://www.reuters.com/world/americas/canada-posts-monster-jobs-gain-july-unemployment-rate-hits-two-year-low-2026-08-07/&#34;&gt;Reuters&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;核心结论：&lt;strong&gt;美国数据呈现明显分裂——制造业比预期强，但就业突然转弱。市场最终选择交易“美联储加息概率下降”，因此形成了&lt;/strong&gt;美元和美债收益率下跌、黄金与成长股上涨的组合。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC02%E5%91%A8-2026.08.15/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC02%E5%91%A8-2026.08.15/</guid>
 				<description>&lt;h3 id=&#34;核心结论&#34;&gt;核心结论&lt;/h3&gt;&#xA;&lt;p&gt;本周市场交易的是“短期数据降温、远期通胀风险未消失”。&lt;/p&gt;&#xA;&lt;p&gt;美国 CPI、PPI 均偏温和，零售销售和消费者信心则明显走弱，市场将 9 月加息概率从约五成下调至约三成；美股仍创高、利率回落。但霍尔木兹海峡运输受阻推升油价，且美国 PPI 同比仍达 4.7%、能源 CPI 同比达 14.7%，意味着这不是“通胀问题已解决”，而更像“增长下行与能源通胀并存”的阶段。 &lt;a href=&#34;https://www.reuters.com/business/cooler-inflation-data-may-force-warshs-divided-fed-hold-line-rates-2026-08-14/&#34;&gt;Reuters&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC03%E5%91%A8-2026.08.23/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E6%AF%8F%E5%91%A8%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90/8-%E6%9C%88-%E7%AC%AC03%E5%91%A8-2026.08.23/</guid>
 				<description>&lt;h3 id=&#34;核心结论&#34;&gt;核心结论&lt;/h3&gt;&#xA;&lt;p&gt;本周市场主线从“数据降温、9 月暂缓加息”切换为：&lt;strong&gt;长端美债与财政信用风险上升，同时油价因伊朗局势再度走高。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;美国经济数据并未全面转弱——8 月服务业 PMI 大超预期、初请失业金人数低于预期；但长债收益率一度升至 2007 年以来高位，财政部加码回购长债也只带来短暂缓解。市场因此出现了一个典型组合：&lt;strong&gt;美股回调、美元走弱、黄金和比特币大涨、原油大涨&lt;/strong&gt;。这更像是“债务/货币购买力担忧交易”，而不是传统的宽松交易。 &lt;a href=&#34;https://www.reuters.com/business/us-treasury-buyback-briefly-eases-bond-rout-debt-worries-persist-2026-08-20/&#34;&gt;Reuters&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/github-%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/github-%E7%AD%96%E7%95%A5%E9%9B%86%E5%90%88/</guid>
 				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/je-suis-tm/quant-trading#2-pair-trading&#34;&gt;https://github.com/je-suis-tm/quant-trading#2-pair-trading&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://traderkai.com/quips&#34;&gt;https://traderkai.com/quips&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/doribt/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/doribt/</guid>
-				<description></description>
+				<description>&lt;h1 id=&#34;doribt-架构评测&#34;&gt;DoriBT 架构评测&lt;/h1&gt;&#xA;&lt;p&gt;DoriBT 是面向 A 股和 ETF 研究的 bar 级回测框架。调用方提供行情、交易日历及证券资料，回测按历史规则推进只做多的现金账户。策略既可以在运行中读取账户状态再决策，也可以提前生成目标交给引擎回放。&lt;a href=&#34;https://github.com/DorisLab/DoriBT/tree/31bb9cc41f80e811104109585761fb3b031379ee&#34;&gt;GitHub 仓库&lt;/a&gt; · &lt;a href=&#34;https://dorislab.github.io/DoriBT/api-design.html&#34;&gt;接口组织&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/lean/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/lean/</guid>
-				<description></description>
+				<description>&lt;h1 id=&#34;lean-架构评测&#34;&gt;LEAN 架构评测&lt;/h1&gt;&#xA;&lt;p&gt;LEAN 是 QuantConnect 的开源事件驱动交易引擎，核心使用 C#，策略可用 C# 或 Python 编写。回测和实盘复用算法接口、时间推进与账户模型，运行配置为两个环境选择各自的数据、交易和结果处理器。&lt;a href=&#34;https://github.com/QuantConnect/Lean/tree/3b9b8e2c5f1e832f69b6e2c4f804ab95ad291268&#34;&gt;GitHub 仓库&lt;/a&gt; · &lt;a href=&#34;https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/algorithm-engine&#34;&gt;Algorithm Engine&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/nautilustrader/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/nautilustrader/</guid>
 				<description>&lt;p&gt;下面这份分析以 &lt;strong&gt;2026-08-26 的 &lt;code&gt;develop&lt;/code&gt; / nightly 架构&lt;/strong&gt;为基准。先强调一个对源码学习非常重要的事实：当前仓库处在 &lt;strong&gt;v1 legacy 与 v2 Rust-native 并存&lt;/strong&gt;阶段。&lt;code&gt;crates/&lt;/code&gt; 是新的 v2 Rust 实现，&lt;code&gt;python/nautilus_trader/ + crates/pyo3&lt;/code&gt; 是 v2 Python/PyO3 表面；仓库里仍保留旧的 &lt;code&gt;nautilus_trader/*.pyx&lt;/code&gt; Cython/Python v1 实现。官方目前也明确把它们区分为 &lt;strong&gt;v1 legacy、v2 Rust、v2 PyO3&lt;/strong&gt; 三条路径。你如果是为了理解未来架构，建议&lt;strong&gt;主读 &lt;code&gt;crates/&lt;/code&gt;，Python 只用来观察 API 映射；暂时不要拿 &lt;code&gt;.pyx&lt;/code&gt; 当核心实现读&lt;/strong&gt;。(&lt;a href=&#34;https://nautilustrader.io/docs/nightly/concepts/architecture/&#34; title=&#34;Architecture | NautilusTrader&#34;&gt;NautilusTrader&lt;/a&gt;)&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/qlib/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/qlib/</guid>
 				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/microsoft/qlib&#34;&gt;https://github.com/microsoft/qlib&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/shizhengLi/qlib-learning/blob/main/tech-blog/01-qlib-architecture-overview.md&#34;&gt;https://github.com/shizhengLi/qlib-learning/blob/main/tech-blog/01-qlib-architecture-overview.md&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;下面重新给出一版完整的 Qlib 框架分析。为了便于你后面直接对着源码学习，我会尽量把“&lt;strong&gt;概念 → 模块职责 → 调用关系 → 为什么这么设计 → 优缺点&lt;/strong&gt;”串起来讲。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/vectorbt/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/vectorbt/</guid>
-				<description></description>
+				<description>&lt;h1 id=&#34;vectorbt-架构评测&#34;&gt;vectorbt 架构评测&lt;/h1&gt;&#xA;&lt;p&gt;vectorbt 是面向策略研究的 Python 工具库。它把多个品种和参数组合组织成共享时间索引的列，批量计算指标和信号，再交给组合模拟器。研究层可以一次准备整段输入，模拟层仍要按时间推进现金和仓位等状态。本文以开源仓库快照为准。&lt;a href=&#34;https://github.com/polakowo/vectorbt/tree/e7888d9f1f507d6128d09fdbb64a918a7dda61d6&#34;&gt;GitHub 仓库&lt;/a&gt; · &lt;a href=&#34;https://vectorbt.dev/api/portfolio/base/&#34;&gt;Portfolio 官方文档&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/vn.py/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/vn.py/</guid>
 				<description>&lt;p&gt;把 &lt;strong&gt;vn.py 4.x 的核心框架完整串起来&lt;/strong&gt;：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;概念 → 模块职责 → 调用关系 → 为什么这样设计 → 优缺点 → 源码应该怎么看&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;我基于当前 &lt;code&gt;vnpy/vnpy&lt;/code&gt; master 源码分析。当前核心版本标记为 &lt;strong&gt;4.4.0&lt;/strong&gt;，仓库要求 Python ≥ 3.10，并已经把 &lt;code&gt;alpha&lt;/code&gt; 纳入核心仓库。(&lt;a href=&#34;https://github.com/vnpy/vnpy/blob/master/vnpy/__init__.py&#34; title=&#34;vnpy/vnpy/__init__.py at master · vnpy/vnpy · GitHub&#34;&gt;GitHub&lt;/a&gt;)&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/wondertrader/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/wondertrader/</guid>
 				<description>&lt;p&gt;下面这份分析我按 &lt;strong&gt;2026-08-26 当前 GitHub &lt;code&gt;master&lt;/code&gt; 的源码结构&lt;/strong&gt;来讲。重点不是把目录翻译一遍，而是建立一套以后读源码时能反复使用的“心智模型”。&lt;/p&gt;&#xA;&lt;p&gt;WonderTrader 官方把自己定义为一个以 C++ 为核心、覆盖数据落地、回测、实盘、运营调度的量化交易框架；当前 README 把交易引擎分为 CTA、SEL、HFT、UFT 四类，并明确强调“策略设置目标仓位、后台执行”“目标仓位合并执行”“策略理论部位独立存储”。这几句话实际上已经把整个架构最核心的思想说出来了。(&lt;a href=&#34;https://github.com/wondertrader/wondertrader&#34; title=&#34;GitHub - wondertrader/wondertrader: WonderTrader——量化研发交易一站式框架 · GitHub&#34;&gt;GitHub&lt;/a&gt;)&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/%E9%87%8F%E5%8C%96%E6%8A%95%E8%B5%84-%E7%83%AD%E5%BA%A6%E9%A1%B9%E7%9B%AE/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/%E9%87%8F%E5%8C%96%E6%8A%95%E8%B5%84-%E7%83%AD%E5%BA%A6%E9%A1%B9%E7%9B%AE/</guid>
 				<description>&lt;p&gt;&lt;a href=&#34;https://university.tenten.co/t/top-30-trading-agent/2253&#34;&gt;https://university.tenten.co/t/top-30-trading-agent/2253&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h1 id=&#34;github-上有影响力的量化投资项目整理&#34;&gt;GitHub 上有影响力的量化投资项目整理&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;数据核验日期：&lt;strong&gt;2026-08-17&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;这份整理不把 Star 直接等同于“量化系统成熟度”。下面几类项目需要分开看：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;交易/回测引擎&lt;/strong&gt;：LEAN、NautilusTrader、Backtrader、Zipline、vectorbt。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;数据与交易接口&lt;/strong&gt;：OpenBB、yfinance、CCXT、TA-Lib。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;AI 量化研究&lt;/strong&gt;：Qlib、FinRL、RD-Agent。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;LLM 投研 Agent&lt;/strong&gt;：TradingAgents、FinGPT。热度很高，但通常不能替代严谨的回测、风控和实盘执行系统。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;资料型仓库&lt;/strong&gt;：awesome-quant、machine-learning-for-trading。影响力大，但不是可直接运行的交易平台。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;全球及通用量化项目&#34;&gt;全球及通用量化项目&lt;/h2&gt;&#xA;&lt;p&gt;以下大致按 &lt;strong&gt;2026-08-17 的 Star 数&lt;/strong&gt; 排序。考虑到 Star 每天变化，正文统一保留到约 0.1K。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title></title>
+				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E6%8E%A2%E7%B4%A2%E7%A0%94%E7%A9%B6/%E5%BC%80%E6%BA%90%E5%9B%9E%E6%B5%8B%E6%A1%86%E6%9E%B6%E5%A4%8D%E7%94%A8%E4%B8%8E%E6%8F%92%E4%BB%B6%E6%96%B9%E6%A1%88/</link>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
+				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E6%8E%A2%E7%B4%A2%E7%A0%94%E7%A9%B6/%E5%BC%80%E6%BA%90%E5%9B%9E%E6%B5%8B%E6%A1%86%E6%9E%B6%E5%A4%8D%E7%94%A8%E4%B8%8E%E6%8F%92%E4%BB%B6%E6%96%B9%E6%A1%88/</guid>
+				<description>&lt;h1 id=&#34;开源回测框架复用与插件方案&#34;&gt;开源回测框架复用与插件方案&lt;/h1&gt;&#xA;&lt;p&gt;&lt;strong&gt;建议先验证 Hikyuu 的 C++ 核心和 Python 绑定，上层采用 Qlib 风格的配置和实验管理。&lt;/strong&gt; 如果把范围限定在此前重点研究的三个项目，C++ 路线优先选 WonderTrader + wtpy。如果允许事件调度、撮合、账户由 Rust 负责，且新闻必须在任意时刻独立触发交易，优先验证 NautilusTrader。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title></title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/</guid>
 				<description>&lt;h1 id=&#34;金融量化平台需求分析说明&#34;&gt;金融量化平台需求分析说明&lt;/h1&gt;&#xA;&lt;h2 id=&#34;一我们为什么要做这个软件&#34;&gt;一、我们为什么要做这个软件&lt;/h2&gt;&#xA;&lt;p&gt;我们已经研究过不少优秀的量化项目和架构设计。接下来需要明确，我们希望用这个软件解决什么问题。&lt;/p&gt;&#xA;&lt;p&gt;交易中经常会有一些想法，例如“均线金叉时买入”，或者“黄金上涨时观察股票市场的变化”。但从产生想法到写出策略、准备数据、完成回测，再到看懂结果，往往需要花费很多时间。即使回测收益不错，我们也不一定知道每笔交易为什么发生，更不知道策略遇到历史中少见的行情会怎样。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>M1 技术选型与架构设计</title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/m1-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/m1-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/</guid>
 				<description>&lt;h2 id=&#34;一m1-要交付什么&#34;&gt;一、M1 要交付什么&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;用户在本机启动一个 Docker 容器，打开浏览器，导入一只股票的历史行情，就能看 K 线、调均线参数、点开金叉和死叉查看触发原因。&lt;/strong&gt; 数据保留在本地，重建容器后仍能打开原有行情。&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>M1 技术选型与架构设计（Hikyuu版）</title>
+				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/m1-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1hikyuu%E7%89%88/</link>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
+				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/m1-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1hikyuu%E7%89%88/</guid>
+				<description>&lt;h1 id=&#34;m1-技术选型与架构设计hikyuu版&#34;&gt;M1 技术选型与架构设计（Hikyuu版）&lt;/h1&gt;&#xA;&lt;h2 id=&#34;一交付目标&#34;&gt;一、交付目标&lt;/h2&gt;&#xA;&lt;p&gt;用户在本机启动容器，导入一只沪深普通 A 股的成交 Tick、分钟线或小时线，查看 K 线、成交量和两条可调均线，点击金叉或死叉检查计算依据。导入的数据在容器重建后仍可查询。&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>数据来源分析</title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90%E5%88%86%E6%9E%90/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90%E5%88%86%E6%9E%90/</guid>
 				<description>&lt;h2 id=&#34;一目标与结论&#34;&gt;一、目标与结论&lt;/h2&gt;&#xA;&lt;p&gt;本项目需要获取国内 A 股、国际黄金、原油、货币兑换和美元指数数据，用于行情展示、跨品种研究和策略回测。数据应能追溯来源和价格口径，优先选择免费来源，收费服务暂不纳入本次选型。&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>职能分析与架构设计（Hikyuu版）</title>
+				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1hikyuu%E7%89%88/</link>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
+				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1hikyuu%E7%89%88/</guid>
+				<description>&lt;h1 id=&#34;职能分析与架构设计hikyuu版&#34;&gt;职能分析与架构设计（Hikyuu版）&lt;/h1&gt;&#xA;&lt;h2 id=&#34;一目标与定位&#34;&gt;一、目标与定位&lt;/h2&gt;&#xA;&lt;p&gt;我们建设一个用于研究、验证和改进交易体系的平台。用户可以分析真实行情，构造模拟行情，比较传统策略和 AI 决策，查看每次判断及其结果。&lt;/p&gt;&#xA;&lt;p&gt;架构以 &lt;strong&gt;Hikyuu 的 C++ 量化能力为基础，Python 负责组件装配、研究实验和 AI 集成&lt;/strong&gt;。我们采用 Qlib 风格的配置和实验组织方式，并借鉴事件时间管理、策略目标与执行分工的设计。按接口优先扩展已有功能，现有接口不满足需求时再针对具体问题扩展底层。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>职能分析与架构设计（研究验证版）</title>
+				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E6%8E%A2%E7%B4%A2%E7%A0%94%E7%A9%B6/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%AA%8C%E8%AF%81%E7%89%88/</link>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
+				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E6%8E%A2%E7%B4%A2%E7%A0%94%E7%A9%B6/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%AA%8C%E8%AF%81%E7%89%88/</guid>
+				<description>&lt;h1 id=&#34;职能分析与架构设计研究验证版&#34;&gt;职能分析与架构设计（研究验证版）&lt;/h1&gt;&#xA;&lt;h2 id=&#34;一用一个问题看懂这次调整&#34;&gt;一、用一个问题看懂这次调整&lt;/h2&gt;&#xA;&lt;p&gt;假设我们给均线策略加了一条规则，黄金急涨时暂停买入 A 股。回测显示最大回撤变小了。这个条件值得保留吗？&lt;/p&gt;&#xA;&lt;p&gt;先看它拦下了哪些买入，既看躲过的下跌，也看错过的上涨。再查当时黄金的数据是否已经到达。最后，用简单降低仓位的办法做一次对照，看看少承担一点风险能否取得相近的效果。&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>金融量化平台职能分析说明</title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/</guid>
 				<description>&lt;h2 id=&#34;一设计目的&#34;&gt;一、设计目的&lt;/h2&gt;&#xA;&lt;p&gt;《需求分析说明》提出了一个目标。我们希望借助 AI 快速提出、验证和调整策略，逐步形成一套有理论依据、经过验证、能够持续完善的交易体系。&lt;/p&gt;&#xA;&lt;p&gt;以均线策略为例，用户希望一次验证 100 组参数，挑出几组查看每笔交易，再把同一条策略放进实时模拟环境。要完成这件事，谁负责计算均线，谁负责运行策略，谁决定订单能否成交，谁把结果画在图上？&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>金融量化平台里程碑拆分说明</title>
 				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%87%8C%E7%A8%8B%E7%A2%91%E6%8B%86%E5%88%86%E8%AF%B4%E6%98%8E/</link>
-				<pubDate>Thu, 24 Dec 2026 06:09:19 +0000</pubDate>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
 				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%87%8C%E7%A8%8B%E7%A2%91%E6%8B%86%E5%88%86%E8%AF%B4%E6%98%8E/</guid>
 				<description>&lt;h2 id=&#34;一里程碑总览&#34;&gt;一、里程碑总览&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;第一步先做一个能用的行情分析工具。&lt;/strong&gt; 导入一只股票的历史数据，打开 K 线图，调整两条均线的周期，就能看到金叉和死叉出现在哪里。&lt;/p&gt;&#xA;&lt;p&gt;《需求分析说明》明确了我们希望解决的问题，《职能分析说明》划分了模块职责。本文按用户能实际完成的操作安排开发顺序。每个里程碑都交付一项可以独立演示、手工核对的新能力。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>金融量化平台里程碑拆分说明（Hikyuu版）</title>
+				<link>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%87%8C%E7%A8%8B%E7%A2%91%E6%8B%86%E5%88%86%E8%AF%B4%E6%98%8Ehikyuu%E7%89%88/</link>
+				<pubDate>Thu, 24 Dec 2026 13:27:28 +0000</pubDate>
+				<guid>https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%87%8C%E7%A8%8B%E7%A2%91%E6%8B%86%E5%88%86%E8%AF%B4%E6%98%8Ehikyuu%E7%89%88/</guid>
+				<description>&lt;h1 id=&#34;里程碑拆分说明hikyuu版&#34;&gt;里程碑拆分说明（Hikyuu版）&lt;/h1&gt;&#xA;&lt;p&gt;本版以 &lt;a href=&#34;https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1hikyuu%E7%89%88/&#34;&gt;Hikyuu 职能与架构设计&lt;/a&gt;和 &lt;a href=&#34;https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/m1-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1hikyuu%E7%89%88/&#34;&gt;M1 技术方案（Hikyuu版）&lt;/a&gt;为基础，保留&lt;a href=&#34;https://zmaibbs7.github.io/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%87%8C%E7%A8%8B%E7%A2%91%E6%8B%86%E5%88%86%E8%AF%B4%E6%98%8E/&#34;&gt;原里程碑说明&lt;/a&gt;作为历史方案。M1 至 M5 的用户目标不变，调整底层复用方式。以下是规划，具体能力以集成验证为准。&lt;/p&gt;&#xA;&lt;h2 id=&#34;一阶段总览&#34;&gt;一、阶段总览&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;阶段&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;用户完成的事情&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Hikyuu 路线新增工作&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;验收检查点&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;M1 数据、指标与图表&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;导入 Tick 或 K 线，查看不同周期和均线交叉&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;固定 Hikyuu 版本，验证数据桥接、市场时间、MA，提供 Python API 和图表&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;容器重启后数据保留，人工核对午休合成和交叉&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;M2 单策略回测&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;对单品种均线策略回测，查看信号、成交、理由和账户&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;接入 System、账户和模拟执行，统一时点、费用及账本记录&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;手算样例逐笔一致，同数据版本可重跑&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;M3 多参数并发&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;提交 100 组参数、筛选并复盘&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;复用只读行情，隔离每次运行组件和账户，实验管理保存配置&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;并行确实发生，逐组与串行一致&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;M4 AI 工具调用&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;用自然语言发起批量回测、筛选并打开结果&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;开放 MCP 或 Skill、记录工具调用和运行标识&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;AI 与界面同条件运行一致，结果可追溯&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;M5 实时模拟&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;以实时行情运行已验证策略和模拟账户&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;接入行情流、增量指标、恢复与模拟成交&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;相同录制输入可重放，状态和图表可恢复&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;阶段结束时由人核对该阶段交付。M1 到 M3 首先覆盖单品种传统策略，M4 是 AI 研究助手，M5 是实时模拟。跨品种、新闻、场景生成和 AI 独立决策在第六节安排专项验证。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>职能分析与架构设计（Hikyuu版） | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (23)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (7)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>职能分析与架构设计（Hikyuu版）</h1>
+    <div class="content"><h1 id="职能分析与架构设计hikyuu版">职能分析与架构设计（Hikyuu版）</h1>
+<h2 id="一目标与定位">一、目标与定位</h2>
+<p>我们建设一个用于研究、验证和改进交易体系的平台。用户可以分析真实行情，构造模拟行情，比较传统策略和 AI 决策，查看每次判断及其结果。</p>
+<p>架构以 <strong>Hikyuu 的 C++ 量化能力为基础，Python 负责组件装配、研究实验和 AI 集成</strong>。我们采用 Qlib 风格的配置和实验组织方式，并借鉴事件时间管理、策略目标与执行分工的设计。按接口优先扩展已有功能，现有接口不满足需求时再针对具体问题扩展底层。</p>
+<p>本文件是后续设计的工作基准。<a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/">需求分析</a>定义目标，<a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/">原职能分析</a>保留原有设计，<a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%87%8C%E7%A8%8B%E7%A2%91%E6%8B%86%E5%88%86%E8%AF%B4%E6%98%8E/">里程碑拆分</a>规定交付顺序。现有 <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/m1-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">M1 技术方案</a>中独立 C++ 后端等具体选型，需要在实施前按本方案重新核对，本文不直接改写原计划。</p>
+<h2 id="二总体架构">二、总体架构</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>用户 / AI 研究助手
+</span></span><span style="display:flex"><span>        │
+</span></span><span style="display:flex"><span>图表、实验、策略版本、复盘和应用接口
+</span></span><span style="display:flex"><span>        │
+</span></span><span style="display:flex"><span>Python 研究与编排
+</span></span><span style="display:flex"><span>  组件注册 / 配置 / 任务 / 记录 / MCP 或 Skill
+</span></span><span style="display:flex"><span>        │
+</span></span><span style="display:flex"><span>统一运行接口与 Hikyuu 适配
+</span></span><span style="display:flex"><span>        │
+</span></span><span style="display:flex"><span>Hikyuu C++ 核心及 Python 接口
+</span></span><span style="display:flex"><span>  行情与指标 / System 策略组件 / TradeManager 账户
+</span></span><span style="display:flex"><span>        │
+</span></span><span style="display:flex"><span>自有扩展
+</span></span><span style="display:flex"><span>  新闻与事件 / 场景生成 / 跨品种数据 / AI 决策 / 审计记录
+</span></span></code></pre></div><p>用户可以独立看行情和指标，也可以提交实验。一次实验指定数据、策略、账户和执行假设，由运行接口创建独立运行并返回记录。图表和 AI 工具读取同一套数据和结果。</p>
+<p>C++ 承担性能敏感的行情和交易计算。Python 管理组件配置、实验及 AI 调用。以注册名选择组件是我们要建设的能力。Hikyuu 现有的组件替换接口是实现基础，注册方式和可选组合由我们的适配层约定。</p>
+<h2 id="三职能与归属">三、职能与归属</h2>
+<table>
+	<thead>
+			<tr>
+					<th>职能</th>
+					<th>负责什么</th>
+					<th>归属和交付方式</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>数据管理</td>
+					<td>导入、校验、版本、查询行情和新闻，保存发生及可获取时间</td>
+					<td>自有数据服务对接 Hikyuu 数据接口</td>
+			</tr>
+			<tr>
+					<td>品种与市场规则</td>
+					<td>保存品种、时区、交易日历、交易时段及价格数量规则</td>
+					<td>复用 Hikyuu 支持的定义，补充数据和规则适配</td>
+			</tr>
+			<tr>
+					<td>K 线与指标</td>
+					<td>按周期整理行情、计算指标和交叉点，供图表与回测使用</td>
+					<td>优先复用 Hikyuu 的 C++ 数据和指标能力</td>
+			</tr>
+			<tr>
+					<td>策略</td>
+					<td>按指定事件或时点读取允许的信息，输出判断、目标和理由</td>
+					<td>通过 Hikyuu System 和信号等组件接入，复杂策略经适配层组织</td>
+			</tr>
+			<tr>
+					<td>账户与资金</td>
+					<td>管理资金、持仓、费用以及资金分配</td>
+					<td>Hikyuu TradeManager 和资金管理组件，可按支持的接口替换</td>
+			</tr>
+			<tr>
+					<td>运行与时间</td>
+					<td>指定运行区间、推进时点、提供可见数据、调度策略</td>
+					<td>以 Hikyuu 运行能力为基础，我们负责统一时间语义及适配</td>
+			</tr>
+			<tr>
+					<td>交易执行与模拟</td>
+					<td>解释策略目标、进行风控和模拟成交、反馈到账户</td>
+					<td>优先使用已有执行和成本模型，缺失规则再扩展</td>
+			</tr>
+			<tr>
+					<td>行情模拟</td>
+					<td>手工或随机生成虚拟品种、K 线、新闻和特殊事件</td>
+					<td>自有场景模块产出版本化数据，经适配器供运行和图表读取</td>
+			</tr>
+			<tr>
+					<td>研究与实验</td>
+					<td>保存假设、策略版本、运行配置、对照组和结论</td>
+					<td>Python 研究层，借鉴 Qlib 实验管理</td>
+			</tr>
+			<tr>
+					<td>AI 与工具</td>
+					<td>研究助手调用工具，AI 策略根据当时信息输出决定</td>
+					<td>独立 AI 模块和 MCP 或 Skill 适配，记录输入及输出</td>
+			</tr>
+			<tr>
+					<td>图表与复盘</td>
+					<td>展示行情、指标、新闻、信号、成交和原因</td>
+					<td>应用层查询持久化的运行记录</td>
+			</tr>
+	</tbody>
+</table>
+<p>Hikyuu 的 System 暴露信号、资金管理、交易管理器等组件设置接口，TradeManagerBase 定义了账户相关行为。替换组件需要满足其调用、状态、复制与重置约定。组件注册和适配是我们的建设工作。<a href="https://github.com/fasiondog/hikyuu/blob/5b3db8410eb23e7b49ddaa5b5d5a43e49a6a0d04/hikyuu_cpp/hikyuu/trade_sys/system/System.h">Hikyuu System 源码</a> · <a href="https://github.com/fasiondog/hikyuu/blob/5b3db8410eb23e7b49ddaa5b5d5a43e49a6a0d04/hikyuu_cpp/hikyuu/trade_manage/TradeManagerBase.h">TradeManagerBase 源码</a></p>
+<h2 id="四主要工作链路">四、主要工作链路</h2>
+<p>以“黄金急涨时减少 A 股买入”为例。</p>
+<ol>
+<li>用户建立研究问题，选择均线基准策略和黄金过滤版本，指定 A 股可交易、黄金仅观察。</li>
+<li>数据服务固定两个品种、新闻、市场日历和数据版本。实验同时指定资金、费用、时间区间和成交假设。</li>
+<li>Python 编排层根据配置构造策略、账户与数据组件，通过适配器启动 Hikyuu 运行。</li>
+<li>到策略判断时点，策略读取已完成且可获取的行情、新闻和账户状态，输出目标或观望理由。</li>
+<li>执行流程检查账户、市场约束和风控，处理可成交部分。账户依实际结果更新，记录判断、委托、成交与持仓。</li>
+<li>图表显示金叉、黄金行情、过滤原因和成交。研究层比较两版收益、回撤、交易差异和运行条件。</li>
+</ol>
+<p>同一个信号被过滤、委托被拒绝或部分成交，都要能查看原因。目标、实际委托和成交分别记录，避免仅凭最终持仓推测过程。</p>
+<h2 id="五时间多品种与新闻">五、时间、多品种与新闻</h2>
+<p>每条数据保留事件发生时间和可获取时间。策略只读取当前判断时已经可获取的数据。K 线在完成后才能提供收盘价。不同市场分别使用各自的交易日历与时区。</p>
+<p>品种在实验中声明为观察或可交易。观察品种可参与指标和策略判断，执行层不对它提交交易。新闻可以先在约定的策略判断时点查询，新闻到达立刻触发判断的调度能力需要单独验证。</p>
+<p>同一时点的行情、新闻、账户更新和策略判断必须有固定顺序并记录。使用收盘信号后，订单的最早成交时点及 K 线内价格路径假设须随运行保存。Hikyuu 是否能覆盖所有异步场景，应通过集成样例确认；如果现有驱动不足，则在适配层或核心增加必要的事件调度能力。</p>
+<h2 id="六策略账户与插件">六、策略、账户与插件</h2>
+<p>每类组件定义输入、输出、配置和生命周期。注册中心负责按名称创建实例并检查所选组件与引擎的兼容性。策略、指标、资金管理、账户、数据源和 AI 决策可以逐步接入。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>实验配置 → 注册中心创建组件 → Hikyuu 适配器装配
+</span></span><span style="display:flex"><span>         → 运行 → 结果和过程记录 → 图表与研究
+</span></span></code></pre></div><p>账户只有一份权威状态。策略、资金管理和成交处理应访问同一个运行实例的账户。批量实验共享只读行情，各自持有策略状态和账户。账户插件除了买卖接口，还应正确实现余额与持仓读取、重置和复制。注册成功后需通过实际交易验证调用链。</p>
+<h2 id="七自定义行情与-ai">七、自定义行情与 AI</h2>
+<p>场景模块保存虚拟品种、K 线、时间周期、市场规则和新闻事件。对于随机生成，保存生成规则、版本、随机种子及最终数据。真实和模拟数据明确标识。同一场景可以用于多条策略和多次实验。</p>
+<p>AI 有两个独立角色。研究助手通过工具创建实验和查询结果。AI 决策组件在指定时点读取当时允许的信息，返回决定及说明，交由同一账户和模拟执行流程处理。保存模型版本、输入、输出、响应可用时间及失败原因。复盘原运行使用已保存的回答，重新请求模型形成新运行。</p>
+<h2 id="八研究记录与复盘">八、研究记录与复盘</h2>
+<p>研究问题关联多次实验。每次运行固定策略及插件版本、参数、数据与场景版本、时间范围、账户初始状态、费用和成交假设。结果包含指标、权益、交易记录以及每次判断的输入和理由。</p>
+<p>比较时先核对配置差异，再按品种、时间和触发事件查找第一个不同的判断。用户可以从图上的信号进入，查看当时可见行情、指标和新闻，再沿目标、风控、委托、成交、账户变化追踪。研究结论同时记录支持和失败的样本。</p>
+<h2 id="九与原方案的关系">九、与原方案的关系</h2>
+<table>
+	<thead>
+			<tr>
+					<th>方面</th>
+					<th>原职能分析</th>
+					<th>本版的明确方向</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>底层</td>
+					<td>划分公共 Core、账户、指标和撮合等职责</td>
+					<td>用 Hikyuu C++ 能力承接已有职能，通过适配层补齐</td>
+			</tr>
+			<tr>
+					<td>装配</td>
+					<td>策略和模块独立</td>
+					<td>Python 组件注册、配置和运行工厂统一装配</td>
+			</tr>
+			<tr>
+					<td>研究</td>
+					<td>保存策略版本和回测结果</td>
+					<td>以研究问题组织对照实验，并关联判断过程</td>
+			</tr>
+			<tr>
+					<td>市场与新闻</td>
+					<td>要求按时间对齐和避免未来数据</td>
+					<td>定义可获取时间、观察品种、决策快照与可追溯记录</td>
+			</tr>
+			<tr>
+					<td>场景与 AI</td>
+					<td>要求生成行情与记录 AI 决策</td>
+					<td>固定场景版本，分别定义研究助手和交易决策接口</td>
+			</tr>
+	</tbody>
+</table>
+<p>原设计中回测和实时模拟复用规则、指标与图表独立、每次运行账户隔离等原则继续适用。原 M1 方案的接口和部署选型需要围绕 Hikyuu 与 Python 编排重新细化，完成核对后再更新实施设计。</p>
+<h2 id="十按现有里程碑推进">十、按现有里程碑推进</h2>
+<table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th>本架构中的交付</th>
+					<th>验证方式</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>M1</td>
+					<td>导入行情、品种与时段、K 线、均线和图表</td>
+					<td>同一数据版本的均线与交叉点可手工核对</td>
+			</tr>
+			<tr>
+					<td>M2</td>
+					<td>单策略运行、账户、模拟交易及决策记录</td>
+					<td>重跑一致，能解释一次买入和一次未成交</td>
+			</tr>
+			<tr>
+					<td>M3</td>
+					<td>多组参数与独立账户、运行记录和比较</td>
+					<td>同一组参数单跑和并发运行的逐笔结果一致</td>
+			</tr>
+			<tr>
+					<td>M4</td>
+					<td>研究助手调用实验和查询工具</td>
+					<td>自然语言修改参数后可查看新旧版本差异</td>
+			</tr>
+			<tr>
+					<td>M5</td>
+					<td>实时行情驱动模拟账户并记录过程</td>
+					<td>用录制行情重放，定位首次差异</td>
+			</tr>
+	</tbody>
+</table>
+<p>多品种、新闻、模拟场景及 AI 决策按需求逐步接入，不因表中阶段自动视为已完成。</p>
+<h2 id="十一实施前需要验证的边界">十一、实施前需要验证的边界</h2>
+<ol>
+<li>用实际安装版本验证自定义 TradeManager 被策略、资金检查和买卖流程调用，并验证复制、重置与并发隔离。</li>
+<li>验证跨市场行情对齐、新闻在两根 K 线之间触发判断的能力，以及延迟数据处理。</li>
+<li>验证自定义品种与生成 K 线在指标、回测和图表中使用同一数据版本。</li>
+<li>验证模拟撮合、部分成交和风控记录能否覆盖复盘需求。</li>
+<li>测量 C++ 核心及 Python 回调在目标数据量下的性能，检查所选版本的构建与发布条件。</li>
+</ol>
+<p>这些是选定方向后的工程验证项，不能仅凭接口名称判定已经具备。探索过程保存在<a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E6%8E%A2%E7%B4%A2%E7%A0%94%E7%A9%B6/%E5%BC%80%E6%BA%90%E5%9B%9E%E6%B5%8B%E6%A1%86%E6%9E%B6%E5%A4%8D%E7%94%A8%E4%B8%8E%E6%8F%92%E4%BB%B6%E6%96%B9%E6%A1%88/">探索研究</a>。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

@@ -213,7 +213,7 @@
           
             <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
           
-            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (18)</a>
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (23)</a>
           
             <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
           
@@ -243,7 +243,62 @@
       
     </div>
     <h1>DoriBT</h1>
-    <div class="content"></div>
+    <div class="content"><h1 id="doribt-架构评测">DoriBT 架构评测</h1>
+<p>DoriBT 是面向 A 股和 ETF 研究的 bar 级回测框架。调用方提供行情、交易日历及证券资料，回测按历史规则推进只做多的现金账户。策略既可以在运行中读取账户状态再决策，也可以提前生成目标交给引擎回放。<a href="https://github.com/DorisLab/DoriBT/tree/31bb9cc41f80e811104109585761fb3b031379ee">GitHub 仓库</a> · <a href="https://dorislab.github.io/DoriBT/api-design.html">接口组织</a></p>
+<h2 id="基础架构与职能">基础架构与职能</h2>
+<table>
+	<thead>
+			<tr>
+					<th>职能</th>
+					<th>主要模块</th>
+					<th>职责</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>行情与市场规则</td>
+					<td><code>market</code></td>
+					<td><code>MarketData</code> 汇集日线或分钟线、日历、证券、历史规则和公司行动。行情事实包含交易状态与历史涨跌停价，规则可按证券及生效日期选择或覆盖。</td>
+			</tr>
+			<tr>
+					<td>策略与实验配置</td>
+					<td><code>research</code>、<code>runtime.Context</code></td>
+					<td>表达初始资金、费用、执行假设和策略参数。函数策略从 <code>Context</code> 读取已完成行情和账户视图，提交固定股数委托或目标。</td>
+			</tr>
+			<tr>
+					<td>回放与模拟券商</td>
+					<td><code>runtime</code></td>
+					<td><code>Backtest</code> 选择运行路径并推进 bar。模拟券商管理目标、委托、撮合、撤销和到期，结合交易状态、价格、容量和资源约束判定成交。</td>
+			</tr>
+			<tr>
+					<td>账户与计算内核</td>
+					<td><code>accounting</code>、<code>kernels</code></td>
+					<td>表达现金、冻结、持仓、可卖数量、费用及权益等账本状态。计算内核执行撮合和记账等运算，部分预计算目标可以走完整的 Numba 编译循环。</td>
+			</tr>
+			<tr>
+					<td>结果与复盘</td>
+					<td><code>reporting</code></td>
+					<td>统一返回 <code>BacktestResult</code>，包含账户序列、意图、委托、成交和运行来源，供统计与导出使用。</td>
+			</tr>
+	</tbody>
+</table>
+<p><a href="https://github.com/DorisLab/DoriBT/tree/31bb9cc41f80e811104109585761fb3b031379ee/src/doribt">源码目录</a> · <a href="https://dorislab.github.io/DoriBT/results.html">结果契约</a></p>
+<h2 id="主链路">主链路</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>调用方行情 + 日历 + 证券 + 日期化规则 + 公司行动
+</span></span><span style="display:flex"><span>                         ↓
+</span></span><span style="display:flex"><span>                 MarketData 校验与准备
+</span></span><span style="display:flex"><span>                         ↓
+</span></span><span style="display:flex"><span>  Backtest + RunConfig → 逐 bar 推进账户与模拟券商
+</span></span><span style="display:flex"><span>                         ↕
+</span></span><span style="display:flex"><span>           策略读取 Context，提交委托或目标
+</span></span><span style="display:flex"><span>           或由引擎读取预计算的仓位、权重目标
+</span></span><span style="display:flex"><span>                         ↓
+</span></span><span style="display:flex"><span>     意图 → 委托 → 成交 → 账户与估值 → BacktestResult
+</span></span></code></pre></div><p>按推荐的 <code>RunConfig</code> 路径，策略在 bar 完成后看到历史与账户状态。新委托最早在下一根 bar 执行，使用下一根开盘价作为参考，并用该 bar 的成交量限制模拟容量。一个目标可以产生多张委托，一张委托也可以有多次成交。同一组合内的证券共享现金，多组参数运行则各自拥有独立账户，并可复用准备好的行情。<a href="https://dorislab.github.io/DoriBT/execution-model.html">执行模型</a> · <a href="https://dorislab.github.io/DoriBT/scheduled-execution.html">预计算与批量回测</a></p>
+<h2 id="对自研交易系统的参考">对自研交易系统的参考</h2>
+<p>A 股市场规则适合独立于策略表达。把带有效期的交易规则、当日行情事实和可配置的成交假设分别作为输入，可以解释一笔订单为何被拒绝、部分成交或延后。例如，可卖数量来自账户与交收状态，涨跌停价来自历史市场事实，参与率和滑点来自模拟配置。</p>
+<p>账本可沿用意图、委托、成交三层记录，再附上行情指纹、策略参数和执行配置，方便追溯每笔交易。DoriBT 的成交精度以 bar 模型为边界，后续比较执行方案时应明确开盘参考价和整根 bar 成交量的使用时点。<a href="https://dorislab.github.io/DoriBT/minute-execution.html">分钟成交与滑点</a></p>
+</div>
   </article>
 
       </main>

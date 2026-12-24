@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>职能分析与架构设计（研究验证版） | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (23)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (7)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>职能分析与架构设计（研究验证版）</h1>
+    <div class="content"><h1 id="职能分析与架构设计研究验证版">职能分析与架构设计（研究验证版）</h1>
+<h2 id="一用一个问题看懂这次调整">一、用一个问题看懂这次调整</h2>
+<p>假设我们给均线策略加了一条规则，黄金急涨时暂停买入 A 股。回测显示最大回撤变小了。这个条件值得保留吗？</p>
+<p>先看它拦下了哪些买入，既看躲过的下跌，也看错过的上涨。再查当时黄金的数据是否已经到达。最后，用简单降低仓位的办法做一次对照，看看少承担一点风险能否取得相近的效果。</p>
+<p><strong>新版建议把一个研究问题、为它做过的多次实验、每次实验里的决策和成交连起来。</strong> 打开“黄金过滤是否有用”，就能看到当初为什么想到这条规则、试过哪些版本、哪些例子支持它、在哪些情况下它反而有害。以后调整策略，可以从上一次留下的疑问接着做。</p>
+<p>下面描述的是建议采用的目标架构。原有的<a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/">职能分析说明</a>按模块说明系统能做什么，本版沿着一次研究说明各模块怎样配合。设计目标见<a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/">需求分析说明</a>。</p>
+<h2 id="二和原方案相比具体改了什么">二、和原方案相比，具体改了什么</h2>
+<p>原方案已经把数据、指标、策略、风控、撮合和账户分开，也已经设计了共用内核、独立回测实例、AI 的两种角色和逐笔复盘。新版主要调整这些能力之间的联系。</p>
+<table>
+	<thead>
+			<tr>
+					<th>关注点</th>
+					<th>原方案已有的设计</th>
+					<th>新版进一步明确的分工</th>
+					<th>使用时的好处</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>研究从哪里开始</td>
+					<td>以策略版本为主，记录修改原因和回测结果</td>
+					<td>把研究问题单独保存。同一个问题可以同时比较多条策略、多个版本和多个场景</td>
+					<td>即使改用另一种策略，也能找到以前做过的验证</td>
+			</tr>
+			<tr>
+					<td>谁决定比较条件</td>
+					<td>用户核对时间、资金、费用和撮合规则</td>
+					<td>实验管理保存共同条件，逐项列出每次运行改了什么</td>
+					<td>一眼能看出收益差异是否混入了数据或费用变化</td>
+			</tr>
+			<tr>
+					<td>策略能看到什么</td>
+					<td>Core 按当前时间提供行情和新闻</td>
+					<td>对每次判断保存实际采用的数据版本、可用时点和触发原因</td>
+					<td>可以还原跨市场决策，查出误用未来数据或陈旧报价的地方</td>
+			</tr>
+			<tr>
+					<td>怎样解释没有买入</td>
+					<td>原有目标仓位、风控和成交记录支持逐笔追溯</td>
+					<td>从每次判断开始留记录，串起观望、目标、拦截、委托、成交和账户变化</td>
+					<td>没有成交的信号也能点开看原因</td>
+			</tr>
+			<tr>
+					<td>如何复用模拟行情</td>
+					<td>模拟模块生成并保存场景</td>
+					<td>给场景和虚拟品种编号，保存生成后的数据，支持从原场景复制出对照组</td>
+					<td>可以只修改新闻时间，或者只改变价格路径</td>
+			</tr>
+			<tr>
+					<td>AI 怎样参与</td>
+					<td>助手调用工具，决策模型接收当时输入</td>
+					<td>助手管理实验，决策模型在运行中回答问题。重放旧回答和重新询问分别记录</td>
+					<td>可以分清变化来自策略修改、市场变化还是模型回答变化</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="三系统整体怎么工作">三、系统整体怎么工作</h2>
+<p>从用户角度看，系统有三个常用入口。<strong>看行情</strong>可以直接查数据、算指标。<strong>做实验</strong>要先确定比较条件，再启动一组运行。<strong>查原因</strong>可以从一条信号、一笔成交或两个版本的差异进入。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>人或 AI 研究助手
+</span></span><span style="display:flex"><span>  ├─ 看行情 ──→ 数据、K 线、指标 ─────────────────→ 图表
+</span></span><span style="display:flex"><span>  ├─ 做实验 ──→ 研究问题 → 实验方案 → 一次或多次运行
+</span></span><span style="display:flex"><span>  │                                      │
+</span></span><span style="display:flex"><span>  │             历史数据或自定义场景 ──→ 回放时钟
+</span></span><span style="display:flex"><span>  │                                      ↓
+</span></span><span style="display:flex"><span>  │                              当时能看到的信息
+</span></span><span style="display:flex"><span>  │                                      ↓
+</span></span><span style="display:flex"><span>  │                              规则策略或 AI 决策
+</span></span><span style="display:flex"><span>  │                                      ↓
+</span></span><span style="display:flex"><span>  │                         目标、风控、委托与模拟撮合
+</span></span><span style="display:flex"><span>  │                                      ↓
+</span></span><span style="display:flex"><span>  │                              账户更新，供下次判断
+</span></span><span style="display:flex"><span>  │
+</span></span><span style="display:flex"><span>  └─ 查原因 ──→ 对比结果、图表、交割单 ←── 每次运行的过程记录
+</span></span><span style="display:flex"><span>                         ↓
+</span></span><span style="display:flex"><span>                 写下结论和下一个问题
+</span></span></code></pre></div><p>单次运行里面，时间不断向前走，持仓随成交变化。一次研究里面，可以同时运行多个版本，也可以过几天再补一组实验。<strong>研究进度和市场时间由不同模块管理。</strong> 研究助手可以查完整历史来提出假设，正在回测的策略只能看当时已经公开且本次允许使用的信息。</p>
+<h3 id="谁负责什么">谁负责什么</h3>
+<table>
+	<thead>
+			<tr>
+					<th>职能</th>
+					<th>它要回答的问题</th>
+					<th>主要产出</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>研究与实验管理</td>
+					<td>想验证什么，和谁比，怎样算有改进？</td>
+					<td>研究问题、基准、对照组、判断标准、结论</td>
+			</tr>
+			<tr>
+					<td>运行任务管理</td>
+					<td>这次具体跑哪版策略，用哪份数据？</td>
+					<td>固定下来的运行配置、进度、结果位置和失败原因</td>
+			</tr>
+			<tr>
+					<td>数据与市场规则</td>
+					<td>各品种何时开市，数据何时可用，交易受什么限制？</td>
+					<td>有来源和版本的行情、新闻、交易日历与规则</td>
+			</tr>
+			<tr>
+					<td>行情模拟</td>
+					<td>要构造什么品种，哪些事件和价格变化是假设的？</td>
+					<td>可重复使用的行情、事件和场景版本</td>
+			</tr>
+			<tr>
+					<td>K 线与指标</td>
+					<td>用哪些原始数据，按什么周期计算？</td>
+					<td>K 线、指标值、交叉标记及对应时间</td>
+			</tr>
+			<tr>
+					<td>运行引擎与公共内核 Core</td>
+					<td>时间走到哪里，先处理什么，什么时候请策略判断？</td>
+					<td>有顺序的事件、策略当时能读到的信息、调用记录</td>
+			</tr>
+			<tr>
+					<td>策略与 AI 决策</td>
+					<td>要不要行动，希望持有多少，依据是什么？</td>
+					<td>判断结果、目标和理由</td>
+			</tr>
+			<tr>
+					<td>交易执行与风控</td>
+					<td>还需要买卖多少，哪些限制生效了？</td>
+					<td>计划委托、风险检查、实际发出的委托和拦截原因</td>
+			</tr>
+			<tr>
+					<td>模拟撮合与账户</td>
+					<td>能成交多少，成交后还有多少现金和持仓？</td>
+					<td>成交记录、费用、余额、持仓和净值</td>
+			</tr>
+			<tr>
+					<td>复盘与展示</td>
+					<td>哪一步导致结果不同？</td>
+					<td>同一时间轴上的证据、差异清单、图表和交割单</td>
+			</tr>
+	</tbody>
+</table>
+<p>这些分工可以放在现有的单个 C++ 后端进程里。图表、AI 工具和批量任务通过应用接口使用同一套业务能力。每个表格行代表一项责任，部署时可以合在一起。</p>
+<h2 id="四从三个项目分别借鉴什么">四、从三个项目分别借鉴什么</h2>
+<h3 id="1-qlib-给研究过程留一份能接着用的记录">1. Qlib 给研究过程留一份能接着用的记录</h3>
+<p>Qlib 用 Experiment 归拢相关运行，用 Recorder 记录单次运行的参数、指标和文件。我们借鉴这套组织方式，再加上研究假设、反例和判断标准。这样，简单均线策略和 AI 策略也能围绕同一个问题做比较。<a href="https://qlib.readthedocs.io/en/latest/component/recorder.html">Qlib 实验管理文档</a> · <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/qlib/">项目评测</a></p>
+<p>建议在界面上按下面的关系组织记录。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>研究问题　黄金急涨时暂停买入，能否减少均线策略的损失？
+</span></span><span style="display:flex"><span>├─ 实验一　用同一段历史数据比较三种做法
+</span></span><span style="display:flex"><span>│  ├─ 运行 A　原均线策略
+</span></span><span style="display:flex"><span>│  ├─ 运行 B　均线策略加黄金过滤
+</span></span><span style="display:flex"><span>│  └─ 运行 C　均线策略固定降低买入比例
+</span></span><span style="display:flex"><span>├─ 实验二　固定参数，换一段没有参与调参的历史行情
+</span></span><span style="display:flex"><span>├─ 实验三　同一条黄金走势，分别配上 A 股下跌、横盘、上涨
+</span></span><span style="display:flex"><span>└─ 研究结论　哪些条件下有效，付出了什么代价，下一步还要验证什么
+</span></span></code></pre></div><p>实验开始前，先约定“急涨”的幅度、观察窗口、数据缺失时的做法，以及希望改善的指标。对照组 C 的买入比例可以用开发阶段的数据估算，使其平均仓位接近 B。进入验证阶段后固定比例，并报告各组实际平均仓位。这样就能看出，过滤规则带来的变化有多少可能与减少持仓有关。</p>
+<p>每次运行保存策略版本、参数、品种用途、行情和新闻版本、场景、资金、费用、触发时间及成交假设。多个运行可共用同一份只读行情和指标，分别维护账户、委托和策略状态。任务中途失败也要留下原因。用户修改旧版本后，生成一条带来源的新运行，旧结论仍能找到当时依据。</p>
+<p><strong>这样做的好处</strong>是让人分得清“调参时发现的现象”和“在另一段行情上再次观察到的现象”。同一个结论可以同时附上支持样本和失败样本。</p>
+<h3 id="2-nautilustrader-帮我们还原当时的市场">2. NautilusTrader 帮我们还原当时的市场</h3>
+<p>NautilusTrader 的回测设计将模拟时钟、事件处理、订单状态和账户更新连接起来。原方案已经采用共用 Core 的思路。新版进一步规定每次判断怎样形成一份能回看的现场记录。<a href="https://nautilustrader.io/docs/latest/concepts/backtesting/">NautilusTrader 回测文档</a> · <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/nautilustrader/">项目评测</a></p>
+<p>假设策略每逢 A 股 5 分钟 K 线完成时判断一次，黄金只供观察。下面所有时间均为北京时间。</p>
+<table>
+	<thead>
+			<tr>
+					<th>时间</th>
+					<th>发生了什么</th>
+					<th>策略能用什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>14:00</td>
+					<td>黄金上一根小时线结束，数据已到达</td>
+					<td>可以读取这根完整小时线</td>
+			</tr>
+			<tr>
+					<td>14:50</td>
+					<td>一件影响市场的事发生，新闻尚未发布</td>
+					<td>此时只能使用已到达的其他数据</td>
+			</tr>
+			<tr>
+					<td>14:55</td>
+					<td>A 股 5 分钟线结束，触发策略</td>
+					<td>可以看本根 A 股收盘价及黄金 14:00 的小时线，黄金 15:00 的收盘价仍未知</td>
+			</tr>
+			<tr>
+					<td>15:05</td>
+					<td>新闻到达系统</td>
+					<td>从这一刻起可用于后续判断。若配置了新闻触发，可立即判断，委托仍受交易时段限制</td>
+			</tr>
+	</tbody>
+</table>
+<p>因此，数据模块要区分<strong>事情发生的时间、数据可获取的时间</strong>，Core 再记录<strong>实际做决定的时间</strong>。新闻只有日期时，运行前要约定何时可用并标明假设。参考品种很久没有更新时，策略要能看见最近更新时间，并按预先约定选择继续使用或跳过本次判断。</p>
+<p>同一时点有多条数据时，建议先按固定次序处理该时点已到达的行情和旧委托回报，更新指标与账户，再把同一份快照交给策略。新委托从约定的下一个可成交时点开始处理。若策略依据刚完成的 K 线做判断，已经过去的盘中高低价就不能用来给新单成交。</p>
+<p>运行记录可以保存数据版本、行号或事件编号，加上本次使用的关键值。只要原始版本仍可读取，就能重建当时的画面，避免每次判断都复制整段历史。对 AI 则另存实际发送的输入，方便核对经过筛选、归纳后模型究竟读到了什么。</p>
+<h3 id="3-wondertrader-帮我们分清判断和执行">3. WonderTrader 帮我们分清判断和执行</h3>
+<p>WonderTrader 的 CTA 策略通过上下文读取信息、设置目标仓位，执行模块负责向目标靠近。我们沿用原方案的目标仓位设计，把每个中间结果都关联到触发它的那一次判断。<a href="https://github.com/wondertrader/wondertrader">WonderTrader 项目说明</a> · <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%87%8F%E5%8C%96%E9%A1%B9%E7%9B%AE%E8%AF%84%E6%B5%8B/trading-engine/wondertrader/">项目评测</a></p>
+<p>沿用黄金过滤的例子，假设同一时刻出现均线金叉，两个版本都持有 300 股，当前都没有未完成委托。</p>
+<table>
+	<thead>
+			<tr>
+					<th>环节</th>
+					<th>A 版，原均线策略</th>
+					<th>B 版，增加黄金过滤</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>指标</td>
+					<td>发生金叉</td>
+					<td>发生金叉</td>
+			</tr>
+			<tr>
+					<td>判断</td>
+					<td>希望持有 1,000 股</td>
+					<td>黄金涨幅达到阈值，本次不新增买入</td>
+			</tr>
+			<tr>
+					<td>执行</td>
+					<td>还需买入 700 股，风控通过</td>
+					<td>保留已有 300 股</td>
+			</tr>
+			<tr>
+					<td>撮合</td>
+					<td>假设成交量受限，仅成交 400 股</td>
+					<td>本次没有新委托</td>
+			</tr>
+			<tr>
+					<td>账户</td>
+					<td>持有 700 股，另查剩余委托状态</td>
+					<td>持有 300 股</td>
+			</tr>
+	</tbody>
+</table>
+<p>从最终持仓看，两版差了 400 股。点开过程才知道，B 版过滤了这次信号，A 版还有 300 股买入需求未实现。如果只比较成交记录，B 版连一笔可点击的交易都没有。</p>
+<p>因此，图表要能点开<strong>每次判断</strong>。策略可以说“维持原计划”“暂停新增买入”“把目标调到零”。有旧委托时，暂停新增和撤掉旧单要分别表达。执行模块核对现有持仓与有效委托，风控检查用户限制，市场规则检查申报条件，撮合决定成交量，账户按成交记账。下一次判断再读取更新后的状态。</p>
+<h2 id="五需要我们自己补上的能力">五、需要我们自己补上的能力</h2>
+<h3 id="1-把自定义-k-线做成可以反复使用的品种">1. 把自定义 K 线做成可以反复使用的品种</h3>
+<p>用户可以自己画一段 K 线，让系统按规则生成，也可以从真实历史复制一段再修改。建议把“品种”和“场景”分开保存。</p>
+<ul>
+<li><strong>品种</strong>说明这条价格序列代表什么，包括名称、时区、交易时段、价格单位，以及模拟交易需要的数量和成交规则。每次实验再指定它是仅供观察还是允许交易。</li>
+<li><strong>场景</strong>说明这一次发生什么，包括各品种的价格路径、新闻何时出现、哪些区间由人工修改，以及随机种子、生成规则版本和最终生成的数据。</li>
+</ul>
+<p>例如先固定黄金急涨和 A 股下跌的路径，只把新闻到达时间从收盘前改成收盘后。再固定新闻时间，让 A 股分别下跌、横盘和上涨。前一组检验消息到达时间的影响，后一组寻找策略依赖的市场反应。一次只改一个条件，图上标出改动区间，同时保留原始场景。</p>
+<p>模拟行情用于检验假设成立或失效的条件。若一条价格路径由我们手工设定，研究结论就要注明这个前提。历史结果与模拟结果分别展示。</p>
+<h3 id="2-让-ai-的两个角色各自拿到合适的信息">2. 让 AI 的两个角色各自拿到合适的信息</h3>
+<table>
+	<thead>
+			<tr>
+					<th>角色</th>
+					<th>能读什么</th>
+					<th>可以做什么</th>
+					<th>需要留下什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>研究助手</td>
+					<td>用户指定的研究资料、历史行情和已完成的实验</td>
+					<td>通过 MCP 或 Skill 创建对照组、运行策略、查差异、打开图表</td>
+					<td>本次修改内容、调用参数和对应运行编号</td>
+			</tr>
+			<tr>
+					<td>策略决策者</td>
+					<td>Core 在当时提供的行情、指标、新闻、持仓和允许的历史窗口</td>
+					<td>给出判断或仓位目标，交给相同的风控和模拟执行流程</td>
+					<td>实际输入、模型和提示词版本、回答、说明及回答可用时间</td>
+			</tr>
+	</tbody>
+</table>
+<p>复盘旧运行时读取原回答。重新提问或改变输入时另建一次运行。若回答超时、内容无法识别或返回时旧快照已经过期，就按实验预先约定的规则处理，并在图上显示原因。对历史敏感的实验还要注明模型可能从训练资料中知道后续事件，单靠限制输入窗口只能约束系统提供的信息。</p>
+<h3 id="3-比较两个版本时从第一次分歧看起">3. 比较两个版本时，从第一次分歧看起</h3>
+<p>优先按品种、触发事件和时间对齐两次运行，依次比较可见数据、指标、判断、目标、风控、委托、成交和账户。如果一边缺少一次触发，先显示缺失的事件。两边的账户一旦出现差异，后面的许多交易都可能受它影响。复盘界面先展示第一处差异，再允许沿时间轴向后查看。</p>
+<p>用户最后可以留下这样一条结论模板，方便下一轮研究接着用。</p>
+<blockquote>
+<p>在哪些样本中，哪条规则改变了哪些决定？它减少了什么损失，又错过了什么机会？换到什么环境后结论失效？下一次只改哪个条件？</p>
+</blockquote>
+<h2 id="六怎样在已有架构上逐步实现">六、怎样在已有架构上逐步实现</h2>
+<p>沿用 <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/m1-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">M1 技术选型与架构设计</a>里的模块化单体。数据、市场规则、K 线和指标继续由 C++ 模块提供，应用层安排任务和查询。研究记录引用已有数据版本。后续可以先用进程内函数传递有顺序的事件，再根据实际负载决定是否需要拆分服务。</p>
+<table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th>这一阶段加什么</th>
+					<th>用户怎样判断它有用</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>M1 数据与图表</td>
+					<td>在行情查询与交叉标记中带上品种、数据版本、周期和时间含义</td>
+					<td>点开金叉能核对前后两根 K 线和均线值</td>
+			</tr>
+			<tr>
+					<td>M2 单策略回测</td>
+					<td>先做最小运行记录、时钟、决策记录、模拟委托和账户</td>
+					<td>同一条策略重跑结果一致，点开没成交的信号也能看到原因</td>
+			</tr>
+			<tr>
+					<td>M3 多参数回测</td>
+					<td>让研究问题关联多组运行，复用只读输入，隔离可变状态，显示配置差异</td>
+					<td>100 组中任选一组单独重跑，可以和原记录逐笔核对</td>
+			</tr>
+			<tr>
+					<td>M4 AI 工具调用</td>
+					<td>开放复制实验、调整参数、查询差异和图表定位</td>
+					<td>AI 改过什么、影响了哪几笔判断，用户可以逐项核查</td>
+			</tr>
+			<tr>
+					<td>M5 实时模拟</td>
+					<td>用实际到达的行情推进同一套策略与模拟账户，保留到达顺序</td>
+					<td>录下一个交易日后重放，找出与实时模拟首次不一致的位置</td>
+			</tr>
+	</tbody>
+</table>
+<p>按<a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E9%87%8C%E7%A8%8B%E7%A2%91%E6%8B%86%E5%88%86%E8%AF%B4%E6%98%8E/">原里程碑</a>，M4 交付的是研究助手调用工具。多品种、新闻、自定义场景和 AI 直接决策属于后续扩展，建议在 M2 能稳定重放后，先选一个观察品种和一条可手算的消息做小规模验证，再逐步引入更多场景。</p>
+<p><strong>检验新版架构的第一道题</strong>，可以用两份完全相同的行情，把同一条新闻分别设为 14:54 和 15:05 可用。策略约定在 14:55 金叉时检查该新闻，看到就暂停买入。两次运行在新闻到达前的判断应一致，14:55 的判断应出现预期差异。点开差异要能看见新闻时间、策略理由、后续委托及账户变化。这个小实验就能同时检查研究对照、时间控制和交易追溯是否配合正确。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

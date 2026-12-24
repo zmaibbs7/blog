@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>开源回测框架复用与插件方案 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (23)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (7)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>开源回测框架复用与插件方案</h1>
+    <div class="content"><h1 id="开源回测框架复用与插件方案">开源回测框架复用与插件方案</h1>
+<p><strong>建议先验证 Hikyuu 的 C++ 核心和 Python 绑定，上层采用 Qlib 风格的配置和实验管理。</strong> 如果把范围限定在此前重点研究的三个项目，C++ 路线优先选 WonderTrader + wtpy。如果允许事件调度、撮合、账户由 Rust 负责，且新闻必须在任意时刻独立触发交易，优先验证 NautilusTrader。</p>
+<p>这份判断依据公开接口和源码。这里把“核心用 C++”理解为回放和交易计算由 C++ 承担，把“账户可注册”理解为能替换资金、持仓和结算行为。若只需要为每次运行设置不同的初始资金、费用和持仓，账户配置即可解决，选型会简单很多。以下是供<a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%AF%B4%E6%98%8E/%E6%8E%A2%E7%B4%A2%E7%A0%94%E7%A9%B6/%E8%81%8C%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%AA%8C%E8%AF%81%E7%89%88/">研究验证版架构</a>验证的候选方案，尚未做集成或性能实测。</p>
+<h2 id="一在-nautilustrader-上包一层能做到什么">一、在 NautilusTrader 上包一层，能做到什么</h2>
+<p>可以。研究人员写一份配置，Python 读取它，创建策略，添加市场、品种和数据，调用 NautilusTrader 回测，把结果交给实验管理。规则、预先算好的模型预测和 AI 决策都可以成为策略输入。NautilusTrader 也有自定义数据机制，新闻适合走这条路径。需要由我们定义新闻何时可见、是否触发判断，以及模型回答何时允许使用。<a href="https://nautilustrader.io/docs/latest/concepts/architecture/">架构</a> · <a href="https://nautilustrader.io/docs/latest/concepts/data/">数据与新闻</a> · <a href="https://nautilustrader.io/docs/latest/concepts/backtesting/">回测</a></p>
+<p>这条路线的代价在底层。当前官方架构中 Python 接口调用 Rust 实现。可以用 C++ 写指标或模型，但内核的语言仍是 Rust。账户支持配置和部分自定义计算，例如保证金模型。若希望任意替换整套账户状态更新逻辑，还要确认订单、组合、风险检查都读取新账户。单在 Python 注册一个同名类无法确保内核调用它。<a href="https://nautilustrader.io/docs/latest/concepts/accounting/">账户模型</a></p>
+<p>同样，Qlib 的配置能按类名、模块和参数创建组件。标准回测入口会根据初始资金或持仓配置创建 Account。我们可以复用它的实验记录能力，独立设计插件接口。把另一个回测器强行放进 Qlib 的默认交易循环，会多出一套时间和账户的协调工作。<a href="https://qlib.readthedocs.io/en/latest/component/workflow.html">Qlib 工作流</a> · <a href="https://github.com/microsoft/qlib/blob/main/qlib/backtest/__init__.py">账户创建源码</a> · <a href="https://qlib.readthedocs.io/en/latest/component/recorder.html">Recorder</a></p>
+<h2 id="二为什么增加-hikyuu-作为候选">二、为什么增加 Hikyuu 作为候选</h2>
+<table>
+	<thead>
+			<tr>
+					<th>路线</th>
+					<th>已核对的扩展点</th>
+					<th>对我们最有影响的限制</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Hikyuu + Python</td>
+					<td>C++ 的 System 可设置交易管理器，Python 暴露对应基类和买卖回调，可以给自定义证券写入 K 线</td>
+					<td>交易管理器涉及买卖和记账，接口较宽。跨市场事件顺序、部分成交和独立新闻触发需要用样例核对</td>
+			</tr>
+			<tr>
+					<td>WonderTrader + wtpy</td>
+					<td>C++ 回测、Python 策略、扩展历史行情加载器、目标仓位</td>
+					<td>CTA 回测器自身维护持仓和盈亏。整套账户替换要深入检查内部调用</td>
+			</tr>
+			<tr>
+					<td>NautilusTrader + Python</td>
+					<td>Rust 事件内核、策略、行情和自定义事件、可配置市场</td>
+					<td>适合接受 Rust 核心的方案。整套账户替换需要另外验证</td>
+			</tr>
+			<tr>
+					<td>直接改 Qlib</td>
+					<td>Python 工作流、研究记录、策略和执行器</td>
+					<td>需要接入 C++ 回放，并明确账户和时间由谁负责，首版改动较多</td>
+			</tr>
+	</tbody>
+</table>
+<p>Hikyuu 最值得验证的点是交易管理器的替换路径。C++ 的 TradeManagerPtr 指向 TradeManagerBase，System 提供 setTM。Python 绑定暴露 TradeManager，并把部分虚函数调用转回 Python。可以先用现有账户，遇到新规则时再决定是换费用计算、仓位规则，还是整套账户。生产性能敏感的逐笔处理优先保留在 C++。核对基于源码快照 5b3db84，安装包需要再确认接口是否一致。<a href="https://github.com/fasiondog/hikyuu/blob/5b3db8410eb23e7b49ddaa5b5d5a43e49a6a0d04/hikyuu_cpp/hikyuu/trade_sys/system/System.h">C++ System</a> · <a href="https://github.com/fasiondog/hikyuu/blob/5b3db8410eb23e7b49ddaa5b5d5a43e49a6a0d04/hikyuu_cpp/hikyuu/trade_manage/TradeManagerBase.h">账户基类</a> · <a href="https://github.com/fasiondog/hikyuu/blob/5b3db8410eb23e7b49ddaa5b5d5a43e49a6a0d04/hikyuu_pywrap/trade_manage/_TradeManager.cpp">Python 交易管理器</a> · <a href="https://github.com/fasiondog/hikyuu/blob/5b3db8410eb23e7b49ddaa5b5d5a43e49a6a0d04/hikyuu_pywrap/_Stock.cpp">自定义行情</a></p>
+<p>如果首版只研究基于目标仓位的策略，账户沿用引擎实现，WonderTrader 也合适。wtpy 的扩展加载器可以交付历史 K 线和 Tick。接入已有行情仓库和生成行情时，要处理品种代码、时段和价格口径。新闻可在每次策略判断时查询截至当时的可用消息。若要求新闻到达立刻唤醒策略，需另外验证调度入口。<a href="https://github.com/wondertrader/wtpy/blob/master/wtpy/WtBtEngine.py">wtpy 回测入口</a> · <a href="https://github.com/wondertrader/wtpy/blob/master/wtpy/ExtModuleDefs.py">行情扩展接口</a> · <a href="https://github.com/wondertrader/wondertrader/blob/master/src/WtBtCore/CtaMocker.cpp">CTA 回测源码</a></p>
+<h2 id="三上层如何做成可注册的组件">三、上层如何做成可注册的组件</h2>
+<p>下面是建议给用户的配置样式。插件名由我们定义，运行前由适配器检查引擎是否支持所选组合。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-yaml" data-lang="yaml"><span style="display:flex"><span><span style="color:#f92672">experiment</span>: <span style="color:#ae81ff">gold_filter</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">engine</span>: <span style="color:#ae81ff">hikyuu</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">market</span>:
+</span></span><span style="display:flex"><span>  <span style="color:#f92672">source</span>: <span style="color:#ae81ff">scenario_v1</span>
+</span></span><span style="display:flex"><span>  <span style="color:#f92672">observe</span>: [<span style="color:#ae81ff">GOLD]</span>
+</span></span><span style="display:flex"><span>  <span style="color:#f92672">trade</span>: [<span style="color:#ae81ff">STOCK_A]</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">strategy</span>:
+</span></span><span style="display:flex"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">ma_gold_filter</span>
+</span></span><span style="display:flex"><span>  <span style="color:#f92672">params</span>: {<span style="color:#f92672">fast</span>: <span style="color:#f92672">5, slow</span>: <span style="color:#ae81ff">20</span>}
+</span></span><span style="display:flex"><span><span style="color:#f92672">account</span>:
+</span></span><span style="display:flex"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">cash_a_share</span>
+</span></span><span style="display:flex"><span>  <span style="color:#f92672">params</span>: {<span style="color:#f92672">initial_cash</span>: <span style="color:#ae81ff">100000</span>}
+</span></span><span style="display:flex"><span><span style="color:#f92672">trigger</span>: <span style="color:#ae81ff">stock_bar_close</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">record</span>: <span style="color:#ae81ff">decisions_and_trades</span>
+</span></span></code></pre></div><ol>
+<li><strong>Python 负责装配。</strong> 按名字找到工厂，检查参数，为每次运行创建独立实例。注册组件时声明支持哪些引擎、行情粒度和触发方式。能力缺失就指出缺的是哪项。</li>
+<li><strong>适配器负责连接。</strong> 将策略、账户和行情交给所选框架真正调用的入口。第一版只实现一个引擎适配器。Python 名字可以指向编译好的 C++ 组件。</li>
+<li><strong>引擎负责推进一次运行。</strong> 只保留一个回放时钟和一套权威账本。风控和下次策略判断都读取同一份余额与持仓。研究层只读结果。</li>
+<li><strong>研究层负责比较。</strong> 记录配置、数据版本、当时可见的信息、决策理由和成交。可接 Qlib Recorder，也可以先沿用本地记录。图表和 AI 工具按运行编号查同一份结果。</li>
+</ol>
+<h2 id="四哪些需求还要我们做">四、哪些需求还要我们做</h2>
+<table>
+	<thead>
+			<tr>
+					<th>需求</th>
+					<th>最小改动办法</th>
+					<th>需要单独验证的边界</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>传统策略与并发参数研究</td>
+					<td>复用底层策略和指标，外层分发独立运行</td>
+					<td>同一组参数单跑和批量跑结果一致，虚拟品种和账户互不污染</td>
+			</tr>
+			<tr>
+					<td>多品种、跨品种</td>
+					<td>先只交易 A 股，按可用时间查询黄金，保留数据时间</td>
+					<td>两个市场都交易时，再验证共享资金、异步开闭市和估值</td>
+			</tr>
+			<tr>
+					<td>新闻与 AI</td>
+					<td>先在指定判断时点查询新闻，AI 回答按实际可用时间交付</td>
+					<td>盘中独立触发、迟到回答和订单回报的先后顺序</td>
+			</tr>
+			<tr>
+					<td>自定义 K 线</td>
+					<td>生成器保存最终数据，适配器按普通品种导入</td>
+					<td>验证交易日历、合成周期、模拟成交和图表使用同一数据版本</td>
+			</tr>
+			<tr>
+					<td>复盘、MCP 与图表</td>
+					<td>复用已有设计的应用接口，增加实验和决策查询</td>
+					<td>只拿成交报表会漏掉观望、过滤和拒绝的原因</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="五决定是否采用它的最小实验">五、决定是否采用它的最小实验</h2>
+<p>先用 Hikyuu 做一个可手算的小样例。采用同一条均线策略、一个可交易虚拟品种、一条仅供观察的黄金行情和一条新闻。满足下面条件再扩大开发。</p>
+<ul>
+<li>只换配置就能切换策略与账户。让第二种账户冻结一部分资金，检查下一笔可买数量、成交、余额和下一次策略读数同时变化。确认插件真的参与了交易。</li>
+<li>将新闻可用时间从 14:54 改为 15:05。14:55 的策略判断应按预期改变。再把消息放在两根 K 线之间，单独测试立即触发，记录实际触发时点。</li>
+<li>保存并重放同一份自定义行情，核对指标、观望原因、目标和成交。再用更细行情检查同一根 K 线内先止盈或先止损的假设。</li>
+<li>对同一组输入分别单跑和并发运行，核对账户隔离。测量全部使用 C++ 与每根 K 线回调 Python 的耗时差异。</li>
+</ul>
+<p>若账户能替换，新闻只需定时读取，优先沿用 Hikyuu。若账户使用默认实现，主要需求变为 CTA 目标仓位和已有行情接入，转向 WonderTrader。若必须支持任意新闻即时驱动、跨市场订单事件和复杂撮合，可以接受 Rust 时优先试 NautilusTrader。若 C++ 和独立事件驱动都必须满足，先验证现有框架的外部驱动接口，必要时只补时间调度这一层，并检查原引擎能否被逐步推进。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>
