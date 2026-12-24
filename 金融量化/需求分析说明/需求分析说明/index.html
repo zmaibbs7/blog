@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>需求分析说明 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (16)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (6)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>需求分析说明</h1>
+    <div class="content"><h1 id="金融量化平台需求分析说明">金融量化平台需求分析说明</h1>
+<h2 id="一我们为什么要做这个软件">一、我们为什么要做这个软件</h2>
+<p>我们已经研究过不少优秀的量化项目和架构设计。接下来需要明确，我们希望用这个软件解决什么问题。</p>
+<p>交易中经常会有一些想法，例如“均线金叉时买入”，或者“黄金上涨时观察股票市场的变化”。但从产生想法到写出策略、准备数据、完成回测，再到看懂结果，往往需要花费很多时间。即使回测收益不错，我们也不一定知道每笔交易为什么发生，更不知道策略遇到历史中少见的行情会怎样。</p>
+<p>我们的最终目标，是借助 AI 快速提出、验证和调整策略，逐步形成一套有理论依据、经过验证、可以持续完善的交易体系。</p>
+<p>这里说的体系，不只是几个买卖指标的组合，还包括策略为什么可能有效、适合什么市场环境、可能遇到哪些风险，以及什么时候应当调整或停止使用。</p>
+<p>例如，永久投资组合通过配置不同类型的资产，希望在不同经济环境下分散风险。它为资产配置提供了一种解释思路，但资产之间的关系并非永远不变，也不能保证持续盈利。我们希望建立的交易体系同样需要有自己的理论依据，并不断接受数据和实际结果的检验。</p>
+<p>当我们理解策略的逻辑和可能的回撤，就可以更冷静地面对亏损和盈利，判断结果是否仍在原有预期之内。</p>
+<h2 id="二我们希望如何使用它">二、我们希望如何使用它</h2>
+<p>理想的使用过程很简单。</p>
+<ol>
+<li>用自然语言向 AI 描述一个交易想法。</li>
+<li>与 AI 讨论，明确策略的规则、使用的数据和交易品种。</li>
+<li>让 AI 调用量化工具，生成或调整策略并进行回测。</li>
+<li>在 K 线图上查看指标、信号、交易位置和收益表现。</li>
+<li>查看每一笔交易的原因，找出策略的问题。</li>
+<li>调整策略，再用历史行情和模拟行情验证。</li>
+<li>保存并比较不同版本，逐步完善策略和背后的理论。</li>
+</ol>
+<p>软件需要让这个过程足够直观，让用户提出的想法能够尽快变成可以观察、验证和讨论的结果。</p>
+<h2 id="三软件需要具备的能力">三、软件需要具备的能力</h2>
+<h3 id="1-快速回测和多品种支持">1. 快速回测和多品种支持</h3>
+<p>软件需要能快速回测传统量化策略，支持多个品种的数据和交易。为了满足计算速度和并发需求，底层回测核心采用 C++ 或 Rust 实现，具体语言留待技术设计决定。</p>
+<p>回测开始之前，用户或策略需要明确选择参与联动的品种，避免加载大量无关数据导致回测变慢。对于选中的品种，可以按策略需要选择仅作为观察和判断的参考，或者也参与交易。</p>
+<p>例如，回测 A 股策略时选择黄金联动，系统就应当在对应时间使用黄金的真实历史价格。策略既可以只参考黄金走势决定是否买卖 A 股，也可以同时交易 A 股和黄金。</p>
+<h3 id="2-真实历史新闻和市场数据">2. 真实历史新闻和市场数据</h3>
+<p>历史回测需要支持真实的每日新闻和多品种行情，让策略可以结合当时发生的事件进行判断。查看结果时，用户能够把新闻、行情变化和策略交易放在同一时间线上理解。</p>
+<p>回测只能使用在当时已经能够获得的信息，不能让策略提前看到未来价格或未来才发布的新闻。不同品种的交易时间可能不同，系统需要按各自实际时间对齐数据。</p>
+<h3 id="3-特殊事件和模拟行情">3. 特殊事件和模拟行情</h3>
+<p>除了历史行情，我们还希望验证策略在假设情境中的表现。</p>
+<p>软件需要将新闻和可能引发的市场波动抽象为可复用的特殊事件，例如突发利空、跳空下跌或连续上涨。用户可以自由组合这些事件，将它们加入手动设计或自动随机生成的 K 线，再用生成的行情回测策略。</p>
+<p>真实历史数据和模拟数据需要明确标识。模拟场景应当能够保存和重复使用，方便比较不同策略在同一情境下的表现。事件与价格变化的关系是一种模拟设定，不能当作对真实市场反应的保证。</p>
+<h3 id="4-向-ai-开放量化能力">4. 向 AI 开放量化能力</h3>
+<p>回测、行情查询、指标计算、事件模拟和图表展示等能力，需要封装成统一且易于调用的 MCP 或 Skill。AI 可以根据用户的要求调用这些能力，完成策略生成、运行、分析和调整。</p>
+<p>用户不必了解每个底层接口，也应当能够通过对话看到策略具体做了什么、使用了哪些数据，以及回测结果。</p>
+<h3 id="5-在-k-线图上直观展示">5. 在 K 线图上直观展示</h3>
+<p>软件需要在 K 线图上展示策略所使用的指标，以及策略产生的信号和实际成交位置。新闻和特殊事件也应能在对应时间被查看。</p>
+<p>例如，用户提出“金叉时做多”，图表应标出所有符合条件的金叉位置，并展示哪些信号产生了实际交易。用户可以结合图表检查策略规则是否符合自己的想法。</p>
+<h3 id="6-支持-ai-直接作出交易决定">6. 支持 AI 直接作出交易决定</h3>
+<p>除了让 AI 帮助编写传统策略，我们还希望让 AI Agent 自己参与策略决策。用户可以约定输入内容或数据结构，例如行情、指标、新闻和当前持仓，由 AI 生成买入、卖出或持有等决定，再放入回测中检验。</p>
+<p>这一能力需要从传统策略和回测核心中解耦，以便独立启用、关闭或替换。系统应保存 AI 当时收到的输入、给出的决定和它提供的理由，供复盘使用。AI 给出的理由是模型生成的说明，不应直接视为对其内部决策过程的完整证明。</p>
+<p>本需求覆盖 AI 决策的回测，实盘自动下单留待单独设计。</p>
+<h3 id="7-记录交易理由和策略版本">7. 记录交易理由和策略版本</h3>
+<p>选择一个策略后，用户应能在 K 线图或历史交割单中查看每笔交易为什么发生，包括当时的行情、指标、相关事件、策略触发条件、决策说明和成交结果。对于 AI 决策，应展示已保存的输入和 AI 提供的说明。</p>
+<p>软件还需要保存策略版本和对应回测结果，让用户能够在相同条件下比较调整前后的收益、回撤、交易次数和具体交易差异。</p>
+<h2 id="四ai-的两种角色">四、AI 的两种角色</h2>
+<table>
+	<thead>
+			<tr>
+					<th>角色</th>
+					<th>主要作用</th>
+					<th>例子</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>策略研究助手</td>
+					<td>与用户讨论想法，调用工具生成、修改和验证策略</td>
+					<td>帮我回测均线金叉策略，并找出亏损较多的交易</td>
+			</tr>
+			<tr>
+					<td>策略决策者</td>
+					<td>根据给定的行情、新闻、持仓等信息作出买卖决定</td>
+					<td>根据今天的数据决定买入、卖出还是持有</td>
+			</tr>
+	</tbody>
+</table>
+<p>这两种角色可以分别使用。传统策略也可以在没有 AI 参与交易决策的情况下独立回测。</p>
+<h2 id="五典型使用场景">五、典型使用场景</h2>
+<h3 id="场景一一句话验证策略">场景一：一句话验证策略</h3>
+<p>用户说：“帮我测试 5 日均线上穿 20 日均线时买入，死叉时卖出。”</p>
+<p>AI 与用户确认必要条件后生成策略并运行回测。K 线图展示均线、金叉、死叉和成交位置，结果展示收益、回撤等信息。用户可以检查图上的行为是否符合自己的想法。</p>
+<h3 id="场景二验证跨品种联动">场景二：验证跨品种联动</h3>
+<p>用户说：“我想看看黄金大幅上涨时，A 股的表现怎么样。”</p>
+<p>回测前选择 A 股和黄金。系统按时间加载两个品种的真实历史行情。用户可以把黄金当作观察 A 股的参考，也可以让策略同时交易两个品种。</p>
+<h3 id="场景三结合真实新闻复盘">场景三：结合真实新闻复盘</h3>
+<p>用户说：“帮我看看过去发生重大新闻时，我的策略是怎么处理的。”</p>
+<p>系统在历史行情的对应时间展示新闻、已选品种的价格变化和策略交易。用户可以查看策略当时能够获得的信息，并判断交易是否符合预期。</p>
+<h3 id="场景四模拟特殊行情">场景四：模拟特殊行情</h3>
+<p>用户说：“假设市场连续下跌，又突然发生重大利空，我的策略能不能扛住？”</p>
+<p>用户组合连续下跌和突发利空等事件，将它们加入自定义或随机生成的 K 线。系统运行回测，展示策略的交易和回撤。保存场景后，用户还可以用同一场景比较其他策略。</p>
+<h3 id="场景五让-ai-直接作出决定">场景五：让 AI 直接作出决定</h3>
+<p>用户说：“把每日行情、新闻和当前持仓交给 AI，让它决定是否买卖。”</p>
+<p>独立的 AI 决策模块接收约定的数据，输出交易决定。系统记录输入、决定和提供的理由，运行回测，并允许用户与传统策略在相同条件下比较。</p>
+<h3 id="场景六查看每一笔交易">场景六：查看每一笔交易</h3>
+<p>用户说：“为什么策略 A 在这里买入，又在这里卖出？”</p>
+<p>用户点击图上的成交位置，或打开历史交割单，查看当时的行情、指标、关联事件、触发条件、决策说明和成交结果。</p>
+<h3 id="场景七持续调整策略">场景七：持续调整策略</h3>
+<p>用户说：“这个策略在震荡行情中亏损比较多，帮我增加一个过滤条件，再和之前比较。”</p>
+<p>AI 协助生成新版本，保留原版本，并在相同条件下重新回测。用户可以比较两个版本的收益、回撤、交易次数和具体交易，判断调整是否值得保留。</p>
+<h2 id="六怎样判断交易体系是否逐渐完善">六、怎样判断交易体系是否逐渐完善</h2>
+<p>随着策略不断验证和调整，我们希望能够逐步回答这些问题。</p>
+<ul>
+<li>策略依据什么逻辑，为什么可能产生收益？</li>
+<li>它适合什么市场环境，又可能在什么环境中失效？</li>
+<li>每一笔交易为什么发生，是否符合策略规则？</li>
+<li>出现亏损和回撤时，是否仍在原有理论的预期之内？</li>
+<li>哪些证据支持继续使用，哪些情况提示我们修改或停止策略？</li>
+</ul>
+<p>通过不断提出假设、验证结果和复盘交易，我们希望让交易有依据，让策略调整有记录，让经验能够持续积累。理论和回测可以帮助我们认识风险，但不能保证未来盈利。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

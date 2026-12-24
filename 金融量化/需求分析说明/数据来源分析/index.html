@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>数据来源分析 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (16)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (6)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>数据来源分析</h1>
+    <div class="content"><h2 id="一目标与结论">一、目标与结论</h2>
+<p>本项目需要获取国内 A 股、国际黄金、原油、货币兑换和美元指数数据，用于行情展示、跨品种研究和策略回测。数据应能追溯来源和价格口径，优先选择免费来源，收费服务暂不纳入本次选型。</p>
+<p>当前建议组合如下。</p>
+<table>
+	<thead>
+			<tr>
+					<th>需求</th>
+					<th>首选或候选方案</th>
+					<th>当前判断</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>A 股历史日线</td>
+					<td>DoriData 接入 BaoStock</td>
+					<td>作为首选，使用其他独立来源核对</td>
+			</tr>
+			<tr>
+					<td>A 股分钟线</td>
+					<td>AKShare、QMT 或已有文件</td>
+					<td>可以尝试接入，历史范围和可用权限需要实测</td>
+			</tr>
+			<tr>
+					<td>A 股 Tick</td>
+					<td>导入已有历史文件</td>
+					<td>尚未确认能长期、完整获取的免费来源</td>
+			</tr>
+			<tr>
+					<td>国际黄金和外汇</td>
+					<td>Dukascopy</td>
+					<td>优先验证具体品种的历史行情和报价口径</td>
+			</tr>
+			<tr>
+					<td>国际原油</td>
+					<td>Dukascopy</td>
+					<td>优先验证原油品种的产品定义和历史衔接</td>
+			</tr>
+			<tr>
+					<td>美元指数</td>
+					<td>Dukascopy <code>DOLLAR.IDX/USD</code></td>
+					<td>候选来源，需先确认指数定义</td>
+			</tr>
+			<tr>
+					<td>国际行情辅助核对</td>
+					<td>Yahoo Finance / yfinance</td>
+					<td>可用于部分日线对照，盘中历史范围有限</td>
+			</tr>
+	</tbody>
+</table>
+<p>以上是选型建议，不代表各来源已经通过本项目的下载、完整性或稳定性测试。数据源的免费访问条件、限额和覆盖范围可能变化，正式接入前应逐项确认。</p>
+<h2 id="二参考项目如何获取数据">二、参考项目如何获取数据</h2>
+<h3 id="doribt-与-doridata">DoriBT 与 DoriData</h3>
+<p><a href="https://github.com/DorisLab/DoriBT">DoriBT</a> 是回测框架，可接收用户已有的 NumPy 数组、CSV 或 DataFrame，也可通过 <a href="https://github.com/DorisLab/DoriData">DoriData</a> 获取行情。DoriData 提供统一的数据接入层，适配多个上游，整理数据并保留来源信息。</p>
+<p>根据 <a href="https://github.com/DorisLab/DoriData/blob/main/docs/sources.md">DoriData 的来源说明</a>，其 A 股相关来源包括 BaoStock、东方财富、新浪、腾讯、AKShare、通达信本地文件和 QMT。不同来源的历史范围、成交量单位和可用条件不同。</p>
+<table>
+	<thead>
+			<tr>
+					<th>来源</th>
+					<th>用途与约束</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>BaoStock</td>
+					<td>官方 SDK，可获取沪深股票和 ETF 的未复权日线。DoriData 说明 SDK 会话在进程内串行使用</td>
+			</tr>
+			<tr>
+					<td>东方财富</td>
+					<td>公开历史 K 线接口，项目文档记录过断连情况</td>
+			</tr>
+			<tr>
+					<td>新浪</td>
+					<td>公开日线接口，文档说明单次最多请求最近 1023 根，较早窗口可能覆盖不足</td>
+			</tr>
+			<tr>
+					<td>腾讯</td>
+					<td>公开日线接口，成交量单位和舍入需要核对</td>
+			</tr>
+			<tr>
+					<td>AKShare</td>
+					<td>DoriData 的对应股票和 ETF 日线接口实际来自新浪，不应视为独立数据来源</td>
+			</tr>
+			<tr>
+					<td>通达信</td>
+					<td>读取已有的本地盘后数据文件，覆盖取决于用户已有文件</td>
+			</tr>
+			<tr>
+					<td>QMT</td>
+					<td>通过 XtData 读取本地行情，需要相应终端、SDK、可用服务和权限</td>
+			</tr>
+	</tbody>
+</table>
+<p>DoriData 的 <a href="https://github.com/DorisLab/DoriData/blob/main/docs/configuration.md">配置文档</a> 将股票与 ETF 的 1 分钟数据列为 QMT XtData 数据集。支持多个日线来源，不代表这些来源都支持十年分钟线或 Tick。</p>
+<p>我们可以借鉴 DoriData 的来源适配、统一口径和采集记录。它是 Python 项目，是否直接集成应根据实际验证结果决定。</p>
+<h3 id="wondertrader">WonderTrader</h3>
+<p><a href="https://github.com/wondertrader/wondertrader">WonderTrader</a> 通过 wtpy 的数据服务和 DataHelper 对接多种数据来源，也支持处理已有 CSV 和内部压缩格式。其<a href="https://dumengru.github.io/docs_wondertrader/wtpy/folder1/file03.html">历史数据处理说明</a>列举了 BaoStock、Tushare 和 RQData。RQData 属于收费来源，本次不纳入。</p>
+<p>值得借鉴的是统一数据接入接口，允许更换上游来源。回测框架本身不保证某个外部来源提供完整、免费的历史数据。</p>
+<h2 id="三候选来源与适用范围">三、候选来源与适用范围</h2>
+<h3 id="31-a-股">3.1 A 股</h3>
+<p><strong>日线优先验证 DoriData + BaoStock。</strong> 选取沪深代表性股票，下载未复权日线，并与通达信本地数据或其他独立来源比较价格、成交量和交易日覆盖。DoriData 文档记录了跨来源样本对比，但本项目仍需自行验证。</p>
+<p><strong>分钟线先验证 AKShare、QMT 和用户已有文件。</strong> <a href="https://github.com/akfamily/akshare">AKShare</a> 提供多个市场和数据来源的接口。它是接入工具，实际可靠性取决于上游。东方财富行情接口存在频率限制，部分历史分钟查询也曾报告空结果。<a href="https://github.com/akfamily/akshare/blob/main/docs/changelog.md">AKShare 更新记录</a>、<a href="https://github.com/akfamily/akshare/issues/5579">历史分钟查询问题</a></p>
+<p>QMT 的覆盖取决于终端和权限。它是否符合免费使用要求，应以用户实际账户和服务条件为准。当前没有证据表明这些候选方案能稳定覆盖任意 A 股品种十年的完整分钟线。</p>
+<p><strong>Tick 暂以用户已有文件导入为基础。</strong> 导入时区分逐笔成交、报价快照和盘口数据，记录实际字段与精度。长年限、完整免费的 A 股 Tick 来源仍待寻找和验证。</p>
+<h3 id="32-国际黄金原油和外汇">3.2 国际黄金、原油和外汇</h3>
+<p>优先验证 <a href="https://www.dukascopy.com/swiss/english/marketwatch/historical/">Dukascopy 历史数据导出</a>。其官方说明支持外汇、商品和指数，提供从 Tick 到月线的历史粒度。</p>
+<table>
+	<thead>
+			<tr>
+					<th>品种</th>
+					<th>首批验证对象</th>
+					<th>需要确认</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>黄金</td>
+					<td><code>XAU/USD</code></td>
+					<td>实际历史范围、Bid/Ask、时间戳和缺口</td>
+			</tr>
+			<tr>
+					<td>外汇</td>
+					<td><code>EUR/USD</code>、<code>USD/JPY</code></td>
+					<td>各货币对覆盖、Bid/Ask 和历史完整性</td>
+			</tr>
+			<tr>
+					<td>原油</td>
+					<td><code>LIGHT.CMD/USD</code>、<code>BRENT.CMD/USD</code></td>
+					<td>报价对象、合约定义、历史衔接和覆盖范围</td>
+			</tr>
+	</tbody>
+</table>
+<p>黄金及外汇属于场外报价，不同提供方的价格可能不同。原油候选数据的具体产品定义尚待确认，不能直接等同于某张交易所期货合约。<a href="https://github.com/peterszombati/dukascopy-tools">dukascopy-tools</a> 提供可供筛选的品种目录，实际覆盖以下载和来源说明为准。</p>
+<h3 id="33-美元指数">3.3 美元指数</h3>
+<p>先验证 Dukascopy 的 <code>DOLLAR.IDX/USD</code>。需要确认其指数定义、计算口径、价格单位和历史覆盖，再决定是否用于策略研究。不能仅凭名称认定它与 ICE 官方 DXY 完全一致。</p>
+<h3 id="34-辅助来源">3.4 辅助来源</h3>
+<p><a href="https://github.com/ranaroussi/yfinance">yfinance</a> 可以获取 Yahoo Finance 的部分行情，用于研究和日线辅助对照。其<a href="https://github.com/ranaroussi/yfinance/blob/main/yfinance/multi.py">下载接口说明</a>注明盘中数据不能超出最近 60 天，具体周期可能还有更严格限制，因此不作为多年分钟行情的主要来源。使用时还需确认 Yahoo 的数据使用条件。</p>
+<p>AKShare 可用于探索其他数据集和上游，但不同接口的来源、限额和稳定性应分别记录。同一个上游经不同工具获取的数据，不能算作独立来源交叉核对。</p>
+<h2 id="四接入架构与数据要求">四、接入架构与数据要求</h2>
+<p>沿用 M1 的 C++ 核心和本地存储设计，数据获取作为独立环节。初期可使用 Python 或 Node 工具采集并转换为约定格式，再通过 M1 的导入流程进入本地数据集。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>DoriData / AKShare / Dukascopy 工具 / 用户已有文件
+</span></span><span style="display:flex"><span>                         │
+</span></span><span style="display:flex"><span>                         ▼
+</span></span><span style="display:flex"><span>                  接入、校验与转换
+</span></span><span style="display:flex"><span>                         │
+</span></span><span style="display:flex"><span>                         ▼
+</span></span><span style="display:flex"><span>               Parquet + DuckDB 目录
+</span></span><span style="display:flex"><span>                         │
+</span></span><span style="display:flex"><span>                         ▼
+</span></span><span style="display:flex"><span>            C++ 指标计算、回测和图表查询
+</span></span></code></pre></div><p>每份数据至少记录品种、实际来源、获取方式、下载时间、历史覆盖、时间粒度、时区和价格口径。A 股还要记录复权方式及成交量单位。国际报价记录 Bid、Ask 等价格类型。期货或类似产品记录合约及历史衔接口径。源数据保留原始信息，标准化结果通过版本管理，避免不同来源静默混合。</p>
+<p>跨品种回测按实际时间和各市场交易时段对齐。策略只能使用当时已经产生或发布的信息。例如，A 股上午 10 点的判断不能读取当天稍后才完成的黄金日线。不同来源出现缺失或冲突时，应报告并保留来源，避免把缺失值当成真实价格。</p>
+<p>数据获取不改变 M1 已确定的交付范围。M1 继续支持本地 CSV 导入、分批处理和持久化，自动下载与联网服务可在完成样本验证后另行安排。</p>
+<h2 id="五第一轮验证">五、第一轮验证</h2>
+<p>先验证少量品种和时间窗口，再决定正式接入方式。记录环境、工具版本、请求日期、返回范围、数据条数、失败情况和上游使用条件。</p>
+<table>
+	<thead>
+			<tr>
+					<th>验证对象</th>
+					<th>验证内容</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>一只沪市股票和一只深市股票的日线</td>
+					<td>DoriData / BaoStock 与独立来源对比价格、成交量和缺失交易日</td>
+			</tr>
+			<tr>
+					<td>同两只股票的分钟线</td>
+					<td>分别测试 AKShare 和已有通达信或 QMT 数据，记录最早日期、缺口与使用限制</td>
+			</tr>
+			<tr>
+					<td><code>XAU/USD</code>、<code>EUR/USD</code></td>
+					<td>分别下载一个近期月份和一个较早月份，检查分钟数据、Bid/Ask、时间戳和缺口</td>
+			</tr>
+			<tr>
+					<td>原油候选品种</td>
+					<td>验证可获取性、产品定义和历史衔接口径</td>
+			</tr>
+			<tr>
+					<td><code>DOLLAR.IDX/USD</code></td>
+					<td>检查覆盖范围，并核实其与目标美元指数的关系</td>
+			</tr>
+	</tbody>
+</table>
+<p>将样本导入本地后，核对缺失、重复、异常值和跨时区对齐。A 股还要核对复权和成交量单位。结果通过后再确定自动采集范围与维护方式。免费来源是否能满足十年分钟线或 Tick，必须以各品种的实际验证结果为准。</p>
+<p><a href="https://github.com/akfamily/akhub">https://github.com/akfamily/akhub</a></p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

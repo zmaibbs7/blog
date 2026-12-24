@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>M1 技术选型与架构设计 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (16)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (6)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>M1 技术选型与架构设计</h1>
+    <div class="content"><h2 id="一m1-要交付什么">一、M1 要交付什么</h2>
+<p><strong>用户在本机启动一个 Docker 容器，打开浏览器，导入一只股票的历史行情，就能看 K 线、调均线参数、点开金叉和死叉查看触发原因。</strong> 数据保留在本地，重建容器后仍能打开原有行情。</p>
+<p>第一版以分钟线、小时线为主，同时支持逐笔成交 Tick。先支持沪深普通 A 股的日间竞价交易，数据模型和计算接口要能容纳十年历史行情，以及未来期货、货币对不同的交易时段。</p>
+<p>一次完整的演示只需四步。</p>
+<ol>
+<li>从挂载目录选择 CSV，预览字段，确认品种、周期、时间戳含义和交易时段。</li>
+<li>在图表中切换 5 分钟、15 分钟和 1 小时周期，向左拖动加载更早的行情。</li>
+<li>添加 MA5 和 MA20，点击箭头查看前后两根 K 线的均线值，核对交叉条件。</li>
+<li>将 MA20 改成 MA60，确认曲线、标记和说明同时更新。重新打开页面后，仍可查询这份行情。</li>
+</ol>
+<p>《需求分析说明》提出要用 AI 快速验证策略。《职能分析说明》要求图表、指标和交易执行可以分别使用。《里程碑拆分说明》将 M1 限定在行情分析。基于这三个约束，<strong>本阶段只标记指标交叉，不产生委托和成交。</strong> 交易内核 Core、账户和撮合从 M2 开始建设。</p>
+<h2 id="二技术选型与取舍">二、技术选型与取舍</h2>
+<p>采用<strong>模块化单体</strong>。C++ 基础模块分别构建和测试，运行时组合成一个后端进程。该进程同时提供本地 HTTP 接口和前端静态资源。</p>
+<table>
+	<thead>
+			<tr>
+					<th>职能</th>
+					<th>M1 选型</th>
+					<th>选择依据</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>核心计算</td>
+					<td>C++20、CMake</td>
+					<td>沿用 C++ 工程经验。后续回测引擎直接链接 K 线和指标库</td>
+			</tr>
+			<tr>
+					<td>行情存储</td>
+					<td>Parquet</td>
+					<td>按品种、周期和时间分区，长期保存标准化行情</td>
+			</tr>
+			<tr>
+					<td>数据查询与目录</td>
+					<td>嵌入式 DuckDB</td>
+					<td>查询 Parquet，管理文件范围、导入进度及数据版本，无需另起数据库服务</td>
+			</tr>
+			<tr>
+					<td>时间与市场规则</td>
+					<td>C++ chrono、CCTZ、YAML</td>
+					<td>区分绝对时间、市场当地时间和交易日，按生效日期加载时段配置</td>
+			</tr>
+			<tr>
+					<td>本地 HTTP 服务</td>
+					<td>cpp-httplib、JSON</td>
+					<td>面向单机用户，提供文件预览、导入任务和范围查询</td>
+			</tr>
+			<tr>
+					<td>图表</td>
+					<td>TradingView Lightweight Charts，锁定 <code>lightweight-charts@5.4.0</code></td>
+					<td>复用 K 线、数据序列、缩放、十字光标和标记接口</td>
+			</tr>
+			<tr>
+					<td>页面</td>
+					<td>HTML、CSS、TypeScript、Vite</td>
+					<td>只补数据导入、参数控制和图表适配。Vue 3 到 M3 再评估</td>
+			</tr>
+			<tr>
+					<td>交付</td>
+					<td>Docker 多阶段构建、Docker Compose</td>
+					<td>一个运行容器，支持 Linux ARM64 和 AMD64</td>
+			</tr>
+			<tr>
+					<td>验证</td>
+					<td>GoogleTest、Vitest、浏览器集成验证</td>
+					<td>分别检查底层计算、前端数据转换及用户操作</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="为什么选择-lightweight-charts">为什么选择 Lightweight Charts</h3>
+<p><a href="https://github.com/tradingview/lightweight-charts">Lightweight Charts</a> 能展示后端提供的 K 线、均线和交叉标记，社区规模和使用资源较丰富，适合我们的图表需求。历史分页、信号详情和业务界面需要自行封装。依照其许可要求保留 TradingView 归属声明和链接。图表依赖锁定版本并随前端本地打包。</p>
+<p>参考 <a href="https://github.com/DorisLab/DoriBT/blob/main/src/doribt/reporting/plotting.py">DoriBT 的绘图模块</a>，计算结果与绘制解耦，批量回测无需启动图表。参考 <a href="https://github.com/wondertrader/wtpy/blob/master/wtpy/monitor/WtBtSnooper.py">WonderTrader 的回测查探服务</a>，后端组织行情、指标和事件供前端展示。后续统计图表可在 M2 按需引入 Apache ECharts，M1 只使用 Lightweight Charts。</p>
+<h3 id="为什么让-c-负责业务计算">为什么让 C++ 负责业务计算</h3>
+<p>用户在图上看到的 MA、M2 回测使用的 MA、M5 实时更新的 MA 必须能互相核对。C++ 维护同一套计算规则，图表只展示这些结果。M1 的均线和交叉判断均由后端计算，前端只负责展示。</p>
+<p>暂不引入 TA-Lib、Python 绑定、Redis、消息中间件或独立数据库服务。当前只有 MA 和交叉判断，直接验证一套 C++ 计算逻辑即可。</p>
+<h2 id="三模块关系和数据流">三、模块关系和数据流</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>浏览器
+</span></span><span style="display:flex"><span>  导入面板       品种、周期及均线设置       Lightweight Charts
+</span></span><span style="display:flex"><span>      └──────────────────┬─────────────────────┘
+</span></span><span style="display:flex"><span>                         │ HTTP / JSON
+</span></span><span style="display:flex"><span>                         ▼
+</span></span><span style="display:flex"><span>单个 C++ 后端进程
+</span></span><span style="display:flex"><span>  API ──→ Application  组织导入任务和图表查询
+</span></span><span style="display:flex"><span>              ├── Data ──→ Storage ──→ DuckDB + Parquet
+</span></span><span style="display:flex"><span>              ├── Bar  ──→ MarketRule
+</span></span><span style="display:flex"><span>              └── Indicator
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>  Domain  为上述模块提供统一的品种、时间、价格和行情类型
+</span></span></code></pre></div><table>
+	<thead>
+			<tr>
+					<th>模块</th>
+					<th>负责的工作</th>
+					<th>可以独立验证的结果</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Domain</td>
+					<td>定义品种、时间、价格、数量、Tick、Bar 与周期</td>
+					<td>一个时间、价格或周期在各模块中含义一致</td>
+			</tr>
+			<tr>
+					<td>Storage</td>
+					<td>管理文件、数据目录、分批读写和发布</td>
+					<td>按品种和区间读到正确的数据版本</td>
+			</tr>
+			<tr>
+					<td>Data</td>
+					<td>导入映射、校验、排序、数据来源及查询</td>
+					<td>同一时刻多笔合法成交不丢失</td>
+			</tr>
+			<tr>
+					<td>MarketRule</td>
+					<td>根据市场、品种和日期确定交易日、时段及 K 线边界</td>
+					<td>午休前后的数据分别落入正确区间</td>
+			</tr>
+			<tr>
+					<td>Bar</td>
+					<td>依据市场边界合成或更新 K 线</td>
+					<td>整批、分批、逐笔输入得到相同结果</td>
+			</tr>
+			<tr>
+					<td>Indicator</td>
+					<td>计算 MA、识别交叉、保留必要的窗口状态</td>
+					<td>同一时点的指标与切换页面前一致</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>依赖边界</strong>　Bar 和 Indicator 接收普通 C++ 数据，不访问数据库、浏览器或 HTTP。Application 负责把查询、合成、指标和标记组合成一次响应。后续 Core 直接调用相同的 C++ 库，避免每条行情经过网络接口。</p>
+<p>以“查看某股票最近 1,000 根小时 K 线及 MA60”为例，浏览器发出一次查询。后端选定数据版本，查找足够的原始行情，按交易时段合成小时线，再计算均线和交叉。浏览器只收到请求区间内的 K 线、成交量、均线值和标记。</p>
+<h2 id="四十年行情如何导入保存和读取">四、十年行情如何导入、保存和读取</h2>
+<h3 id="41-容量从哪里来">4.1 容量从哪里来</h3>
+<p>按每年 250 个交易日、每天 240 分钟、共 10 年估算。下表只用于规划容量，实际交易日、数据密度和文件大小取决于品种及数据源。</p>
+<table>
+	<thead>
+			<tr>
+					<th>数据</th>
+					<th style="text-align: right">单个品种十年记录数</th>
+					<th>对设计的影响</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1 小时线</td>
+					<td style="text-align: right">约 1 万</td>
+					<td>可直接按区间查询</td>
+			</tr>
+			<tr>
+					<td>1 分钟线</td>
+					<td style="text-align: right">约 60 万</td>
+					<td>适合作为日常看图和合成大周期的基础</td>
+			</tr>
+			<tr>
+					<td>平均每秒 10 笔成交</td>
+					<td style="text-align: right">约 3.6 亿</td>
+					<td>核心字段按每条 32 字节估计，约 11.52 GB</td>
+			</tr>
+			<tr>
+					<td>平均每秒 100 笔成交</td>
+					<td style="text-align: right">约 36 亿</td>
+					<td>同口径约 115.2 GB，必须分批处理</td>
+			</tr>
+	</tbody>
+</table>
+<p>32 字节只包含时间、序号、价格、数量四个 64 位字段。CSV 文本、排序临时文件和压缩后的 Parquet 占用会不同。<strong>不能用行情库总大小决定进程应占用多少内存。</strong></p>
+<h3 id="42-分层存储">4.2 分层存储</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>/imports/                       用户挂载的原始 CSV，只读
+</span></span><span style="display:flex"><span>/data/
+</span></span><span style="display:flex"><span>  catalog.duckdb                品种、数据版本、文件索引、导入检查点
+</span></span><span style="display:flex"><span>  market/
+</span></span><span style="display:flex"><span>    exchange=SSE/symbol=600519/
+</span></span><span style="display:flex"><span>      timeframe=tick/year=2025/part-001.parquet
+</span></span><span style="display:flex"><span>      timeframe=1m/year=2025/part-001.parquet
+</span></span><span style="display:flex"><span>  staging/                      正在导入、尚未发布的数据
+</span></span><span style="display:flex"><span>  cache/                        可重建的衍生结果
+</span></span><span style="display:flex"><span>/temp/                          排序等临时计算空间
+</span></span></code></pre></div><ul>
+<li><strong>原始行情</strong>按用户提供的粒度持久化，保留来源、价格精度和复权口径。M1 沿用输入数据的复权口径，不自动复权。</li>
+<li><strong>基础衍生行情</strong>在导入成交 Tick 时生成并保存 1 分钟 K 线。日常查看十年小时图时，优先使用同一来源、同一版本的分钟线。</li>
+<li><strong>其他周期与指标</strong>按需计算。缓存设置容量上限，并将数据版本、市场规则版本、周期、指标参数纳入缓存键。历史数据修正后，旧结果不能混入新查询。</li>
+</ul>
+<p>分钟线默认按年组织，日线和小时线可合并多个年份。大体量 Tick 在年份内按时间顺序切片，单文件先以 128～512 MiB 为调优起点，根据实测调整。避免为每个品种每天都创建小文件。</p>
+<p>DuckDB 目录记录每个文件的品种、周期、时间覆盖、行数、位置、版本和发布状态。查询先选出与目标时间相交的文件，再按时间和所需列读取。<a href="https://duckdb.org/docs/2.0/data/parquet/overview">DuckDB 支持直接查询 Parquet</a>。Storage 在 C++ 内封装其 <a href="https://duckdb.org/docs/2.0/clients/cpp">C API</a>，将数据库类型限制在存储模块内。</p>
+<h3 id="43-大文件导入与恢复">4.3 大文件导入与恢复</h3>
+<ol>
+<li><strong>预览</strong>。从只读目录选择未压缩 CSV，确认成交 Tick 或 K 线、字段映射、时区、价格和数量精度。K 线还要确认原始周期及时间戳表示开盘还是收盘。</li>
+<li><strong>分批校验</strong>。检查缺失字段、负成交量、异常价格和不合理的高低价。报告源文件、记录位置与原因。同一时间的多笔成交优先按成交序号排序，缺少序号时保留原始记录顺序。</li>
+<li><strong>整理与写入</strong>。按交易品种和时间写入暂存区。乱序输入分批排序后归并，临时空间不足时停止并提示，不覆盖已发布数据。</li>
+<li><strong>记录检查点</strong>。在完整 CSV 记录和已落盘分片的边界记下进度。恢复前核对源文件身份和导入配置。文件或映射变化时重新导入，避免从错误位置续读。</li>
+<li><strong>核对并发布</strong>。核对时间范围、记录数和重复情况，完成后通过目录事务发布新版本。相同文件重复导入不重复计数。时间区间重叠且内容有冲突时提示用户确认，禁止静默拼接。</li>
+</ol>
+<p>第一版同一时间只运行一个写入任务。导入在后台执行，界面可查看进度、异常记录数和恢复状态。查询始终读取已发布版本。重新创建容器时，可从持久化检查点继续导入。</p>
+<h3 id="44-三种读取方式">4.4 三种读取方式</h3>
+<table>
+	<thead>
+			<tr>
+					<th>使用者</th>
+					<th>读取方式</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>M1 图表</td>
+					<td>按品种、周期、时间范围和数量查询，首次默认 1,000 根</td>
+			</tr>
+			<tr>
+					<td>M1 大文件处理</td>
+					<td>逐批读取并释放，合成器保留尚未完成的 K 线</td>
+			</tr>
+			<tr>
+					<td>M2、M3 回测</td>
+					<td>按时间顺序遍历同一版本行情，多个任务可共享只读部分</td>
+			</tr>
+	</tbody>
+</table>
+<p>DuckDB 的内存配置只约束部分内存分配。需同时限制读取批次、排序并发和缓存容量，并记录整个容器的内存峰值与临时磁盘占用。详见 <a href="https://duckdb.org/docs/2.0/guides/performance/oom">DuckDB 内存管理说明</a>。</p>
+<h2 id="五数据模型和市场规则">五、数据模型和市场规则</h2>
+<h3 id="51-统一时间价格与周期">5.1 统一时间、价格与周期</h3>
+<table>
+	<thead>
+			<tr>
+					<th>概念</th>
+					<th>内部约定</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>品种 Instrument</td>
+					<td>市场、代码、品种类型、价格和数量精度、适用的市场规则</td>
+			</tr>
+			<tr>
+					<td>时间 Timestamp</td>
+					<td>内部使用 UTC 纳秒整数。保留源数据精度，用市场时区解释交易时段</td>
+			</tr>
+			<tr>
+					<td>交易日 TradingDay</td>
+					<td>由市场规则判定，独立于自然日期，允许未来的夜盘跨日</td>
+			</tr>
+			<tr>
+					<td>成交 Tick</td>
+					<td>成交时间、序号、价格、单笔成交量。快照、报价和盘口以后单独建模</td>
+			</tr>
+			<tr>
+					<td>K 线 Bar</td>
+					<td>开始时间、结束时间、开高低收、成交量、是否完成</td>
+			</tr>
+			<tr>
+					<td>周期 Timeframe</td>
+					<td>数量与单位组合，例如 5 分钟、2 小时。Tick 单独表示逐笔事件</td>
+			</tr>
+			<tr>
+					<td>价格与数量</td>
+					<td>按品种精度转换为定点整数。指标可输出双精度数，显示时再按精度格式化</td>
+			</tr>
+	</tbody>
+</table>
+<p>原始纳秒时间不直接作为 JavaScript 数字传递。接口保留精确时间信息，适配层将 K 线开始时间转换为 Lightweight Charts 使用的 Unix 秒时间戳，额外保留结束时间。M1 展示分钟及以上周期的 K 线，逐笔 Tick 不直接作为蜡烛图时间点。只有到达收盘时点后，依赖收盘价的策略才能看到这根完整 K 线。</p>
+<h3 id="52-marketrule-应提供的能力">5.2 MarketRule 应提供的能力</h3>
+<table>
+	<thead>
+			<tr>
+					<th>能力</th>
+					<th>回答的问题</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>is_trading_day(date)</code></td>
+					<td>该市场当天是否交易？</td>
+			</tr>
+			<tr>
+					<td><code>trading_day(time)</code></td>
+					<td>这个时间属于哪一个交易日？</td>
+			</tr>
+			<tr>
+					<td><code>sessions(day)</code></td>
+					<td>当天有哪些交易时段和竞价阶段？</td>
+			</tr>
+			<tr>
+					<td><code>bar_window(time, timeframe)</code></td>
+					<td>当前记录应归入哪根 K 线？</td>
+			</tr>
+	</tbody>
+</table>
+<p>市场、品种、时区、规则生效日期和交易时段由配置管理。时区转换使用 <a href="https://github.com/google/cctz">CCTZ</a> 和容器内的时区数据。交易日归属和周期边界由 C++ 规则实现，Bar、Indicator 和页面不内置 A 股时间常量。</p>
+<h3 id="53-m1-的-a-股时间边界">5.3 M1 的 A 股时间边界</h3>
+<p>现行普通股票竞价时段参照<a href="https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml">上交所交易规则</a>和<a href="https://docs.static.szse.cn/www/lawrules/rule/trade/current/W020260424690713155663.pdf#page=7">深交所交易规则</a>。沪深市场均采用当地时间 <code>Asia/Shanghai</code>。</p>
+<table>
+	<thead>
+			<tr>
+					<th>时段</th>
+					<th>市场阶段</th>
+					<th>M1 对成交数据的处理</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>09:15～09:25</td>
+					<td>开盘集合竞价</td>
+					<td>保留实际成交时间，开盘竞价成交计入首根常规 K 线</td>
+			</tr>
+			<tr>
+					<td>09:30～11:30</td>
+					<td>上午连续竞价</td>
+					<td>从 09:30 起算，上午最后一笔边界成交归入上午末根</td>
+			</tr>
+			<tr>
+					<td>11:30～13:00</td>
+					<td>午间休市</td>
+					<td>不生成跨午休的小时线，不补造成交</td>
+			</tr>
+			<tr>
+					<td>13:00～14:57</td>
+					<td>下午连续竞价</td>
+					<td>从 13:00 重新起算</td>
+			</tr>
+			<tr>
+					<td>14:57～15:00</td>
+					<td>收盘集合竞价</td>
+					<td>收盘竞价的实际成交计入末根，保留 15:00 的成交</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>交易阶段与图表分桶是两个概念。</strong> 上表最后一列是本平台对原始成交的合成约定。已导入的成品 K 线沿用来源口径，不能再次叠加集合竞价成交量。盘后固定价格交易不并入 M1 普通时段。</p>
+<p>例如，普通交易日的四根小时线分别覆盖 09:30～10:30、10:30～11:30、13:00～14:00、14:00～15:00。相邻区间的普通边界按左闭右开归属，时段结束的边界成交只计入该时段最后一根。导入以结束时间标记的分钟线时，先还原覆盖区间再合成。</p>
+<p>十年历史数据必须按日期匹配规则版本。上交所股票收盘集合竞价机制<a href="https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20180806_4607055.shtml">自 2018 年 8 月 20 日起实施</a>，此前沪市普通股票下午连续竞价到 15:00。规则或日历缺失时，报告未覆盖的日期，避免直接套用今天的规则。</p>
+<p>后续期货可扩展夜盘与交易日归属，货币对可扩展跨时区、夏令时和结算日边界。M1 用模拟跨日规则验证接口，不交付这两类市场的完整规则库。</p>
+<h2 id="六k-线合成和指标计算">六、K 线合成和指标计算</h2>
+<h3 id="61-让历史和实时行情共用计算规则">6.1 让历史和实时行情共用计算规则</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>M1 历史批次 ──┐
+</span></span><span style="display:flex"><span>              ├─→ 按时间顺序输入 ─→ BarAggregator ─→ Bar ─→ Indicator
+</span></span><span style="display:flex"><span>M5 实时事件 ──┘                         ↑
+</span></span><span style="display:flex"><span>                                MarketRule 提供边界
+</span></span></code></pre></div><p>合成器取首笔价格、区间最高价、最低价、末笔价格和成交量之和。用已有 K 线合成时，取首根开盘价、最高的高价、最低的低价、末根收盘价和总成交量。</p>
+<p>文件或批次结束时保留未完成状态，只有到达市场时间边界才正常收线。源数据在区间中途结束时，标明末根未完成。不能将小时线拆成分钟线，也不能把跨越目标边界、无法准确拆分的原始 K 线强行拼入目标周期。</p>
+<h3 id="62-ma-和交叉判断">6.2 MA 和交叉判断</h3>
+<p>第一版使用收盘价的简单移动平均线。通过滑动窗口维护最近 N 根的总和，新增一根时加入新值并移除最早的值。历史批量入口和单条增量入口共用更新规则。</p>
+<ul>
+<li>有效收盘价少于 N 根时，MA 保持缺失，不用零填充。</li>
+<li>前一根短均线不高于长均线，当前高于长均线，标记金叉。前一根不低于长均线，当前低于长均线，标记死叉。</li>
+<li>两条均线在前后两根上都有效，才判断交叉。判断使用未按界面位数舍入的结果。</li>
+</ul>
+<p><strong>分段查询要多读一段历史。</strong> 若要展示最近 1,000 根小时 K 线和 MA60，第一根显示值需要此前 59 根，第一根的交叉判断还需要再往前 1 根。因此要先取得最多 1,060 根完整小时线，计算后只返回所需的 1,000 根。跨周末或午休时按实际 K 线根数回取。历史确实不足时保留缺失值。</p>
+<p>这个规则也适用于向左拖动、切换周期和改参数。无论从哪一页打开，同一根 K 线上的指标值和交叉位置都应一致。</p>
+<h2 id="七图表和应用接口">七、图表和应用接口</h2>
+<h3 id="71-前端只补业务需要的交互">7.1 前端只补业务需要的交互</h3>
+<p>M1 保留一张行情页和一个导入面板。行情页提供品种与周期选择、添加和删除均线、修改参数及点击标记查看详情。导入面板提供文件选择、预览、字段映射、任务进度、错误和恢复操作。蜡烛图、成交量、缩放、拖动和十字光标由 Lightweight Charts 提供。</p>
+<table>
+	<thead>
+			<tr>
+					<th>适配模块</th>
+					<th>使用的图表能力</th>
+					<th>我们需要补的工作</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>DataLoader</td>
+					<td><a href="https://tradingview.github.io/lightweight-charts/docs/api/interfaces/ISeriesApi#barsinlogicalrange">可视范围和数据序列接口</a></td>
+					<td>接近左边界时查询更早行情，合并去重并保持可视位置，切换品种和周期时重置请求</td>
+			</tr>
+			<tr>
+					<td>IndicatorAdapter</td>
+					<td>线条数据序列</td>
+					<td>将后端 MA 按 K 线时间对齐并绘制，缺失值不补零</td>
+			</tr>
+			<tr>
+					<td>MarkerAdapter</td>
+					<td><a href="https://tradingview.github.io/lightweight-charts/docs/api/functions/createSeriesMarkers">序列标记</a>和<a href="https://tradingview.github.io/lightweight-charts/docs/api/interfaces/IChartApi#subscribeclick">点击事件</a></td>
+					<td>绘制交叉箭头，关联事件详情。相同 K 线有多个事件时提供列表供选择，M2 再增加成交标记</td>
+			</tr>
+	</tbody>
+</table>
+<p>适配层将接口时间转换成 Unix 秒，数据按时间升序排列，分页边界去重。每次切换品种、周期或 MA 参数后，旧请求即使较晚返回，也不能覆盖新结果。图表库使用限制在适配层，页面和 API 使用平台自己的数据表达。</p>
+<h3 id="72-对外能力">7.2 对外能力</h3>
+<p>以下是 M1 的 HTTP 接口约定。表内路径统一使用 <code>/api/v1</code> 前缀，响应采用 JSON。</p>
+<table>
+	<thead>
+			<tr>
+					<th>方法与路径</th>
+					<th>功能</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>GET /files</code></td>
+					<td>列出只读挂载目录内允许导入的文件，返回文件标识</td>
+			</tr>
+			<tr>
+					<td><code>POST /imports/preview</code></td>
+					<td>读取样例，预览字段映射、时间戳和数值类型</td>
+			</tr>
+			<tr>
+					<td><code>POST /imports</code></td>
+					<td>提交文件标识与导入配置，返回任务标识</td>
+			</tr>
+			<tr>
+					<td><code>GET /imports/{id}</code></td>
+					<td>查询进度、异常位置、当前状态及发布结果</td>
+			</tr>
+			<tr>
+					<td><code>POST /imports/{id}/resume</code></td>
+					<td>核对源文件和配置后，从检查点恢复</td>
+			</tr>
+			<tr>
+					<td><code>GET /markets</code>、<code>GET /instruments</code></td>
+					<td>查询可用市场规则与交易品种</td>
+			</tr>
+			<tr>
+					<td><code>GET /datasets</code></td>
+					<td>查询数据来源、周期、版本及时间覆盖范围</td>
+			</tr>
+			<tr>
+					<td><code>GET /bars</code></td>
+					<td>按指定数据集、周期、时间范围和数量查询 K 线</td>
+			</tr>
+			<tr>
+					<td><code>POST /indicators</code></td>
+					<td>查询指定区间的指标及交叉事件</td>
+			</tr>
+			<tr>
+					<td><code>POST /chart/query</code></td>
+					<td>一次返回同一版本的 K 线、指标、标记及是否还有历史数据</td>
+			</tr>
+	</tbody>
+</table>
+<p>图表查询固定数据版本和规则版本。首次默认返回最近 1,000 根，拖到左边界再请求更早的数据，禁止无上限返回整个行情库。标记携带时间、类型、关联均线参数和数值，详情面板可以直接说明为什么触发。</p>
+<p><a href="https://github.com/yhirose/cpp-httplib">cpp-httplib</a> 使用阻塞式网络 I/O。大文件导入交给后台任务，接口及时返回任务标识，页面轮询进度。M1 暂不引入 WebSocket。</p>
+<h2 id="八工程组织与本地部署">八、工程组织与本地部署</h2>
+<h3 id="81-建议的开发工程">8.1 建议的开发工程</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>quant/
+</span></span><span style="display:flex"><span>├── CMakeLists.txt
+</span></span><span style="display:flex"><span>├── Dockerfile
+</span></span><span style="display:flex"><span>├── compose.yaml
+</span></span><span style="display:flex"><span>├── Makefile
+</span></span><span style="display:flex"><span>├── backend/
+</span></span><span style="display:flex"><span>│   ├── domain/           基础数据类型
+</span></span><span style="display:flex"><span>│   ├── storage/          DuckDB 与 Parquet 读写
+</span></span><span style="display:flex"><span>│   ├── data/             导入、校验与查询
+</span></span><span style="display:flex"><span>│   ├── market_rule/      交易日和时段规则
+</span></span><span style="display:flex"><span>│   ├── bar/              K 线合成
+</span></span><span style="display:flex"><span>│   ├── indicator/        MA 和交叉判断
+</span></span><span style="display:flex"><span>│   ├── application/      任务管理与查询组合
+</span></span><span style="display:flex"><span>│   ├── api/              HTTP 接口
+</span></span><span style="display:flex"><span>│   └── main.cpp
+</span></span><span style="display:flex"><span>├── frontend/
+</span></span><span style="display:flex"><span>│   ├── index.html
+</span></span><span style="display:flex"><span>│   ├── src/              页面入口、导入面板及 API 调用
+</span></span><span style="display:flex"><span>│   │   └── chart/        数据、指标和标记适配
+</span></span><span style="display:flex"><span>│   └── package.json
+</span></span><span style="display:flex"><span>├── config/markets/       沪深市场规则及历史版本
+</span></span><span style="display:flex"><span>├── samples/              可手算的 Tick、分钟和小时样例
+</span></span><span style="display:flex"><span>├── tests/
+</span></span><span style="display:flex"><span>└── benchmarks/
+</span></span></code></pre></div><p>六个基础模块分别建立 CMake 构建目标，避免把服务端或图表依赖带入计算库。前端提交依赖锁文件，构建时打包图表及样式，运行时无需外部 CDN。</p>
+<h3 id="82-一个容器启动">8.2 一个容器启动</h3>
+<p>Docker 分阶段构建前端静态资源和 C++ 后端。最终镜像只带后端程序、运行库、时区数据、默认市场配置和前端静态文件。Compose 只把服务发布到本机。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-yaml" data-lang="yaml"><span style="display:flex"><span><span style="color:#f92672">services</span>:
+</span></span><span style="display:flex"><span>  <span style="color:#f92672">quant</span>:
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">build</span>: <span style="color:#ae81ff">.</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex"><span>      - <span style="color:#e6db74">&#34;127.0.0.1:8080:8080&#34;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">volumes</span>:
+</span></span><span style="display:flex"><span>      - <span style="color:#ae81ff">./imports:/app/imports:ro</span>
+</span></span><span style="display:flex"><span>      - <span style="color:#ae81ff">./data:/app/data</span>
+</span></span><span style="display:flex"><span>      - <span style="color:#ae81ff">./temp:/app/temp</span>
+</span></span><span style="display:flex"><span>      - <span style="color:#ae81ff">./config/markets:/app/config/markets:ro</span>
+</span></span></code></pre></div><p>用户将 CSV 放入 <code>imports/</code>，运行 <code>docker compose up -d</code>，浏览器打开 <code>http://localhost:8080</code>。后端直接读取挂载文件，浏览器只提交文件标识和配置。大文件无需先上传到容器。数据和临时目录可改挂到容量足够的外接磁盘。</p>
+<h3 id="83-后续里程碑如何复用">8.3 后续里程碑如何复用</h3>
+<table>
+	<thead>
+			<tr>
+					<th>里程碑</th>
+					<th>复用 M1</th>
+					<th>到该阶段再增加</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>M2 单策略回测</td>
+					<td>按时间读取的数据、市场规则、Bar、MA 和标记接口</td>
+					<td>Core、账户、委托、撮合，区分信号与成交。按需引入 ECharts 展示收益和回撤</td>
+			</tr>
+			<tr>
+					<td>M3 并发回测</td>
+					<td>固定数据版本、只读行情和可复用的指标结果</td>
+					<td>100 组参数的任务调度，隔离账户、订单及可变计算状态</td>
+			</tr>
+			<tr>
+					<td>M4 AI 调用</td>
+					<td>Application 提供的查询和图表能力</td>
+					<td>MCP 或 Skill 适配、回测任务及结果工具</td>
+			</tr>
+			<tr>
+					<td>M5 实时模拟</td>
+					<td>同一套时段、增量合成、指标更新和图表适配</td>
+					<td>实时引擎、行情订阅、Tick 撮合与运行恢复</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="九实施顺序与验收">九、实施顺序与验收</h2>
+<p>沿用《里程碑拆分说明》的四张交付卡。正式开发前先验证两个容易引起返工的选择。</p>
+<ol>
+<li><strong>数据验证</strong>。在限制内存的容器里导入成交 Tick，中途停止再恢复，随后查询最近的分钟线。检查数据条数、成交顺序、内存和临时磁盘峰值。</li>
+<li><strong>图表验证</strong>。给 Lightweight Charts 传入一组预先算好的 MA 及交叉事件，验证历史翻页、外部指标值对齐和箭头点击。故意改变一个输入值，确认图表确实使用传入结果。</li>
+</ol>
+<h3 id="91-四项功能验收">9.1 四项功能验收</h3>
+<table>
+	<thead>
+			<tr>
+					<th>交付卡</th>
+					<th>实现范围</th>
+					<th>必须通过的检查</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>M1-01 数据导入</td>
+					<td>Domain、Storage、Data 及导入任务</td>
+					<td>导入 Tick、分钟线和小时线。相同时间的合法成交均保留。恢复结果与一次完成相同，重建容器后仍能查到</td>
+			</tr>
+			<tr>
+					<td>M1-02 周期合成</td>
+					<td>MarketRule、Bar</td>
+					<td>正确处理午休、集合竞价边界、历史规则切换、跨文件和跨批次。用模拟夜盘验证交易日可以不同于自然日</td>
+			</tr>
+			<tr>
+					<td>M1-03 指标</td>
+					<td>Indicator</td>
+					<td>整批、分成 100 批及逐条输入时，MA 在约定精度内一致，交叉位置完全一致。核对分页首根的 MA60 和交叉</td>
+			</tr>
+			<tr>
+					<td>M1-04 图表交付</td>
+					<td>Application、API、前端及 Docker</td>
+					<td>调整周期和参数无过期标记。点击箭头能查原因。断开外网仍可用，单容器完成第一节的四步演示</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>可手算样例</strong>　沿用《里程碑拆分说明》第 3.4 节，收盘价依次为 <code>10、10、10、10.50、10.50、10、10</code>。MA2 与 MA3 在第 3 根相等，第 4 根金叉，第 6 根死叉。M1 图上只能出现这两个交叉标记。到 M2 再验证第 5、7 根的模拟成交。</p>
+<h3 id="92-容量和速度验证">9.2 容量和速度验证</h3>
+<p>以下数字是初始验收目标，尚未实测。每次测试应记录机器、容器限额、磁盘、数据分布和版本，分别报告首次与预热后的结果。</p>
+<table>
+	<thead>
+			<tr>
+					<th>样本或操作</th>
+					<th>验证目标</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1 万行已知结果样本</td>
+					<td>核对字段转换、K 线、均线和标记</td>
+			</tr>
+			<tr>
+					<td>60 万根分钟线</td>
+					<td>验证单品种十年量级的查询、切周期和分页</td>
+			</tr>
+			<tr>
+					<td>1,000 万条成交 Tick</td>
+					<td>在 4 GiB 容器内存限制下导入完成，记录耗时与资源峰值</td>
+			</tr>
+			<tr>
+					<td>输入文件大于容器内存</td>
+					<td>分批处理并中断恢复，已发布数据保持可用</td>
+			</tr>
+			<tr>
+					<td>100 GB 以上行情库</td>
+					<td>检查局部查询实际读取的文件和数据量，验证无关分区可跳过</td>
+			</tr>
+			<tr>
+					<td>查询最近 1,000 根 K 线和两条 MA</td>
+					<td>预热后，95% 的本机接口请求在 200 毫秒内完成</td>
+			</tr>
+			<tr>
+					<td>修改均线参数</td>
+					<td>从确认参数到当前视图的曲线和标记更新，目标不超过 500 毫秒</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="93-开发仓库的验收入口">9.3 开发仓库的验收入口</h3>
+<p>下列命令是未来量化软件工程需要提供的入口。当前笔记仓库只保存设计和验收约定。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>make test-domain
+</span></span><span style="display:flex"><span>make test-storage
+</span></span><span style="display:flex"><span>make test-data
+</span></span><span style="display:flex"><span>make test-market
+</span></span><span style="display:flex"><span>make test-indicator
+</span></span><span style="display:flex"><span>make test-chart
+</span></span><span style="display:flex"><span>make test-integration
+</span></span><span style="display:flex"><span>make benchmark
+</span></span><span style="display:flex"><span>docker compose up -d --build
+</span></span></code></pre></div><p><code>make test-market</code> 同时覆盖市场规则和 K 线合成。最终人工验收时，使用实际 A 股行情核对至少一段跨午休的小时图、一次均线参数修改和一处分页边界的交叉标记。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

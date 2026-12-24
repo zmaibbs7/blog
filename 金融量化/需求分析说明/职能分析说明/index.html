@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>金融量化平台职能分析说明 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (16)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (6)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>金融量化平台职能分析说明</h1>
+    <div class="content"><h2 id="一设计目的">一、设计目的</h2>
+<p>《需求分析说明》提出了一个目标。我们希望借助 AI 快速提出、验证和调整策略，逐步形成一套有理论依据、经过验证、能够持续完善的交易体系。</p>
+<p>以均线策略为例，用户希望一次验证 100 组参数，挑出几组查看每笔交易，再把同一条策略放进实时模拟环境。要完成这件事，谁负责计算均线，谁负责运行策略，谁决定订单能否成交，谁把结果画在图上？</p>
+<p>本文从这些问题出发，说明各模块负责什么、依赖什么，以及它们如何共同完成一次交易研究。具体技术选型留给后续架构设计。</p>
+<h3 id="11-设计原则">1.1 设计原则</h3>
+<table>
+	<thead>
+			<tr>
+					<th>原则</th>
+					<th>判断标准</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>独立性</td>
+					<td>只看行情和均线时，无需启动交易策略和模拟账户。</td>
+			</tr>
+			<tr>
+					<td>可复用性</td>
+					<td>多个策略和图表能使用同一份符合条件的指标结果。</td>
+			</tr>
+			<tr>
+					<td>可替换性</td>
+					<td>从分钟 K 线撮合切换到 Tick 撮合时，策略无需重写。</td>
+			</tr>
+			<tr>
+					<td>一致性</td>
+					<td>同一策略在回测和实时模拟中遵循相同的触发、委托和记账规则。</td>
+			</tr>
+			<tr>
+					<td>可追溯性</td>
+					<td>能从一笔成交查回当时的市场信息、策略版本、判断和委托过程。</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="二系统整体架构">二、系统整体架构</h2>
+<p>整个软件由两个独立系统和连接两者的胶水层组成。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>AI 系统
+</span></span><span style="display:flex"><span>  研究助手 · 策略生成与优化 · 结果分析 · AI 决策
+</span></span><span style="display:flex"><span>                      ↕
+</span></span><span style="display:flex"><span>胶水层
+</span></span><span style="display:flex"><span>  能力开放 · 请求转换 · 数据和结果传递
+</span></span><span style="display:flex"><span>                      ↕
+</span></span><span style="display:flex"><span>传统量化系统
+</span></span><span style="display:flex"><span>  数据 · 指标 · 账户 · 行情模拟 · 策略 · 风控
+</span></span><span style="display:flex"><span>  回测 · 实时运行 · 交易撮合 · 图表 · 复盘
+</span></span></code></pre></div><h3 id="21-传统量化系统">2.1 传统量化系统</h3>
+<p>用户可以独立查看行情、编写策略、进行历史回测和实时模拟交易，并在图表和交割单中复盘。关闭 AI 后，普通量化策略仍能完整运行。</p>
+<h3 id="22-ai-系统">2.2 AI 系统</h3>
+<p>AI 可以作为研究助手，帮助用户生成、验证和改进策略。用户也可以让 AI 直接参与某条策略的买卖判断。这两项能力可以分别使用。</p>
+<h3 id="23-胶水层">2.3 胶水层</h3>
+<p>胶水层允许 AI 调用量化工具，也允许策略在需要时请求 AI 判断。它只负责传递和转换双方的请求、数据、结果及错误信息。</p>
+<h2 id="三传统量化系统的职能架构">三、传统量化系统的职能架构</h2>
+<p>传统量化系统分为四个职能层级。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>L4  应用与展示层
+</span></span><span style="display:flex"><span>    K 线图表 · 回测任务管理 · 策略版本管理 · 研究与复盘
+</span></span><span style="display:flex"><span>────────────────── 统一能力接口 ──────────────────
+</span></span><span style="display:flex"><span>L3  用户业务层
+</span></span><span style="display:flex"><span>    策略定义与判断 · 用户风控规则
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>L2  运行与执行层
+</span></span><span style="display:flex"><span>    回测引擎 · 实时引擎
+</span></span><span style="display:flex"><span>    公共内核 Core
+</span></span><span style="display:flex"><span>    K 线撮合引擎 · Tick 撮合引擎
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>L1  独立基础能力层
+</span></span><span style="display:flex"><span>    数据管理 · 指标计算 · 账户管理 · 行情模拟
+</span></span></code></pre></div><p>层级说明职责归属。实际运行时，图表可以通过公开接口直接查询行情和指标。用户在 L3 定义交易逻辑，L2 的 Core 在约定的时间调用这些逻辑。每个模块都可以围绕自己的职责独立优化。</p>
+<hr>
+<p><strong>第一部分　独立基础能力层</strong></p>
+<h2 id="四数据获取与管理模块data">四、数据获取与管理模块（Data）</h2>
+<p>数据模块负责获取、维护和更新市场信息。策略研究、回测、实时运行和独立看盘都使用这项能力。</p>
+<h3 id="41-职能组成">4.1 职能组成</h3>
+<table>
+	<thead>
+			<tr>
+					<th>职能</th>
+					<th>管理的内容</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>交易品种</td>
+					<td>股票、黄金、期货等品种的基本信息</td>
+			</tr>
+			<tr>
+					<td>市场规则</td>
+					<td>交易日历、交易时段、交易单位和交易限制</td>
+			</tr>
+			<tr>
+					<td>市场行情</td>
+					<td>历史与实时行情、逐笔数据（Tick）、各周期 K 线</td>
+			</tr>
+			<tr>
+					<td>新闻与事件</td>
+					<td>历史和实时新闻、发布时间、可获取时间、关联品种</td>
+			</tr>
+			<tr>
+					<td>数据维护</td>
+					<td>获取与更新、清洗、完整性检查、多周期处理、多品种时间对齐</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="42-多品种联动">4.2 多品种联动</h3>
+<p><strong>回测开始前必须选定参与的品种，并明确每个品种的用途。</strong> 系统只准备本次需要的数据，避免大量无关品种拖慢回测。</p>
+<p>例如，研究黄金上涨时 A 股的表现，可以这样选择。</p>
+<table>
+	<thead>
+			<tr>
+					<th>品种</th>
+					<th>本次用途</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>A 股标的</td>
+					<td>观察并允许交易</td>
+			</tr>
+			<tr>
+					<td>黄金</td>
+					<td>只观察，作为判断 A 股买卖的参考</td>
+			</tr>
+			<tr>
+					<td>原油</td>
+					<td>只观察，用于分析市场环境</td>
+			</tr>
+	</tbody>
+</table>
+<p>如果策略需要同时交易 A 股和黄金，可以在启动前将黄金也设为可交易品种。仅供观察的品种可以参与计算，不能产生有效交易委托。</p>
+<p>不同市场的交易时段可能不同。A 股收盘时，策略只能看到当时已知的黄金价格，不能提前使用当天稍后才形成的黄金收盘价。</p>
+<h3 id="43-职能边界">4.3 职能边界</h3>
+<p>数据模块提供带有时间和来源的行情、规则及新闻。Core 根据当前运行时间决定哪些信息可以交给策略，以及何时触发判断。</p>
+<h2 id="五指标计算模块indicator">五、指标计算模块（Indicator）</h2>
+<p>同一条 MA20 均线可能同时被策略、图表和多个回测任务使用。将指标计算独立出来，可以集中优化计算速度和结果复用。</p>
+<h3 id="51-职能组成">5.1 职能组成</h3>
+<p>指标模块提供基础技术指标、自定义指标、组合指标及多品种关联指标，支持历史批量计算、实时增量计算和结果复用。</p>
+<h3 id="52-两种计算方式">5.2 两种计算方式</h3>
+<table>
+	<thead>
+			<tr>
+					<th>方式</th>
+					<th>使用场景</th>
+					<th>工作方式</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>批量计算</td>
+					<td>历史回测、历史图表</td>
+					<td>一次处理一段历史数据</td>
+			</tr>
+			<tr>
+					<td>增量计算</td>
+					<td>实时行情、实时交易</td>
+					<td>新数据到来时更新已有计算结果</td>
+			</tr>
+	</tbody>
+</table>
+<p>两种方式在相同输入和计算规则下，应得到一致的结果。历史指标可以提前计算，但每个时点的结果只能使用该时点已经可见的数据。</p>
+<h3 id="53-指标复用">5.3 指标复用</h3>
+<p>假设要验证以下六组均线组合。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>MA5  + MA20      MA10 + MA20
+</span></span><span style="display:flex"><span>MA5  + MA30      MA10 + MA30
+</span></span><span style="display:flex"><span>MA5  + MA60      MA10 + MA60
+</span></span></code></pre></div><p>如果品种、行情、周期和计算规则相同，只需分别计算 MA5、MA10、MA20、MA30、MA60，就可以供六组策略使用。回测参数越多，避免重复计算的价值越大。</p>
+<h3 id="54-职能边界">5.4 职能边界</h3>
+<ul>
+<li>指标模块决定如何计算。</li>
+<li>策略声明需要哪些指标，以及如何使用结果。</li>
+<li>Core 根据时间和事件调度计算。</li>
+<li>图表决定如何展示指标。</li>
+</ul>
+<p>例如，盘中两条均线短暂金叉，收盘前又分开了。图表可以显示盘中的变化。只在收盘判断的策略由 Core 在收盘时调用，盘中的短暂金叉不会触发这条策略买入。</p>
+<h2 id="六账户管理模块account">六、账户管理模块（Account）</h2>
+<p>账户模块维护资金、持仓和资产状态，回答“当前有多少钱、持有什么、还能交易多少”。</p>
+<table>
+	<thead>
+			<tr>
+					<th>职能</th>
+					<th>管理的内容</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>资金</td>
+					<td>初始资金、可用资金、冻结资金</td>
+			</tr>
+			<tr>
+					<td>持仓</td>
+					<td>持仓数量、可用持仓、持仓成本</td>
+			</tr>
+			<tr>
+					<td>盈亏</td>
+					<td>已实现盈亏、浮动盈亏、交易费用</td>
+			</tr>
+			<tr>
+					<td>资产记录</td>
+					<td>账户权益、资金流水、资产快照</td>
+			</tr>
+	</tbody>
+</table>
+<p>委托和撤单可能引起资金冻结与释放，成交会改变资金和持仓，市场价格变化会影响资产估值。账户模块依据这些事实更新状态，交易执行模块读取账户状态。</p>
+<p>同一策略同时回测 100 组参数，每组初始资金为 100 万元，就需要维护 100 个独立的模拟账户。其中一组发生亏损或冻结资金，不影响其余 99 组。</p>
+<h2 id="七行情模拟模块market-simulator">七、行情模拟模块（Market Simulator）</h2>
+<p>真实市场数据由数据模块获取。行情模拟模块独立生成假设的市场环境，用来检验历史数据中少见或未出现过的情况。</p>
+<h3 id="71-职能组成">7.1 职能组成</h3>
+<p>用户可以手动设计或随机生成 K 线，定义特殊事件，组合新闻冲击和跨品种联动，保存完整场景供以后复用。</p>
+<h3 id="72-特殊事件">7.2 特殊事件</h3>
+<table>
+	<thead>
+			<tr>
+					<th>特殊事件</th>
+					<th>可设定的市场表现</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>重大利空</td>
+					<td>跳空下跌、波动加大</td>
+			</tr>
+			<tr>
+					<td>重大利好</td>
+					<td>快速上涨、成交量放大</td>
+			</tr>
+			<tr>
+					<td>流动性不足</td>
+					<td>可成交数量减少、买卖价差扩大</td>
+			</tr>
+			<tr>
+					<td>连续恐慌</td>
+					<td>多日持续下跌</td>
+			</tr>
+			<tr>
+					<td>跨市场冲击</td>
+					<td>多个关联品种按指定方式同时变化</td>
+			</tr>
+	</tbody>
+</table>
+<p>这些市场反应是用户设定的假设。系统需要明确标识模拟行情及模拟新闻，避免与真实历史记录混淆。</p>
+<h3 id="73-使用方式">7.3 使用方式</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>自定义或随机行情 + 特殊事件 + 多品种联动关系
+</span></span><span style="display:flex"><span>                      ↓
+</span></span><span style="display:flex"><span>              生成并保存模拟场景
+</span></span><span style="display:flex"><span>                      ↓
+</span></span><span style="display:flex"><span>         在同一场景中验证不同版本的策略
+</span></span></code></pre></div><p><strong>行情模拟负责生成市场环境，交易撮合负责判断订单在该环境中如何成交。</strong> 同一份模拟行情可以交给不同的撮合引擎，也可以单独在图表中查看。</p>
+<hr>
+<p><strong>第二部分　运行与执行层</strong></p>
+<h2 id="八运行内核的整体设计">八、运行内核的整体设计</h2>
+<blockquote>
+<p><strong>一套公共内核、两套运行引擎、多种撮合机制、多个独立运行实例。</strong></p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>       回测引擎                        实时引擎
+</span></span><span style="display:flex"><span>  历史时间 · 批量任务             真实时间 · 持续运行
+</span></span><span style="display:flex"><span>           │                            │
+</span></span><span style="display:flex"><span>           └───────────┬────────────────┘
+</span></span><span style="display:flex"><span>                       ↓
+</span></span><span style="display:flex"><span>                 公共内核 Core
+</span></span><span style="display:flex"><span>       事件调度 · 策略执行 · 订单与成交处理
+</span></span><span style="display:flex"><span>                       │
+</span></span><span style="display:flex"><span>          ┌────────────┼────────────┐
+</span></span><span style="display:flex"><span>          ↓            ↓            ↓
+</span></span><span style="display:flex"><span>      K 线撮合      Tick 撮合     外部交易系统
+</span></span><span style="display:flex"><span>          └────────────┼────────────┘
+</span></span><span style="display:flex"><span>                       ↓
+</span></span><span style="display:flex"><span>           成交反馈 → 账户更新与交易记录
+</span></span></code></pre></div><p>运行引擎决定时间如何前进、数据如何进入系统。Core 负责按照统一的交易逻辑执行策略和处理订单。模拟交易由撮合引擎判断成交，真实交易以外部返回的成交结果为准。</p>
+<p>这里共用的是内核的执行规则。每个任务都可以拥有自己的 Core 实例、运行时钟和交易状态。</p>
+<p><a href="https://nautilustrader.io/docs/latest/concepts/architecture/">NautilusTrader 的架构说明</a>展示了历史回测、实时模拟和真实交易如何共享内核。<a href="https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/algorithm-engine">LEAN 的算法引擎</a>也说明了回测与实时运行在事件到达方式上的差异。</p>
+<h2 id="九回测引擎与实时引擎">九、回测引擎与实时引擎</h2>
+<h3 id="91-两种运行方式的区别">9.1 两种运行方式的区别</h3>
+<table>
+	<thead>
+			<tr>
+					<th>对比维度</th>
+					<th>回测引擎</th>
+					<th>实时引擎</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>时间来源</td>
+					<td>历史或模拟时间</td>
+					<td>现实时间</td>
+			</tr>
+			<tr>
+					<td>时间推进</td>
+					<td>主动推进到下一个事件</td>
+					<td>跟随现实市场</td>
+			</tr>
+			<tr>
+					<td>数据来源</td>
+					<td>历史或模拟行情、新闻</td>
+					<td>实时行情、新闻</td>
+			</tr>
+			<tr>
+					<td>数据获取</td>
+					<td>提前准备，按时间读取</td>
+					<td>持续接收</td>
+			</tr>
+			<tr>
+					<td>并发能力</td>
+					<td>大量独立任务并行</td>
+					<td>一个或多个实例持续运行</td>
+			</tr>
+			<tr>
+					<td>指标计算</td>
+					<td>批量或增量</td>
+					<td>主要使用增量计算</td>
+			</tr>
+			<tr>
+					<td>成交机制</td>
+					<td>K 线或历史 Tick 撮合</td>
+					<td>实时 Tick 撮合或外部成交回报</td>
+			</tr>
+			<tr>
+					<td>图表显示</td>
+					<td>运行时默认关闭，结束后按需查看</td>
+					<td>开启后持续更新，可独立关闭</td>
+			</tr>
+			<tr>
+					<td>新闻处理</td>
+					<td>按当时可获取的时间调度</td>
+					<td>收到后按约定处理</td>
+			</tr>
+			<tr>
+					<td>运行周期</td>
+					<td>有明确起止时间</td>
+					<td>长时间持续运行</td>
+			</tr>
+			<tr>
+					<td>性能目标</td>
+					<td>相同时间内完成更多验证</td>
+					<td>及时、稳定地处理市场变化</td>
+			</tr>
+			<tr>
+					<td>中断后处理</td>
+					<td>可按原条件重新运行</td>
+					<td>需要恢复运行状态</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="92-为什么要分开运行">9.2 为什么要分开运行</h3>
+<p>回测引擎可以跳过没有事件的时段，也可以同时推进多个不同的历史日期。实时引擎需要等待真实市场变化，处理迟到的数据和随时可能到达的成交回报。分别组织运行，才能让回测充分利用计算资源，让实时交易及时处理市场变化。</p>
+<h3 id="93-为什么要共用内核">9.3 为什么要共用内核</h3>
+<p>同一策略对“收盘后判断”“有效委托”“部分成交”和“资金冻结”的理解应当一致。两种引擎共用策略调用、事件顺序、风控检查、订单处理、账户更新和理由记录规则，便于追查结果差异究竟来自数据、撮合假设还是策略本身。</p>
+<h2 id="十回测引擎backtest-engine">十、回测引擎（Backtest Engine）</h2>
+<h3 id="101-核心需求多实例并发回测">10.1 核心需求：多实例并发回测</h3>
+<p><strong>同一条策略必须支持一次提交 100 组不同参数，并发回测，分别记录结果。</strong></p>
+<p>例如，短期均线取 10 种周期，长期均线也取 10 种周期，两两组合便得到 100 组参数。用户发起一次任务，就能同时验证这些组合，无需手工启动 100 次回测。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>                     策略 A
+</span></span><span style="display:flex"><span>              10 × 10 = 100 组参数
+</span></span><span style="display:flex"><span>                        ↓
+</span></span><span style="display:flex"><span>                  回测任务调度
+</span></span><span style="display:flex"><span>          ┌─────────────┼─────────────┐
+</span></span><span style="display:flex"><span>          ↓             ↓             ↓
+</span></span><span style="display:flex"><span>       参数组 1      参数组 2   …   参数组 100
+</span></span><span style="display:flex"><span>       Core 1        Core 2         Core 100
+</span></span><span style="display:flex"><span>       独立账户       独立账户        独立账户
+</span></span><span style="display:flex"><span>       独立订单       独立订单        独立订单
+</span></span><span style="display:flex"><span>       独立状态       独立状态        独立状态
+</span></span><span style="display:flex"><span>          └─────────────┼─────────────┘
+</span></span><span style="display:flex"><span>                        ↓
+</span></span><span style="display:flex"><span>                 汇总 100 组结果
+</span></span><span style="display:flex"><span>                        ↓
+</span></span><span style="display:flex"><span>             横向比较，任选一组复盘
+</span></span></code></pre></div><p>系统应支持多个实例真正并行执行。当前能同时运行多少个实例取决于可用计算资源，剩余任务自动排队。100 组参数代表 100 个独立实验，无需固定分配 100 个线程。</p>
+<h3 id="102-回测实例之间的资源关系">10.2 回测实例之间的资源关系</h3>
+<table>
+	<thead>
+			<tr>
+					<th>资源</th>
+					<th>共享或隔离方式</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>只读历史行情、新闻和市场规则</td>
+					<td>使用相同数据版本时可以共享</td>
+			</tr>
+			<tr>
+					<td>预计算指标</td>
+					<td>输入、周期和计算规则一致时可以共享</td>
+			</tr>
+			<tr>
+					<td>策略定义</td>
+					<td>同一版本可以共享</td>
+			</tr>
+			<tr>
+					<td>参数、当前时间、策略运行状态</td>
+					<td>各实例独立</td>
+			</tr>
+			<tr>
+					<td>需要持续更新的指标状态</td>
+					<td>各实例独立</td>
+			</tr>
+			<tr>
+					<td>账户、持仓、委托、撮合状态</td>
+					<td>各实例独立</td>
+			</tr>
+			<tr>
+					<td>信号、成交、决策依据和回测结果</td>
+					<td>按参数组分别保留</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="103-回测运行流程">10.3 回测运行流程</h3>
+<ol>
+<li>选择策略版本和参数范围。</li>
+<li>选定交易品种、联动品种及各自用途。</li>
+<li>设置回测区间、初始资金、行情来源、撮合精度和费用等条件。</li>
+<li>准备历史或模拟数据，计算可复用的指标。</li>
+<li>为每组参数创建独立实例，并行运行。</li>
+<li>汇总各组表现，保留每组参数与运行记录的对应关系。</li>
+<li>选择感兴趣的结果，打开 K 线图复盘。</li>
+</ol>
+<p><strong>高速回测期间默认不绘制 K 线。</strong> 图表关闭时仍需保留复盘所需的行情引用、指标、信号、决策和成交记录。</p>
+<h3 id="104-回测结束后的结果查看">10.4 回测结束后的结果查看</h3>
+<p>以三组示例数据说明结果列表的使用方式。</p>
+<table>
+	<thead>
+			<tr>
+					<th>参数组合</th>
+					<th style="text-align: right">收益率</th>
+					<th style="text-align: right">最大回撤</th>
+					<th style="text-align: right">交易次数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>MA5 / MA20</td>
+					<td style="text-align: right">12%</td>
+					<td style="text-align: right">8%</td>
+					<td style="text-align: right">120</td>
+			</tr>
+			<tr>
+					<td>MA5 / MA30</td>
+					<td style="text-align: right">15%</td>
+					<td style="text-align: right">6%</td>
+					<td style="text-align: right">93</td>
+			</tr>
+			<tr>
+					<td>MA10 / MA60</td>
+					<td style="text-align: right">18%</td>
+					<td style="text-align: right">12%</td>
+					<td style="text-align: right">65</td>
+			</tr>
+	</tbody>
+</table>
+<p><em>表中数字仅用于说明展示方式。</em></p>
+<p>点击任意一组结果，图表应当直接显示该次运行对应的行情、指标、信号、买卖点和交易理由。用户还可以查看当时的账户变化，无需重新运行策略，也无需重新请求 AI 作出决定。</p>
+<h2 id="十一实时引擎realtime-engine">十一、实时引擎（Realtime Engine）</h2>
+<p>实时引擎持续接收市场信息，按真实时间驱动 Core。</p>
+<h3 id="111-核心职能">11.1 核心职能</h3>
+<ul>
+<li>接收实时行情和新闻，处理数据延迟、乱序和中断。</li>
+<li>根据实时行情更新各周期 K 线，区分正在形成和已经收盘的 K 线。</li>
+<li>驱动 Core 调度增量指标计算、策略判断和订单处理。</li>
+<li>向图表提供持续更新的行情、指标和交易状态。</li>
+<li>支持中断后恢复运行所需的状态。</li>
+</ul>
+<h3 id="112-三种实时使用场景">11.2 三种实时使用场景</h3>
+<table>
+	<thead>
+			<tr>
+					<th>场景</th>
+					<th>行情来源</th>
+					<th>策略用途</th>
+					<th>成交来源</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>实时看盘</td>
+					<td>真实行情</td>
+					<td>可选，仅观察信号</td>
+					<td>无</td>
+			</tr>
+			<tr>
+					<td>实时模拟交易</td>
+					<td>真实行情</td>
+					<td>产生模拟交易决定</td>
+					<td>本地 Tick 撮合</td>
+			</tr>
+			<tr>
+					<td>真实交易</td>
+					<td>真实行情</td>
+					<td>产生交易委托</td>
+					<td>外部交易系统回报</td>
+			</tr>
+	</tbody>
+</table>
+<p>实时模拟使用真实市场波动，资金和委托仍属于模拟环境。真实交易将委托交给外部交易系统，根据收到的订单状态和成交回报更新记录与账户。图表可以持续显示这三种场景，关闭图表不应中断交易。</p>
+<h2 id="十二公共内核core">十二、公共内核（Core）</h2>
+<p>Core 负责协调各模块，保证同一套交易逻辑能用在不同运行环境中。它无需了解具体策略背后的投资理论。</p>
+<h3 id="121-职能组成">12.1 职能组成</h3>
+<table>
+	<thead>
+			<tr>
+					<th>职能</th>
+					<th>负责的工作</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>时间管理</td>
+					<td>维护当前运行时间，协调交易日历和定时任务</td>
+			</tr>
+			<tr>
+					<td>事件调度</td>
+					<td>调度 Tick、K 线、新闻、指标更新和交易事件</td>
+			</tr>
+			<tr>
+					<td>策略执行</td>
+					<td>初始化、按时调用、维护每个实例的策略状态、停止运行</td>
+			</tr>
+			<tr>
+					<td>交易执行</td>
+					<td>处理交易意图和目标仓位，计算委托需求，调用风控</td>
+			</tr>
+			<tr>
+					<td>订单管理</td>
+					<td>管理委托、撤单、拒单、部分成交和全部成交</td>
+			</tr>
+			<tr>
+					<td>成交处理</td>
+					<td>调用模拟撮合或接收外部回报，通知账户、策略和记录模块</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="122-时间管理">12.2 时间管理</h3>
+<p>运行引擎提供时间来源和推进方式，Core 维护本次运行的“现在”。历史回测走到某天下午两点时，策略只能使用当时已知的新闻、价格和指标。当天的收盘价即使已在历史数据中，也不能提前用于判断。</p>
+<h3 id="123-事件调度">12.3 事件调度</h3>
+<p>策略可以声明每收到一条 Tick、每完成一根分钟或小时 K 线、每天收盘、指定新闻出现或订单成交时进行判断。Core 负责在相应时点准备好所需信息并调用策略。</p>
+<p>若策略依据一根 K 线的收盘价产生新订单，该订单不能再利用这根 K 线中已经过去的最高价或最低价成交。</p>
+<h3 id="124-策略执行与交易执行的区别">12.4 策略执行与交易执行的区别</h3>
+<table>
+	<thead>
+			<tr>
+					<th>模块</th>
+					<th>回答的问题</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>策略</td>
+					<td>想买卖什么，希望持有多少？</td>
+			</tr>
+			<tr>
+					<td>策略执行</td>
+					<td>什么时候调用策略，给它哪些信息？</td>
+			</tr>
+			<tr>
+					<td>交易执行</td>
+					<td>考虑当前持仓和未完成委托后，还需提交多少？</td>
+			</tr>
+			<tr>
+					<td>风控</td>
+					<td>这笔交易是否符合用户设定的限制？</td>
+			</tr>
+			<tr>
+					<td>撮合</td>
+					<td>在模拟市场中，委托能否成交、何时成交、成交多少？</td>
+			</tr>
+			<tr>
+					<td>账户</td>
+					<td>交易之后，资金和持仓发生了什么变化？</td>
+			</tr>
+	</tbody>
+</table>
+<p>例如，策略希望持有 1,000 股，账户已有 600 股，另有 100 股有效买入委托尚未成交。若保留原委托，交易执行模块只需再申请买入 300 股。风控通过后才能提交，账户根据实际成交数量更新持仓。</p>
+<p>这种分工参考了 <a href="https://github.com/wondertrader/wondertrader">WonderTrader 对目标仓位和交易执行的拆分</a>。</p>
+<h2 id="十三撮合引擎matching-engine">十三、撮合引擎（Matching Engine）</h2>
+<p>撮合引擎根据市场数据、订单和交易规则判断模拟成交。Core 管理委托及其状态，具体成交方式可以独立替换。</p>
+<h3 id="131-k-线撮合">13.1 K 线撮合</h3>
+<p>小时或分钟 K 线适用于快速历史回测。假设已有持仓，止损价为 95，止盈价为 108，某根小时 K 线如下。</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: right">开盘价</th>
+					<th style="text-align: right">最高价</th>
+					<th style="text-align: right">最低价</th>
+					<th style="text-align: right">收盘价</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right">100</td>
+					<td style="text-align: right">110</td>
+					<td style="text-align: right">90</td>
+					<td style="text-align: right">105</td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>路径 A    100 → 110 →  90 → 105    先触及止盈
+</span></span><span style="display:flex"><span>路径 B    100 →  90 → 110 → 105    先触及止损
+</span></span></code></pre></div><p>两条路径产生完全相同的 K 线，交易结果却可能相反。系统必须明确并记录这种情况下采用的先后顺序假设。若结果对假设很敏感，可以换用更细的行情再次验证。</p>
+<p>参考 <a href="https://nautilustrader.io/docs/latest/concepts/backtesting/bar-execution/">NautilusTrader 的 K 线撮合设计</a>。</p>
+<h3 id="132-tick-撮合">13.2 Tick 撮合</h3>
+<p>历史 Tick 可用于精细回测，实时 Tick 可用于实时模拟。逐笔行情能帮助判断价格触及的先后顺序。能否按该价格成交，还要根据可用数据考虑买卖报价、成交量、流动性、委托排队、订单延迟和滑点。</p>
+<h3 id="133-运行引擎与成交方式的组合">13.3 运行引擎与成交方式的组合</h3>
+<table>
+	<thead>
+			<tr>
+					<th>运行引擎</th>
+					<th>成交方式</th>
+					<th>主要用途</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>回测引擎</td>
+					<td>小时 K 线撮合</td>
+					<td>快速初筛策略</td>
+			</tr>
+			<tr>
+					<td>回测引擎</td>
+					<td>分钟 K 线撮合</td>
+					<td>较细地模拟成交</td>
+			</tr>
+			<tr>
+					<td>回测引擎</td>
+					<td>历史 Tick 撮合</td>
+					<td>核对触发顺序与成交细节</td>
+			</tr>
+			<tr>
+					<td>实时引擎</td>
+					<td>实时 Tick 撮合</td>
+					<td>实时模拟交易</td>
+			</tr>
+			<tr>
+					<td>实时引擎</td>
+					<td>外部真实成交回报</td>
+					<td>真实交易，无需本地模拟撮合</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="134-策略周期撮合精度与图表周期相互独立">13.4 策略周期、撮合精度与图表周期相互独立</h3>
+<table>
+	<thead>
+			<tr>
+					<th>配置项</th>
+					<th>示例设置</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>策略判断周期</td>
+					<td>1 小时</td>
+			</tr>
+			<tr>
+					<td>指标计算周期</td>
+					<td>1 小时</td>
+			</tr>
+			<tr>
+					<td>撮合数据精度</td>
+					<td>1 分钟</td>
+			</tr>
+			<tr>
+					<td>图表显示周期</td>
+					<td>15 分钟</td>
+			</tr>
+	</tbody>
+</table>
+<p>策略每小时判断一次交易机会。期间，撮合引擎可以根据分钟行情检查已生效的止损单。用户切换到 15 分钟图查看交易细节，不会改变策略触发时点和原有成交结果。</p>
+<hr>
+<p><strong>第三部分　用户业务层</strong></p>
+<h2 id="十四策略模块strategy">十四、策略模块（Strategy）</h2>
+<p>策略是对交易思想的独立表述，也可以携带自己的判断逻辑。用户可以单独新增、修改和验证一条策略。</p>
+<h3 id="141-策略的组成">14.1 策略的组成</h3>
+<table>
+	<thead>
+			<tr>
+					<th>内容</th>
+					<th>需要说明的问题</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>名称与版本</td>
+					<td>这次使用的是哪条策略的哪个版本？</td>
+			</tr>
+			<tr>
+					<td>理论依据</td>
+					<td>为什么认为这个策略可能有效？</td>
+			</tr>
+			<tr>
+					<td>适用环境与失效条件</td>
+					<td>适合什么市场，出现什么情况需要重新审视？</td>
+			</tr>
+			<tr>
+					<td>关联品种</td>
+					<td>需要观察和允许交易哪些品种？</td>
+			</tr>
+			<tr>
+					<td>数据依赖</td>
+					<td>需要哪些行情、新闻和指标？</td>
+			</tr>
+			<tr>
+					<td>参数</td>
+					<td>哪些条件可以调整？</td>
+			</tr>
+			<tr>
+					<td>触发条件</td>
+					<td>什么时间、什么事件发生时进行判断？</td>
+			</tr>
+			<tr>
+					<td>判断逻辑</td>
+					<td>如何决定买入、卖出或持有？</td>
+			</tr>
+			<tr>
+					<td>仓位目标</td>
+					<td>希望持有多少资产？</td>
+			</tr>
+			<tr>
+					<td>决策理由</td>
+					<td>本次决定依据哪些条件和当时的数据？</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="142-策略的表达方式">14.2 策略的表达方式</h3>
+<ul>
+<li><strong>规则型策略</strong>可以声明“MA5 上穿 MA20 时考虑买入”，由通用规则判断能力解释条件。</li>
+<li><strong>自定义逻辑策略</strong>可以自带判断逻辑，例如根据多个品种之间的关系动态调整仓位。</li>
+<li><strong>AI 决策策略</strong>将约定的输入交给独立的 AI 模块，使用其预测或买卖决定。</li>
+</ul>
+<h3 id="143-策略与-core-的边界">14.3 策略与 Core 的边界</h3>
+<p>策略声明需要哪些信息、何时判断，并给出决定及依据。Core 准备信息、按时调用、接收结果并组织后续交易。新增一条黄金与股票联动策略，原则上只需增加策略定义和判断逻辑。</p>
+<h2 id="十五风险管理模块risk">十五、风险管理模块（Risk）</h2>
+<p>用户可以针对不同策略定义、修改和替换风险规则。规则属于用户业务层，调用和执行检查结果由 Core 负责。</p>
+<h3 id="151-用户风险规则">15.1 用户风险规则</h3>
+<p>用户可以限制单个品种的持仓比例、单笔投入、单日亏损、最大回撤和总体仓位，也可以规定在某类市场事件发生后暂停交易。</p>
+<h3 id="152-风控与市场约束的区别">15.2 风控与市场约束的区别</h3>
+<table>
+	<thead>
+			<tr>
+					<th>限制条件</th>
+					<th>负责模块</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>单只股票最多持有 30% 仓位</td>
+					<td>用户风控</td>
+			</tr>
+			<tr>
+					<td>账户回撤超过指定比例后暂停交易</td>
+					<td>用户风控</td>
+			</tr>
+			<tr>
+					<td>当前是否在交易时段、委托数量是否符合最小交易单位</td>
+					<td>市场规则与交易执行</td>
+			</tr>
+			<tr>
+					<td>当前账户资金或可用持仓是否充足</td>
+					<td>账户与交易执行</td>
+			</tr>
+	</tbody>
+</table>
+<p>Core 在提交委托前调用风控，并记录检查结果和原因。用户可以调整风险偏好，市场规则和账户约束仍然有效。</p>
+<hr>
+<p><strong>第四部分　应用与展示层</strong></p>
+<h2 id="十六k-线图表模块chart">十六、K 线图表模块（Chart）</h2>
+<p>K 线图表独立负责展示和交互，通过公开 API 查询历史结果或订阅实时变化。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>                 K 线图表
+</span></span><span style="display:flex"><span>                    ↕
+</span></span><span style="display:flex"><span>                 公开 API
+</span></span><span style="display:flex"><span>      ┌────────┬────┴─────┬────────┐
+</span></span><span style="display:flex"><span>   市场数据   指标结果   交易记录   新闻事件
+</span></span></code></pre></div><h3 id="161-核心功能">16.1 核心功能</h3>
+<ul>
+<li>显示历史和实时 K 线，切换周期，对比多个品种。</li>
+<li>在主图和副图展示指标、新闻、特殊事件及自定义标记。</li>
+<li>分别标示策略信号、委托和成交位置，点击后查看原因。</li>
+<li>按指定时间回放历史行情和交易过程。</li>
+</ul>
+<h3 id="162-不同场景下的图表显示">16.2 不同场景下的图表显示</h3>
+<table>
+	<thead>
+			<tr>
+					<th>场景</th>
+					<th>图表行为</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>独立看盘</td>
+					<td>直接读取行情和指标，无需启动交易账户</td>
+			</tr>
+			<tr>
+					<td>高速回测</td>
+					<td>默认关闭，不逐根绘制 K 线</td>
+			</tr>
+			<tr>
+					<td>回测完成</td>
+					<td>任选一组参数，加载相应的历史结果</td>
+			</tr>
+			<tr>
+					<td>实时模拟</td>
+					<td>持续更新行情、指标和模拟交易状态</td>
+			</tr>
+			<tr>
+					<td>真实交易</td>
+					<td>展示真实行情和外部成交回报</td>
+			</tr>
+			<tr>
+					<td>历史复盘</td>
+					<td>按指定时间播放记录，支持暂停和查看细节</td>
+			</tr>
+	</tbody>
+</table>
+<p>图表的开关、刷新频率和显示周期都不应改变 Core 的运行速度与交易决定。</p>
+<h3 id="163-交易信号与成交标记">16.3 交易信号与成交标记</h3>
+<p>以金叉做多为例，图表应标出所有金叉，并区分哪些金叉触发了买入决定、哪些提交了委托、哪些最终成交。</p>
+<p>如果图上有金叉而交割单中没有买入，用户应能查明是黄金联动条件未满足、风控拒绝了委托，还是订单已经提交却未成交。</p>
+<p>图表独立提供展示能力的设计参考了 <a href="https://github.com/vnpy/vnpy">vn.py 的图表组件</a>。</p>
+<h2 id="十七研究与分析模块research">十七、研究与分析模块（Research）</h2>
+<h3 id="171-策略版本管理">17.1 策略版本管理</h3>
+<p>每次修改都保留原版本，记录这次想验证的假设、修改原因、参数和对应回测结果。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>策略 A
+</span></span><span style="display:flex"><span>├── V1.0  基础均线策略
+</span></span><span style="display:flex"><span>├── V1.1  增加黄金联动条件
+</span></span><span style="display:flex"><span>├── V1.2  增加震荡行情过滤
+</span></span><span style="display:flex"><span>├── V1.3  加入新闻事件判断
+</span></span><span style="display:flex"><span>└── V2.0  在回测中引入 AI 决策
+</span></span></code></pre></div><h3 id="172-回测结果分析">17.2 回测结果分析</h3>
+<p>比较收益率、最大回撤、胜率、盈亏比、交易次数及费用，观察不同参数和版本在不同市场环境下的表现。比较前应能核对行情区间、初始资金、撮合规则和费用等条件。</p>
+<p>批量研究与结果分析可参考 <a href="https://vectorbt.dev/api/portfolio/base/">vectorbt 的组合模拟与分析流程</a>。</p>
+<h3 id="173-交易复盘与原因追溯">17.3 交易复盘与原因追溯</h3>
+<p>从 K 线图或交割单选中任意一笔交易，都应该能沿着下面的过程查回去。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>策略版本和参数 → 当时可见的行情、指标与新闻
+</span></span><span style="display:flex"><span>                          ↓
+</span></span><span style="display:flex"><span>                  触发条件和决策理由
+</span></span><span style="display:flex"><span>                          ↓
+</span></span><span style="display:flex"><span>                 风控结果与委托过程
+</span></span><span style="display:flex"><span>                          ↓
+</span></span><span style="display:flex"><span>                 实际成交与账户变化
+</span></span></code></pre></div><p>各环节在运行时记录事实，复盘时把这些记录关联起来。对于 AI 决策，保留当时的输入、输出和模型提供的说明。模型说明供复盘参考，不能据此还原模型内部的完整推理过程。</p>
+<p>目标持仓、成交结果和账户变化之间的核对可参考 <a href="https://dorislab.github.io/DoriBT/guide/quickstart.html">DoriBT 的回测示例</a>。</p>
+<hr>
+<p><strong>第五部分　AI 系统与胶水层</strong></p>
+<h2 id="十八ai-系统">十八、AI 系统</h2>
+<h3 id="181-ai-作为策略研究助手">18.1 AI 作为策略研究助手</h3>
+<p>用户可以直接提出“帮我看看均线金叉策略在震荡行情中为什么容易亏损”。AI 与用户讨论交易假设，调用量化工具查询数据、回测和分析交易，提出修改建议，生成新版本，再用相同条件比较。</p>
+<p>研究助手可以在策略运行前后参与工作。生成好的普通策略可以脱离 AI 独立运行。</p>
+<h3 id="182-ai-作为交易决策者">18.2 AI 作为交易决策者</h3>
+<p>用户可以约定输入的数据和组织方式，包括行情、技术指标、新闻、关联品种、当前账户与持仓。AI 可以提供预测结果供策略判断，也可以直接生成买入、卖出、持有或目标仓位的决定。</p>
+<p>将模型预测与策略判断分开，可参考 <a href="https://qlib.readthedocs.io/en/latest/component/strategy.html">QLib 的模型信号与投资组合策略设计</a>。</p>
+<p>AI 决策模块可以独立启用、关闭或替换。它产生的交易意图仍须经过交易执行、风控和订单处理。本篇讨论 AI 直接决策的回测，AI 自动实盘交易留待单独设计。</p>
+<h2 id="十九胶水层integration">十九、胶水层（Integration）</h2>
+<h3 id="191-ai-主动调用量化系统">19.1 AI 主动调用量化系统</h3>
+<table>
+	<thead>
+			<tr>
+					<th>开放能力</th>
+					<th>AI 可以完成的操作</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>数据查询</td>
+					<td>获取指定品种的行情和新闻</td>
+			</tr>
+			<tr>
+					<td>指标计算</td>
+					<td>计算与查询指定指标</td>
+			</tr>
+			<tr>
+					<td>策略管理</td>
+					<td>创建、修改和保存策略版本</td>
+			</tr>
+			<tr>
+					<td>回测管理</td>
+					<td>提交单次或批量回测，查询进度和结果</td>
+			</tr>
+			<tr>
+					<td>行情模拟</td>
+					<td>创建特殊事件、随机行情和组合场景</td>
+			</tr>
+			<tr>
+					<td>图表操作</td>
+					<td>显示 K 线、指标、信号和成交标记</td>
+			</tr>
+			<tr>
+					<td>账户查询</td>
+					<td>获取资金、持仓和账户变化</td>
+			</tr>
+			<tr>
+					<td>研究分析</td>
+					<td>比较绩效，追查历史交易原因</td>
+			</tr>
+	</tbody>
+</table>
+<p>这些能力可以通过 MCP 或 Skill 等方式提供给 AI。图形界面和 AI 使用同一套量化能力。</p>
+<h3 id="192-量化系统主动调用-ai">19.2 量化系统主动调用 AI</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>Core 调用策略
+</span></span><span style="display:flex"><span>      ↓
+</span></span><span style="display:flex"><span>策略请求 AI 判断
+</span></span><span style="display:flex"><span>      ↓
+</span></span><span style="display:flex"><span>胶水层传递当前允许使用的信息
+</span></span><span style="display:flex"><span>      ↓
+</span></span><span style="display:flex"><span>AI 返回预测或交易决定及说明
+</span></span><span style="display:flex"><span>      ↓
+</span></span><span style="display:flex"><span>策略接收结果，Core 继续处理交易
+</span></span></code></pre></div><h3 id="193-职能边界">19.3 职能边界</h3>
+<p>胶水层负责开放能力、转换请求、传递结果和反馈异常。指标计算、撮合、账户记账和 AI 决策由各自模块完成。如果调用失败，应记录失败原因，不能把缺失的结果当成交易指令。</p>
+<hr>
+<p><strong>第六部分　完整使用流程与架构验证</strong></p>
+<h2 id="二十从一个交易想法到完整策略体系">二十、从一个交易想法到完整策略体系</h2>
+<blockquote>
+<p>帮我研究一下，当 A 股出现均线金叉，同时黄金价格上涨时买入股票，这个策略的效果怎么样？</p>
+</blockquote>
+<table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th>系统如何帮助用户验证</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1. 策略生成</td>
+					<td>明确金叉周期、黄金涨幅的比较区间和买卖规则，设定黄金仅供观察。</td>
+			</tr>
+			<tr>
+					<td>2. 批量回测</td>
+					<td>固定其他条件，同一策略并发验证 100 组均线参数。</td>
+			</tr>
+			<tr>
+					<td>3. 结果初筛</td>
+					<td>比较收益、回撤、交易次数和不同区间的稳定性。</td>
+			</tr>
+			<tr>
+					<td>4. 精细验证</td>
+					<td>对选中的参数组合，改用分钟行情或历史 Tick 核对成交细节。</td>
+			</tr>
+			<tr>
+					<td>5. 独立验证</td>
+					<td>使用未参与参数优化的历史区间检验策略。</td>
+			</tr>
+			<tr>
+					<td>6. 压力测试</td>
+					<td>加入随机行情、突发新闻和跨品种冲击，观察策略如何应对。</td>
+			</tr>
+			<tr>
+					<td>7. 实时模拟</td>
+					<td>使用真实市场行情和模拟账户，持续观察策略表现。</td>
+			</tr>
+			<tr>
+					<td>8. 人工复盘</td>
+					<td>点击图表和交割单，确认每次判断、成交与未成交是否符合预期。</td>
+			</tr>
+			<tr>
+					<td>9. 策略调整</td>
+					<td>根据验证结果修正假设、保留或修改规则，并记录原因。</td>
+			</tr>
+	</tbody>
+</table>
+<p>每一轮研究都应留下可以复查的证据，帮助用户判断策略在哪些条件下有效、什么情况下可能失效，以及调整是否改善了原来的问题。</p>
+<h2 id="二十一架构合理性的验证标准">二十一、架构合理性的验证标准</h2>
+<table>
+	<thead>
+			<tr>
+					<th>验证场景</th>
+					<th>预期结果</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>移除 AI 系统</td>
+					<td>传统量化系统和普通策略仍能独立运行</td>
+			</tr>
+			<tr>
+					<td>新增交易策略</td>
+					<td>无需修改公共内核</td>
+			</tr>
+			<tr>
+					<td>新增技术指标</td>
+					<td>策略与图表都能使用</td>
+			</tr>
+			<tr>
+					<td>更换用户风控规则</td>
+					<td>无需修改交易执行流程</td>
+			</tr>
+			<tr>
+					<td>切换撮合精度</td>
+					<td>可以独立选用 K 线或 Tick 撮合</td>
+			</tr>
+			<tr>
+					<td>同一策略并发回测 100 组参数</td>
+					<td>各组账户、订单、策略状态和结果互不干扰</td>
+			</tr>
+			<tr>
+					<td>对确定性策略分别串行和并行回测</td>
+					<td>输入与规则相同时，各组信号、成交和账户结果一致</td>
+			</tr>
+			<tr>
+					<td>回测过程中关闭图表</td>
+					<td>任务正常完成</td>
+			</tr>
+			<tr>
+					<td>回测完成后打开图表</td>
+					<td>任意一组参数都能追溯到对应的交易过程</td>
+			</tr>
+			<tr>
+					<td>实时模拟时关闭图表</td>
+					<td>引擎继续接收行情、运行策略并处理成交</td>
+			</tr>
+			<tr>
+					<td>更换随机市场环境</td>
+					<td>原有策略仍能验证，同一场景可以重复使用</td>
+			</tr>
+			<tr>
+					<td>图表出现金叉却没有成交</td>
+					<td>可以查明是策略条件、风控还是委托成交环节的原因</td>
+			</tr>
+			<tr>
+					<td>更换 AI 模型</td>
+					<td>量化系统的基础业务逻辑无需修改</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="二十二核心职能划分总结">二十二、核心职能划分总结</h2>
+<table>
+	<thead>
+			<tr>
+					<th>模块</th>
+					<th>核心职责</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>数据模块</td>
+					<td>获取和维护市场信息</td>
+			</tr>
+			<tr>
+					<td>指标模块</td>
+					<td>计算并复用指标结果</td>
+			</tr>
+			<tr>
+					<td>账户模块</td>
+					<td>记录资金、资产和持仓变化</td>
+			</tr>
+			<tr>
+					<td>行情模拟模块</td>
+					<td>构建可重复使用的假设市场环境</td>
+			</tr>
+			<tr>
+					<td>回测引擎</td>
+					<td>快速并行验证多组策略参数</td>
+			</tr>
+			<tr>
+					<td>实时引擎</td>
+					<td>持续跟随现实市场运行</td>
+			</tr>
+			<tr>
+					<td>公共内核</td>
+					<td>按时间和事件组织策略执行、委托及成交处理</td>
+			</tr>
+			<tr>
+					<td>撮合引擎</td>
+					<td>根据行情和成交假设模拟订单成交</td>
+			</tr>
+			<tr>
+					<td>策略模块</td>
+					<td>表达交易思想并作出交易判断</td>
+			</tr>
+			<tr>
+					<td>风控模块</td>
+					<td>判断用户允许承担哪些风险</td>
+			</tr>
+			<tr>
+					<td>图表模块</td>
+					<td>直观展示市场、信号与交易过程</td>
+			</tr>
+			<tr>
+					<td>研究分析模块</td>
+					<td>比较结果、追溯原因和检验策略修改</td>
+			</tr>
+			<tr>
+					<td>AI 研究助手</td>
+					<td>协助提出、验证和调整策略</td>
+			</tr>
+			<tr>
+					<td>AI 决策模块</td>
+					<td>根据约定信息提供预测或交易决定</td>
+			</tr>
+			<tr>
+					<td>胶水层</td>
+					<td>双向传递 AI 与量化系统的请求、数据和结果</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>回测引擎追求速度，实时引擎追求稳定性，公共内核保证交易逻辑的一致性，撮合引擎根据可用数据和规则控制模拟精度。</strong></p>
+<p>从并发验证 100 组参数到追查一笔未成交的委托，用户都能回到最初的交易假设，检查策略是否按预期运行，并据此决定下一次如何调整。</p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>
