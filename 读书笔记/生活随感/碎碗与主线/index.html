@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>碎碗与主线 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (6)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>碎碗与主线</h1>
+    <div class="content"><h1 id="碎碗与主线">碎碗与主线</h1>
+<p>——一次关于觉察、目标与人生的问答</p>
+<blockquote>
+<p>编者按：本文由一场真实的对话整理而成。问者三十五岁，毕业十余年，数度辗转于职场，亦修习内观。答者以平实之语相酬，并于各节引佛典与禅门旧事为证。体例仿《论语》，一问一答，不求高深，但求可用。</p>
+<p>文中故事的出处与版本差异，见文末附录。</p>
+</blockquote>
+<hr>
+<h2 id="一碗">一、碗</h2>
+<p><strong>问曰：</strong> 一不小心打碎了碗，亲戚责我浪费，我愤怒而羞愧；有人说&quot;连个碗都拿不好，你还能干成什么&quot;，我惭愧而自疑；有人说&quot;岁岁平安&quot;，我却觉得被宽慰。碗只碎了一次，情绪为何有三种？</p>
+<p><strong>答曰：</strong> 碗碎是事实，三句话是三种解释。情绪生于解释，不生于碗。</p>
+<p><strong>问曰：</strong> 然则别人的话，皆可不听？</p>
+<p><strong>答曰：</strong> 不然。取其信息，不取其评判。&ldquo;拿稳些&quot;是信息，收下；&ldquo;你还能干成什么&quot;是以一事断全人，不必接受；&ldquo;岁岁平安&quot;是善意，欣然领受。</p>
+<p><strong>问曰：</strong> 何谓&quot;以一事断全人&rdquo;？</p>
+<p><strong>答曰：</strong> 一只碗，推不出一个人的一生。</p>
+<p><strong>问曰：</strong> 可有古人之事，可以印证？</p>
+<p><strong>答曰：</strong> 有两则。</p>
+<p>其一，佛说&quot;二箭&rdquo;。佛陀对弟子说：凡夫身上受了一支箭，会痛；若又因此忧愁、悲叹、怨恨，便是再中第二支箭。智者只受第一支。</p>
+<p>碗碎了，手忙脚乱，是第一支箭，无可避免。&ldquo;我怎么这么没用&rdquo;，是第二支箭，是我们自己射向自己的。</p>
+<p>其二，佛陀受骂。有个婆罗门当面辱骂佛陀，佛陀静静听完，问他：若你备了饭食请客，客人不受，饭归谁？婆罗门说：归我。佛陀说：你今日骂我，我不接受，这些话也就归你了。</p>
+<p>别人说&quot;你还能干成什么&rdquo;，是递过来的一份礼。<strong>接不接，在我。</strong></p>
+<hr>
+<h2 id="二思绪">二、思绪</h2>
+<p><strong>问曰：</strong> 我打坐内观，思绪常将我拉走，想起时便拉回来。人生中的突发之事，是否也如这些思绪？</p>
+<p><strong>答曰：</strong> 然。内观不是不走神，而是走神之后知道自己走神，再回来。修行不在于不起情绪，而在于缩短&quot;被拖走&quot;与&quot;觉察&quot;之间的距离。</p>
+<p><strong>问曰：</strong> 如此说来，被打断、被激怒，并非过失？</p>
+<p><strong>答曰：</strong> 并非过失。人不能不被打扰，所能做的，是不长久地被带走。</p>
+<p><strong>问曰：</strong> 如何才算&quot;被带走&quot;？</p>
+<p><strong>答曰：</strong> 禅门有一则旧事。两位僧人同行，至河边，见一少女无法过河。老僧上前，将她背过河去，放下，各自赶路。</p>
+<p>小僧一路不语，走了好几里，终于忍不住说：我们出家人不近女色，你怎么背她？老僧说：我早已把她放下了，你怎么还背着？</p>
+<p>河边的事只发生了一刻，<strong>多出来的那几里，是心在背。</strong></p>
+<p>碗碎了一刻，之后几天几夜仍在想，那几天几夜，便是&quot;几里路&quot;。</p>
+<hr>
+<h2 id="三主线">三、主线</h2>
+<p><strong>问曰：</strong> 内观的主线，是扫描全身。人生的主线是什么？是挣钱、升官、发财，还是开心淡定地活着？</p>
+<p><strong>答曰：</strong> 挣钱升官，多是手段与阶段；开心淡定，更近于状态。主线不应是一个要达成的目标，而应是分心之后可以回去的方向。目标会因成败而动摇，方向不会。</p>
+<p><strong>问曰：</strong> 如何找到这个方向？</p>
+<p><strong>答曰：</strong> 问自己：若钱与职位都不再是尺度，临终之时，我希望自己怎样活过？</p>
+<p><strong>问曰：</strong> 我已许久不曾想过此事，竟难以作答。</p>
+<p><strong>答曰：</strong> 难答，不是无答，是太久未问。佛典里有一位妇人，也是被这一问找上门的。</p>
+<p>她叫乔达弥，独子夭亡，她抱着孩子的遗体，挨家挨户求药。有人指点她去见佛陀。佛陀说：你去城里，向没有死过人的人家，讨几粒芥子来，我便救他。</p>
+<p>她走遍了全城，每一家都说：有，我们家也死过人。天黑时，她终于明白，死亡不是她一人的灾祸，而是所有人的归处。</p>
+<p><strong>问曰：</strong> 这与&quot;临终之问&quot;有何关系？</p>
+<p><strong>答曰：</strong> 她不是被告知了道理，而是自己走了一遍，才相信。你问自己临终的事，不是为了悲观，而是为了知道哪些事值得用有限的时间去做。</p>
+<p><strong>问曰：</strong> 想了一想，我希望家庭和睦，妻子欢喜；希望写下些文字，能帮到人，能启发人。至于事业之成就、钱财之多寡，如今想来，反觉可笑。</p>
+<p><strong>答曰：</strong> 你已经答了。这两条，不依赖职位，不因一时成败而失效。至于&quot;可笑&quot;二字，莫要矫枉过正：钱非意义，却是成全前两条的条件。不崇拜它，也不鄙视它，当作工具便好。</p>
+<hr>
+<h2 id="四循环">四、循环</h2>
+<p><strong>问曰：</strong> 我毕业之后，不知何去何从。求学时有人说要好好考试、上好大学，工作后人人向钱看齐。我每做半年、一年，至多两年半，便因&quot;受不了&quot;而离职；囊中羞涩，又去求职，周而复始。</p>
+<p><strong>答曰：</strong> 这未必是意志薄弱。你所做之事，服务的是&quot;向钱看齐&quot;，而你心中的主线不在那里，于是总有&quot;受不了&quot;的信号。离职时又无新的方向可去，只得被生存推着，回到同样的地方。</p>
+<p><strong>问曰：</strong> 那么，我该立刻辞职去写作吗？</p>
+<p><strong>答曰：</strong> 不必。主线不等于立刻放弃生计。把工作当作底盘，选择能让你安稳而不耗尽你的；每周留出固定的时间写作，哪怕只有两小时；家庭是主线的一部分，不是为主线而可牺牲之物。</p>
+<p><strong>问曰：</strong> 工作若无意义，如何当作修行？</p>
+<p><strong>答曰：</strong> 相传百丈怀海禅师，年迈仍每日与众僧一同下地劳作。弟子不忍，将他的农具藏起来。老禅师便不吃饭，说：一日不作，一日不食。</p>
+<p>在禅门看来，劳作不在修行之外。工作未必有宏大的意义，但<strong>怎样做它，是可以修的</strong>：专注于手上的事，做完就放下，不把它做成怨气的来源。这样，它才能成为你的底盘，而不是你的牢笼。</p>
+<hr>
+<h2 id="五觉察之后">五、觉察之后</h2>
+<p><strong>问曰：</strong> 我所理解的是：先觉察，再客观评价，然后回到中长期目标。工作时回到工作目标，周末回到生活目标。可有需补充之处？</p>
+<p><strong>答曰：</strong> 有四处。</p>
+<p>其一，评价之后，要分辨<strong>噪音与信号</strong>。一时之烦、他人之责，是噪音，放下即可；同一种情绪反复而来，是信号，它在告诉你目标与现实不合。若遇信号也强行拉回，便成了压抑。</p>
+<p>其二，<strong>先安顿情绪，再评价</strong>。怒火正盛时讲道理，多半是以理压情。先看见它，接纳它，待其降温。</p>
+<p>其三，目标要<strong>分层</strong>，且要有回得去的小目标。工作目标须与主线相连，否则撑不住你。大目标太远，分心之后难以回去；&ldquo;今日写三百字&quot;&ldquo;晚上陪妻子散步&rdquo;，才是可以回去的地方。</p>
+<p>其四，<strong>允许例外</strong>。家人需要你时，放下手头的目标，恰是回到主线。目标服务于主线，不是主线本身。</p>
+<p><strong>问曰：</strong> 小目标真有那么大的力量吗？</p>
+<p><strong>答曰：</strong> 佛陀弟子中有一位周利槃特，天资愚钝，一首短偈，学了又忘，忘了又学，连兄长都劝他还俗。他在门外哭泣，佛陀见了，没有教他更多的经，只给了他一把扫帚、一块抹布，让他一边扫地，一边念：&ldquo;拂尘，扫垢。&rdquo;</p>
+<p>他日复一日地扫，念，终有一日忽然明白：所要扫的尘垢，不在地上，在心里。后来他证得了阿罗汉果。</p>
+<p>他没有宏大的目标，只有一个&quot;回得去&quot;的小动作。<strong>能被打断、又能回来的，往往就是这样一把扫帚。</strong></p>
+<hr>
+<h2 id="六两种佛系">六、两种佛系</h2>
+<p><strong>问曰：</strong> 若我不为一只碗而自扰，或许许多事情的走向都会因此不同。这算不算&quot;佛系&rdquo;？</p>
+<p><strong>答曰：</strong> 佛系有二。其一是放下执着：看见情绪而不被绑架，仍认真做事，吸取教训。其二是回避反思：凡事&quot;算了&quot;，不再成长。</p>
+<p><strong>问曰：</strong> 我从前打碎碗，会因此更加小心。</p>
+<p><strong>答曰：</strong> 小心并非坏事。有害的，是附着其上的羞愧与自我否定。<strong>留下教训，放下羞愧。</strong></p>
+<p><strong>问曰：</strong> 两者之间，如何拿捏？</p>
+<p><strong>答曰：</strong> 《四十二章经》里有个故事。一位沙门夜里诵经，声音悲苦，几乎想放弃修行。佛陀问他：你出家前做过什么？他说：弹琴。佛陀问：弦太松，会怎样？答：不响。弦太紧呢？答：会断。不松不紧呢？答：诸音和谐。</p>
+<p>佛陀说：修行也是这样。</p>
+<p>太紧，是对自己苛责，一只碗也能让你羞愧数日；太松，是对一切放任，从此不再长进。<strong>不紧不松，才弹得出曲子。</strong></p>
+<hr>
+<h2 id="七总括">七、总括</h2>
+<p><strong>问曰：</strong> 这一番话，可否一言以蔽之？</p>
+<p><strong>答曰：</strong> 可以：</p>
+<blockquote>
+<p>觉察 → 安顿情绪 → 辨噪音与信号 → 噪音则回到当下的小目标，信号则复盘并调整方向。</p>
+</blockquote>
+<p><strong>问曰：</strong> 人由经历所构成吗？</p>
+<p><strong>答曰：</strong> 经历塑造人，但真正构成人的，是人如何回应经历。能于事后如此反思，便已在回主线的路上。迷茫不是退步，是重新发问的开始。</p>
+<hr>
+<h2 id="附一给读者的三个小练习">附一：给读者的三个小练习</h2>
+<ol>
+<li><strong>问临终</strong>：若钱与职位都不再是尺度，我希望怎样活过？写下三句。</li>
+<li><strong>记信号</strong>：下次出现&quot;受不了&quot;时，写下：发生了什么，我感到什么，这是第几次。</li>
+<li><strong>立小锚</strong>：为主线定一个今天就能做到的小动作，被打断后便回到它。</li>
+</ol>
+<h2 id="附二故事出处说明">附二：故事出处说明</h2>
+<p>这些故事流传已久，各处文字略有出入。本文取其大意，作了白话改写，并非原文引用。若要深入，建议读者查阅原典。</p>
+<table>
+	<thead>
+			<tr>
+					<th>故事</th>
+					<th>出处</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>第二支箭</td>
+					<td>《杂阿含经》卷十七（《箭经》）；巴利语系《相应部·箭经》</td>
+			</tr>
+			<tr>
+					<td>佛陀受骂，不受则归于骂者</td>
+					<td>《杂阿含经》《骂詈经》；巴利语系《相应部·骂詈经》</td>
+			</tr>
+			<tr>
+					<td>两僧过河</td>
+					<td>禅门流传的公案式故事，常见于日本禅宗故事集，并无确定的经典出处</td>
+			</tr>
+			<tr>
+					<td>乔达弥求芥子</td>
+					<td>巴利语系《法句经注》《长老尼偈注》</td>
+			</tr>
+			<tr>
+					<td>百丈&quot;一日不作，一日不食&quot;</td>
+					<td>百丈怀海的事迹，相传，文字多见于后世禅宗语录</td>
+			</tr>
+			<tr>
+					<td>周利槃特扫地</td>
+					<td>《增一阿含经》《法句譬喻经》等</td>
+			</tr>
+			<tr>
+					<td>弹琴与弦</td>
+					<td>《四十二章经》；巴利语系《增支部》中亦有类似的&quot;二十亿耳&quot;故事</td>
+			</tr>
+	</tbody>
+</table>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

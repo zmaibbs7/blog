@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>仿真机器人职业规划 | 个人知识库</title>
+    <meta name="description" content="基于 Obsidian 与 Hugo 构建的个人知识库">
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1f1f1c;
+        --muted: #5f5b53;
+        --line: #d9d1c3;
+        --accent: #8a4b2a;
+        --tag-bg: #efe7d8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top, #efe5d3 0%, #f5f1e8 40%, #f5f1e8 100%);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 36px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tag-bg);
+        font-size: 0.9rem;
+        color: var(--ink);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .nav a:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 28px 0 64px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(53, 42, 23, 0.05);
+      }
+
+      .list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .note-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      article h2,
+      article h1 {
+        margin-top: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--tag-bg);
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+
+      .content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.95rem;
+      }
+
+      .content th,
+      .content td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content th {
+        background: var(--tag-bg);
+      }
+
+      .content pre {
+        background: #2b2926;
+        color: #f5f1e8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      .content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--tag-bg);
+        border-radius: 0 8px 8px 0;
+      }
+
+      footer {
+        padding: 24px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/blog/">
+          <div class="brand">个人知识库</div>
+        </a>
+        <div class="tagline">基于 Obsidian 与 Hugo 构建的个人知识库</div>
+        <nav class="nav">
+          <a href="/blog/">全部栏目</a>
+          
+            <a href="/blog/%E6%B0%94%E5%8A%9F/">气功 (10)</a>
+          
+            <a href="/blog/%E4%BF%AE%E5%BF%83/">修心 (5)</a>
+          
+            <a href="/blog/%E6%80%A7%E5%91%BD%E5%8F%8C%E4%BF%AE/">性命双修 (1)</a>
+          
+            <a href="/blog/%E9%87%91%E8%9E%8D%E9%87%8F%E5%8C%96/">金融量化 (11)</a>
+          
+            <a href="/blog/%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/">技术文档 (2)</a>
+          
+            <a href="/blog/%E4%B8%AA%E4%BA%BA/">个人s (9)</a>
+          
+            <a href="/blog/%E6%97%A5%E8%AE%B0/">日记s (6)</a>
+          
+            <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s (1)</a>
+          
+            <a href="/blog/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记s (8)</a>
+          
+          
+            <a href="/blog/about/">关于</a>
+          
+        </nav>
+      </header>
+
+      <main>
+        <article class="card">
+    <div class="meta" style="margin-bottom: 8px;">
+      
+        
+          <a href="/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">职业规划s</a> ·
+        
+      
+      2026-12-24
+      
+    </div>
+    <h1>仿真机器人职业规划</h1>
+    <div class="content"><h2 id="一为什么选择这个职业">一、为什么选择这个职业？</h2>
+<p>你已经具备三个比较有价值的优势：</p>
+<ul>
+<li><strong>懂机器人业务</strong>，做过割草机器人、扫地机器人的中台开发。</li>
+<li><strong>懂仿真开发</strong>，独立模拟过定位、里程计、碰撞等模块。</li>
+<li><strong>懂规模化验证</strong>，实现过单机上百个 Docker 并发运行、上万条自动化用例。</li>
+</ul>
+<p>未来随着 AI 参与越来越多的软件开发和机器人决策，企业需要解决一个问题：</p>
+<p><strong>如何快速、低成本地判断 AI 写的代码、训练的模型到底好不好？</strong></p>
+<p>仿真正好可以承担其中重要的验证工作，同时为 AI 训练提供环境和数据。</p>
+<p>这个方向既能继承你的过去，又能衔接 AI 的发展。</p>
+<h2 id="二职业发展的三个阶段">二、职业发展的三个阶段</h2>
+<p>将你已经掌握的业务仿真作为起点，未来分三个阶段发展。</p>
+<table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th>方向</th>
+					<th>大白话解释</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>第一阶段</td>
+					<td>算法仿真</td>
+					<td>让真实算法在虚拟机器人上运行，看看表现怎么样</td>
+			</tr>
+			<tr>
+					<td>第二阶段</td>
+					<td>物理仿真</td>
+					<td>让虚拟机器人的表现尽可能接近真实机器人</td>
+			</tr>
+			<tr>
+					<td>第三阶段</td>
+					<td>AI 训练与评测</td>
+					<td>让机器人在虚拟世界中学习、考试、发现问题、持续改进</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="第一阶段算法仿真当前求职重点">第一阶段：算法仿真（当前求职重点）</h3>
+<p>利用 Gazebo 搭建机器人和虚拟环境，接入真实导航、定位算法。</p>
+<p>提供两种使用方式：</p>
+<ul>
+<li><strong>开发模式</strong>：算法工程师通过 GUI 添加障碍物、切换场景、调试算法。</li>
+<li><strong>自动化模式</strong>：服务器批量运行测试，判断机器人是否碰撞、卡死、定位错误。</li>
+</ul>
+<h3 id="第二阶段物理仿真增加技术深度">第二阶段：物理仿真（增加技术深度）</h3>
+<p>假设真实机器人停车需要 12cm，虚拟机器人只需要 2cm。</p>
+<p>你需要研究电机响应、摩擦力、惯性、通信延迟等因素，调整仿真模型，使两者表现更加接近。</p>
+<h3 id="第三阶段ai-训练与评测长期发展方向">第三阶段：AI 训练与评测（长期发展方向）</h3>
+<p>让大量虚拟机器人同时运行，为 AI 提供训练环境。</p>
+<p>训练完成之后，自动验证不同模型的能力，找到容易失败的场景，反馈给 AI 团队继续训练。</p>
+<h2 id="三个人优势与短板">三、个人优势与短板</h2>
+<p>以下短板是目前从你的经历中还需要进一步确认和补充的能力。</p>
+<table>
+	<thead>
+			<tr>
+					<th>个人优势</th>
+					<th>待补充能力</th>
+					<th>优化方向</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>熟悉机器人业务</td>
+					<td>标准机器人开发生态</td>
+					<td>ROS 2、Nav2</td>
+			</tr>
+			<tr>
+					<td>自研过仿真环境</td>
+					<td>成熟仿真引擎的使用</td>
+					<td>Gazebo、Isaac Sim</td>
+			</tr>
+			<tr>
+					<td>能够模拟硬件数据</td>
+					<td>机器人运动和物理建模</td>
+					<td>运动学、动力学</td>
+			</tr>
+			<tr>
+					<td>大规模自动化测试</td>
+					<td>算法性能量化分析</td>
+					<td>轨迹、误差、成功率分析</td>
+			</tr>
+			<tr>
+					<td>熟悉 Docker 并发</td>
+					<td>GPU 并行仿真</td>
+					<td>Isaac Lab、PyTorch</td>
+			</tr>
+			<tr>
+					<td>熟悉软件验证</td>
+					<td>AI 模型训练与评测</td>
+					<td>强化学习、模仿学习基础</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="四个人面试项目">四、个人面试项目</h2>
+<h3 id="移动机器人仿真开发与自动化评测平台">移动机器人仿真开发与自动化评测平台</h3>
+<p>一句话描述：</p>
+<p><strong>让算法工程师可以在自己的电脑上调试机器人算法，调试完成后在服务器上自动批量验证算法效果。</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>版本</th>
+					<th>实现内容</th>
+					<th>体现的能力</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>V1.0</td>
+					<td>Gazebo 搭建机器人，接入真实导航</td>
+					<td>仿真环境搭建</td>
+			</tr>
+			<tr>
+					<td>V2.0</td>
+					<td>GUI 控制场景、障碍物、传感器故障</td>
+					<td>研发工具开发</td>
+			</tr>
+			<tr>
+					<td>V3.0</td>
+					<td>Docker + pytest 并发验证、自动生成报告</td>
+					<td>仿真平台研发</td>
+			</tr>
+			<tr>
+					<td>V4.0</td>
+					<td>模拟打滑、电机延迟、制动，真机数据校准</td>
+					<td>物理仿真</td>
+			</tr>
+			<tr>
+					<td>V5.0</td>
+					<td>接入 AI 模型，支持训练和自动评测</td>
+					<td>具身智能基础设施</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>V3.0 是求职目标，V4.0 是技术深度，V5.0 是长期发展方向。</strong></p>
+<h2 id="五技能树">五、技能树</h2>
+<pre tabindex="0"><code>机器人仿真工程师
+│
+├── 软件工程基础
+│   ├── C++ / Python
+│   ├── Linux / Docker
+│   └── pytest / CI/CD
+│
+├── 机器人基础
+│   ├── 坐标系与坐标变换
+│   ├── 运动学与动力学
+│   ├── 传感器原理
+│   └── 控制理论基础
+│
+├── 机器人仿真
+│   ├── ROS 2
+│   ├── Gazebo
+│   ├── URDF / SDF
+│   ├── Nav2
+│   └── 仿真插件开发
+│
+├── 仿真平台
+│   ├── GUI 开发
+│   ├── 场景管理
+│   ├── 故障注入
+│   ├── 并发调度
+│   └── 数据分析与评测
+│
+├── 物理仿真
+│   ├── 刚体动力学
+│   ├── 摩擦与碰撞
+│   ├── 电机与传感器建模
+│   └── 系统辨识与虚实对齐
+│
+└── AI 训练与评测
+    ├── Isaac Sim / Isaac Lab
+    ├── PyTorch
+    ├── 强化学习
+    ├── 域随机化
+    └── AI 模型评测
+</code></pre><h2 id="六技术栈与学习优先级">六、技术栈与学习优先级</h2>
+<table>
+	<thead>
+			<tr>
+					<th>优先级</th>
+					<th>技术栈</th>
+					<th>用途</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>P0</td>
+					<td>ROS 2、Gazebo、Nav2</td>
+					<td>搭建机器人仿真环境</td>
+			</tr>
+			<tr>
+					<td>P0</td>
+					<td>URDF、SDF、TF2</td>
+					<td>机器人建模、坐标变换</td>
+			</tr>
+			<tr>
+					<td>P0</td>
+					<td>C++、Python</td>
+					<td>仿真模块及工具开发</td>
+			</tr>
+			<tr>
+					<td>P0</td>
+					<td>Docker、pytest</td>
+					<td>自动化并发验证</td>
+			</tr>
+			<tr>
+					<td>P1</td>
+					<td>PySide6、RViz、rosbag2</td>
+					<td>GUI、可视化、数据回放</td>
+			</tr>
+			<tr>
+					<td>P1</td>
+					<td>NumPy、SciPy、Matplotlib</td>
+					<td>数据分析、物理模型校准</td>
+			</tr>
+			<tr>
+					<td>P1</td>
+					<td>Gazebo Plugin</td>
+					<td>自定义物理与传感器行为</td>
+			</tr>
+			<tr>
+					<td>P2</td>
+					<td>Isaac Sim、USD</td>
+					<td>复杂三维仿真</td>
+			</tr>
+			<tr>
+					<td>P2</td>
+					<td>Isaac Lab、PyTorch、PPO</td>
+					<td>AI 训练与评测</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="七最终职业定位">七、最终职业定位</h2>
+<ul>
+<li><strong>短期</strong>：机器人仿真开发工程师、仿真平台工程师。</li>
+<li><strong>中期</strong>：具备物理建模与虚实对齐能力的高级仿真工程师。</li>
+<li><strong>长期</strong>：具身智能训练与评测基础设施工程师。</li>
+</ul>
+<p>我的建议是，充分利用你已有的机器人软件开发和自动化验证经验，逐步补齐机器人建模、物理仿真和 AI 评测能力。</p>
+<p><strong>先解决算法能不能方便地验证，再解决验证结果是否可信，最后解决 AI 如何利用这套环境持续进步。</strong></p>
+</div>
+  </article>
+
+      </main>
+
+      <footer>
+        Built with Hugo · Content managed in Obsidian.
+      </footer>
+    </div>
+  </body>
+</html>

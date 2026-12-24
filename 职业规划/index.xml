@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>职业规划s on 个人知识库</title>
+		<link>https://zmaibbs7.github.io/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/</link>
+		<description>Recent content in 职业规划s on 个人知识库</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 24 Dec 2026 02:22:40 +0000</lastBuildDate>
+		
+			<atom:link href="https://zmaibbs7.github.io/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title></title>
+				<link>https://zmaibbs7.github.io/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/%E4%BB%BF%E7%9C%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/</link>
+				<pubDate>Thu, 24 Dec 2026 02:22:40 +0000</pubDate>
+				<guid>https://zmaibbs7.github.io/blog/%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/%E4%BB%BF%E7%9C%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/</guid>
+				<description>&lt;h2 id=&#34;一为什么选择这个职业&#34;&gt;一、为什么选择这个职业？&lt;/h2&gt;&#xA;&lt;p&gt;你已经具备三个比较有价值的优势：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;懂机器人业务&lt;/strong&gt;，做过割草机器人、扫地机器人的中台开发。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;懂仿真开发&lt;/strong&gt;，独立模拟过定位、里程计、碰撞等模块。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;懂规模化验证&lt;/strong&gt;，实现过单机上百个 Docker 并发运行、上万条自动化用例。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;未来随着 AI 参与越来越多的软件开发和机器人决策，企业需要解决一个问题：&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
